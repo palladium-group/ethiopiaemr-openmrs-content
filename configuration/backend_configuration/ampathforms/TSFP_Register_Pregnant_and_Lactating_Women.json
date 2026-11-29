@@ -1,0 +1,356 @@
+{
+  "name": "Targeted Supplementary Feeding Program Register for Pregnant and Lactating Women",
+  "description": "Register of pregnant and lactating women treated for moderate acute malnutrition in the targeted supplementary feeding program (TSFP), recording MUAC at admission and discharge and the treatment outcome.",
+  "version": "1.0",
+  "published": true,
+  "uuid": "877fff01-513a-56b7-b454-f77a53f97516",
+  "retired": false,
+  "encounter": "Consultation",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit Date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "readonly": false,
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended",
+                "isSearchable": true
+              },
+              "id": "encProvider",
+              "readonly": false
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended",
+                "datasource": {
+                  "name": "location_datasource",
+                  "config": {
+                    "tag": "Login Location"
+                  }
+                }
+              },
+              "id": "encLocation",
+              "readonly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "TSFP Register (PLW)",
+      "sections": [
+        {
+          "label": "Admission / entry information",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Status",
+              "type": "obs",
+              "id": "plwStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "c2a31b4d-5e6f-4078-a9bc-def012345601",
+                "answers": [
+                  {
+                    "label": "Pregnant",
+                    "concept": "d3b42c5e-6f70-4189-bacd-ef0123456702"
+                  },
+                  {
+                    "label": "Lactating woman with a child under 6 months",
+                    "concept": "e4c53d6f-7081-429a-cbde-f01234567803"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Expected date of delivery (EDD)",
+              "type": "obs",
+              "id": "edd",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "5596AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              },
+              "hide": {
+                "hideWhenExpression": "plwStatus !== 'd3b42c5e-6f70-4189-bacd-ef0123456702'"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && new Date(myValue).setHours(0,0,0,0) < new Date().setHours(0,0,0,0)",
+                  "message": "The EDD cannot be in the past."
+                }
+              ]
+            },
+            {
+              "label": "Admission status",
+              "type": "obs",
+              "id": "admissionType",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "e3a4b5c6-d7e8-490a-ab12-c3d4e5f6b511",
+                "answers": [
+                  {
+                    "label": "New admission",
+                    "concept": "164180AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Relapse (cured within the past 3 months)",
+                    "concept": "160033AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Returned defaulter (defaulted within the past 3 months)",
+                    "concept": "6ac94165-9392-44bf-ae97-06e573d84bf6"
+                  },
+                  {
+                    "label": "Transfer in from another TSFP",
+                    "concept": "f3a4b5c6-d7e8-490a-ab12-c3d4e5f6b513"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Admission date",
+              "type": "obs",
+              "id": "admissionDate",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "421719a0-eef5-4181-b55d-fff16d845314"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Admission measurements",
+              "type": "obsGroup",
+              "id": "admissionMeasurements",
+              "questionOptions": {
+                "rendering": "group",
+                "concept": "d980fa48-9bad-5205-b44b-da1966f34525"
+              },
+              "questions": [
+                {
+                  "label": "MUAC at admission (cm)",
+                  "type": "obs",
+                  "id": "muac",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
+                    "min": "10",
+                    "max": "50",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    },
+                    {
+                      "type": "js_expression",
+                      "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 23)",
+                      "message": "MUAC below 23 cm: malnourished."
+                    }
+                  ],
+                  "questionInfo": "Malnourished below 23 cm.",
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Malnourished",
+                  "type": "obs",
+                  "id": "malnourished",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "a8f97095-1324-45cd-ef12-345678901236",
+                    "answers": [
+                      {
+                        "label": "Yes (MUAC below 23 cm)",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No (MUAC 23 cm or more)",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ],
+                    "calculate": {
+                      "calculateExpression": "isEmpty(muac) ? null : (Number(muac) < 23 ? '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : '1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Was albendazole / mebendazole given?",
+              "type": "obs",
+              "id": "deworming",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "164137AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Discharge / exit information",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Discharge date",
+              "type": "obs",
+              "id": "dischargeDate",
+              "questionOptions": {
+                "rendering": "datetime",
+                "concept": "1641AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Discharge measurements",
+              "type": "obsGroup",
+              "id": "dischargeMeasurements",
+              "questionOptions": {
+                "rendering": "group",
+                "concept": "14f85d99-e799-59b6-8cd1-7e21809cb634"
+              },
+              "questions": [
+                {
+                  "label": "MUAC at discharge (cm)",
+                  "type": "obs",
+                  "id": "muac2",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
+                    "min": "10",
+                    "max": "50",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    },
+                    {
+                      "type": "js_expression",
+                      "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 23)",
+                      "message": "MUAC below 23 cm: malnourished."
+                    }
+                  ],
+                  "questionInfo": "Malnourished below 23 cm.",
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Malnourished",
+                  "type": "obs",
+                  "id": "malnourished2",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "a8f97095-1324-45cd-ef12-345678901236",
+                    "answers": [
+                      {
+                        "label": "Yes (MUAC below 23 cm)",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No (MUAC 23 cm or more)",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ],
+                    "calculate": {
+                      "calculateExpression": "isEmpty(muac2) ? null : (Number(muac2) < 23 ? '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : '1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Treatment outcome",
+              "type": "obs",
+              "id": "outcome",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "e4a5b6c7-d8e9-4a0b-bc23-d4e5f6a7c521",
+                "answers": [
+                  {
+                    "label": "C: Cured",
+                    "concept": "90457239-cbe0-4b20-9ab0-e262df08f06f"
+                  },
+                  {
+                    "label": "D: Died",
+                    "concept": "160432AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "DF: Defaulted",
+                    "concept": "164349AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "NR: Non-responder",
+                    "concept": "f4a5b6c7-d8e9-4a0b-bc23-d4e5f6a7c522"
+                  },
+                  {
+                    "label": "T: Transfer out",
+                    "concept": "159492AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Remark",
+              "type": "obs",
+              "id": "remark",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d3b5c439-e7ac-4e20-9b7c-ab5057a309ef"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

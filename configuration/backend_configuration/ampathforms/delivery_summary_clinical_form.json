@@ -3,7 +3,7 @@
   "description": "Summarizes a birth, recording maternal admission details, mode of delivery, management of the third stage of labor, blood loss and postpartum hemorrhage, newborn details and APGAR score, complications and maternal HIV testing.",
   "published": true,
   "retired": false,
-  "version": "1.2",
+  "version": "1.3",
   "uuid": "1d1c5df2-de55-11eb-ba80-0242ac130004",
   "encounter": "Consultation",
   "processor": "EncounterFormProcessor",
@@ -97,38 +97,6 @@
                 "concept": "b96bc7c1-aaf3-43f7-aed4-ac7c1af283e8"
               },
               "readonly": false
-            },
-            {
-              "label": "Date of Admission",
-              "type": "obs",
-              "id": "dateOfAdmission",
-              "questionOptions": {
-                "rendering": "date",
-                "concept": "421719a0-eef5-4181-b55d-fff16d845314"
-              },
-              "readonly": false,
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                }
-              ]
-            },
-            {
-              "label": "Time of Admission",
-              "type": "obs",
-              "id": "timeOfAdmission",
-              "questionOptions": {
-                "rendering": "datetime",
-                "concept": "d170eb95-b657-46f3-a08a-464762f60006"
-              },
-              "readonly": false,
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                }
-              ]
             }
           ]
         },
@@ -137,92 +105,133 @@
           "isExpanded": "true",
           "questions": [
             {
+              "label": "Partograph used",
+              "type": "obs",
+              "id": "partographUsed",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a384a40d-74b2-44f4-b84d-82e3325d32bb",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
               "label": "Mode of Delivery",
               "type": "obs",
               "id": "modeOfDelivery",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "2392bb08-2801-4f3e-a59b-f9589d2e7422",
                 "answers": [
                   {
-                    "concept": "1170AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Spontaneous vaginal delivery (SVD)"
+                    "label": "Spontaneous vaginal delivery",
+                    "concept": "1170AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "b7b07c42-7251-4dc3-b10b-82e9fb17e5bd",
-                    "label": "Vacuum assisted delivery"
+                    "label": "Assisted breech vaginal delivery",
+                    "concept": "1172AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "dd55a56d-315f-47d4-aba4-e430533cccb8",
-                    "label": "Forceps assisted delivery"
+                    "label": "Vacuum assisted delivery",
+                    "concept": "b7b07c42-7251-4dc3-b10b-82e9fb17e5bd"
                   },
                   {
-                    "concept": "1172AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Assisted breech vaginal delivery"
+                    "label": "Forceps assisted delivery",
+                    "concept": "dd55a56d-315f-47d4-aba4-e430533cccb8"
                   },
                   {
-                    "concept": "9940841c-3758-4679-9123-456890abcd39",
-                    "label": "Cesarean section - elective"
+                    "label": "Caesarean section, emergency",
+                    "concept": "159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Cesarean section - emergency"
+                    "label": "Caesarean section, elective",
+                    "concept": "9940841c-3758-4679-9123-456890abcd39"
                   }
                 ]
               },
               "readonly": false
+            },
+            {
+              "label": "Is episiotomy done?",
+              "type": "obs",
+              "id": "episiotomyDone",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "e3cde607-0cc7-5c58-a06f-d4f74b3def24",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Is the patient induced or augmented?",
+              "type": "obs",
+              "id": "inducedOrAugmented",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "8637081a-6071-8901-2345-678901abcd22",
+                "answers": [
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Induced",
+                    "concept": "8839730b-2647-3568-8012-345789abcd38"
+                  },
+                  {
+                    "label": "Augmented",
+                    "concept": "974808b2-7182-9012-3456-789012abcd23"
+                  }
+                ]
+              }
             },
             {
               "label": "Amniotic Fluid Characteristics",
               "type": "obs",
               "id": "amnioticFluidCharacteristics",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "checkbox",
                 "concept": "16f4d33a-9c2f-40c7-80a5-f532bfebcb17",
                 "answers": [
                   {
-                    "concept": "7d048a0a-0913-4a4f-bc6d-d1a85345ce01",
-                    "label": "Clear"
+                    "label": "Clear",
+                    "concept": "7d048a0a-0913-4a4f-bc6d-d1a85345ce01"
                   },
                   {
-                    "concept": "9caace24-470c-48d2-b931-59f23bb7cb2b",
-                    "label": "Meconium-stained"
+                    "label": "Meconium stained",
+                    "concept": "9caace24-470c-48d2-b931-59f23bb7cb2b"
                   },
                   {
-                    "concept": "1077AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Bloody"
+                    "label": "Bloody",
+                    "concept": "1077AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "1b64171c-61c1-4425-93d3-7161276c0953",
-                    "label": "Foul-smelling"
+                    "label": "Foul smelling",
+                    "concept": "1b64171c-61c1-4425-93d3-7161276c0953"
                   },
                   {
-                    "concept": "c60dcb9b-ee9e-4685-9af2-ce776d5e24a7",
-                    "label": "Oligohydramnios / Polyhydramnios"
-                  }
-                ]
-              },
-              "readonly": false
-            },
-            {
-              "label": "Platcenta Delivered",
-              "type": "obs",
-              "id": "platcentaDelivered",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "523fadea-019f-4be2-8abc-6036e4b744b6",
-                "answers": [
-                  {
-                    "concept": "69fe57fe-126d-4bb5-8876-981958efddc2",
-                    "label": "Spontaneous"
+                    "label": "Oligohydramnios",
+                    "concept": "20b167b7-5e80-4159-8d1c-45628fa5c6c9"
                   },
                   {
-                    "concept": "e0fd2ff5-f4f4-4beb-8524-3bbe6207107b",
-                    "label": "Manual"
-                  },
-                  {
-                    "concept": "66158254-f088-4bbd-94f9-cba86ad9d7f5",
-                    "label": "Fragmented/Incomplete"
+                    "label": "Polyhydramnios",
+                    "concept": "51f54be2-b5b4-508e-968a-cc6e1b9b130f"
                   }
                 ]
               },
@@ -231,81 +240,33 @@
           ]
         },
         {
-          "label": "Delivery Information",
+          "label": "Active Management of Third Stage of Labor (AMTSL)",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Date and Time of Birth",
-              "type": "obs",
-              "required": true,
-              "id": "dateTimeBirth",
-              "questionOptions": {
-                "rendering": "datetime",
-                "concept": "7a1b2c3d-4e5f-6789-0123-456789abcde0"
-              },
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                }
-              ]
-            },
-            {
-              "label": "Delivery Type",
-              "type": "obs",
-              "required": true,
-              "id": "deliveryType",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "b6071829-0314-2345-6789-012345901234",
-                "answers": [
-                  {
-                    "concept": "1170AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Spontaneous vaginal delivery (SVD)"
-                  },
-                  {
-                    "concept": "b7b07c42-7251-4dc3-b10b-82e9fb17e5bd",
-                    "label": "Vacuum assisted delivery"
-                  },
-                  {
-                    "concept": "dd55a56d-315f-47d4-aba4-e430533cccb8",
-                    "label": "Forceps assisted delivery"
-                  },
-                  {
-                    "concept": "1172AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Assisted breech vaginal delivery"
-                  },
-                  {
-                    "concept": "9940841c-3758-4679-9123-456890abcd39",
-                    "label": "Cesarean section - elective"
-                  },
-                  {
-                    "concept": "159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Cesarean section - emergency"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Active Management of Third Stage of Labor (AMTSL)",
+              "label": "Uterotonic drug given within one minute after delivery",
               "type": "obs",
               "required": false,
               "id": "amtsl",
               "questionOptions": {
-                "rendering": "checkbox",
+                "rendering": "radio",
                 "concept": "d1a2b3c4-5e6f-4789-8101-23456789abcd",
                 "answers": [
                   {
-                    "concept": "ea1b2c3d-4f50-4a61-8723-56789abcde01",
-                    "label": "Ergometrine"
+                    "label": "Oxytocin",
+                    "concept": "fb2c3d4e-5061-4b72-9834-6789abcdef02"
                   },
                   {
-                    "concept": "fb2c3d4e-5061-4b72-9834-6789abcdef02",
-                    "label": "Oxytocin"
+                    "label": "Misoprostol",
+                    "concept": "0c3d4e5f-6172-4c83-a945-789abcdef013"
                   },
                   {
-                    "concept": "0c3d4e5f-6172-4c83-a945-789abcdef013",
-                    "label": "Misoprostol"
+                    "label": "Ergometrine",
+                    "concept": "ea1b2c3d-4f50-4a61-8723-56789abcde01"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
               }
@@ -316,28 +277,429 @@
               "required": false,
               "id": "placentaDeliveredBy",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "dba9b7fa-e93c-45bb-b8b1-e02be4fe511d",
                 "answers": [
                   {
-                    "concept": "32923912-c051-43f9-9a1e-01b99d0db936",
-                    "label": "Completed"
+                    "label": "Controlled cord traction",
+                    "concept": "40718293-a5b6-40c7-e389-bcdef0123457"
                   },
                   {
-                    "concept": "47800660-5ccc-4ffb-ade0-8ef18c6a676c",
-                    "label": "Incomplete"
-                  },
-                  {
-                    "concept": "40718293-a5b6-40c7-e389-bcdef0123457",
-                    "label": "Controlled Cord Traction"
-                  },
-                  {
-                    "concept": "518293a4-b6c7-40d8-f49a-cdef01234578",
-                    "label": "Manual Removal of Placenta"
+                    "label": "Manual removal of placenta",
+                    "concept": "518293a4-b6c7-40d8-f49a-cdef01234578"
                   }
                 ]
               }
             },
+            {
+              "label": "Placenta",
+              "type": "obs",
+              "id": "placentaCompleteness",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "163454AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Complete",
+                    "concept": "163455AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Incomplete",
+                    "concept": "163456AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Maternal Status",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Condition of the mother",
+              "type": "obs",
+              "id": "motherCondition",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "324a248f-0b92-5b6c-86b4-8f1edb583312",
+                "answers": [
+                  {
+                    "label": "Stable",
+                    "concept": "06398754-8865-4004-805e-926636d6d6c2"
+                  },
+                  {
+                    "label": "Unstable, deteriorated and/or referred to the next facility",
+                    "concept": "70d68ce3-d932-4f97-a186-efb4c3608efc"
+                  },
+                  {
+                    "label": "Died",
+                    "concept": "160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Cause of maternal death",
+              "type": "obs",
+              "id": "causeOfMaternalDeath",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "aaeecb02-07f0-527b-8731-afa7bce31e24",
+                "answers": [
+                  {
+                    "label": "Hemorrhage",
+                    "concept": "69d38010-358b-4b55-9660-ab77bcd83754"
+                  },
+                  {
+                    "label": "Pre-eclampsia / eclampsia",
+                    "concept": "d47f56e4-0f46-454f-ae6e-4ab56df67985"
+                  },
+                  {
+                    "label": "Obstructed labor",
+                    "concept": "9cffad2b-4f08-40b5-9fa4-48c8a3fcbe36"
+                  },
+                  {
+                    "label": "Sepsis",
+                    "concept": "8fadb737-f979-53ab-9a16-66d3c4f297d8"
+                  },
+                  {
+                    "label": "Anemia",
+                    "concept": "02bf91f9-a340-4576-9ae5-7a6a079521b5"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "motherCondition !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Other cause of maternal death, specify",
+              "type": "obs",
+              "id": "causeOfMaternalDeathOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "motherCondition !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || causeOfMaternalDeath !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Obstetric Complications",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Was there any obstetric complication?",
+              "type": "obs",
+              "id": "anyObstetricComplication",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "c4c546f0-ae3f-40b8-a091-5b5060dd1d48",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Obstetric complications during intrapartum",
+              "type": "obs",
+              "id": "obstetricComplications",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "3ebe1958-0a41-4131-8551-4ede6286845f",
+                "answers": [
+                  {
+                    "label": "Pre-eclampsia",
+                    "concept": "083ec80a-ba88-48a8-a6c5-5ef9441f5d6f"
+                  },
+                  {
+                    "label": "Eclampsia",
+                    "concept": "267a4a17-088f-475f-be76-902e36bdcc37"
+                  },
+                  {
+                    "label": "Antepartum hemorrhage (APH)",
+                    "concept": "228AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Postpartum hemorrhage (PPH)",
+                    "concept": "275bbf5f-a454-4298-b17e-1adc52b65980"
+                  },
+                  {
+                    "label": "Ruptured uterus",
+                    "concept": "6205d48e-5ed4-42c5-b8ff-8bace1d1e59f"
+                  },
+                  {
+                    "label": "Premature rupture of membranes (PROM)",
+                    "concept": "9637081e-6071-8901-2345-678901abcd16"
+                  },
+                  {
+                    "label": "Sepsis",
+                    "concept": "8fadb737-f979-53ab-9a16-66d3c4f297d8"
+                  },
+                  {
+                    "label": "Obstructed / prolonged labor",
+                    "concept": "1843355c-2265-556d-878f-04746beeb977"
+                  },
+                  {
+                    "label": "Other obstetric complication",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Other obstetric complication, specify",
+              "type": "obs",
+              "id": "obstetricComplicationOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            },
+            {
+              "label": "Pre-eclampsia: managed or referred",
+              "type": "obs",
+              "id": "preEclampsiaOutcome",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "e4a0c1cc-6867-5a7d-abc8-6eb552db561c",
+                "answers": [
+                  {
+                    "label": "Managed",
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6"
+                  },
+                  {
+                    "label": "Referred",
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '083ec80a-ba88-48a8-a6c5-5ef9441f5d6f')"
+              }
+            },
+            {
+              "label": "Eclampsia: managed or referred",
+              "type": "obs",
+              "required": false,
+              "id": "eclampsia",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "3f437d5c-897d-4d2d-a444-02fc4bf4f50b",
+                "answers": [
+                  {
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
+                    "label": "Managed"
+                  },
+                  {
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
+                    "label": "Referred"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '267a4a17-088f-475f-be76-902e36bdcc37')"
+              }
+            },
+            {
+              "label": "APH: managed or referred",
+              "type": "obs",
+              "required": false,
+              "id": "aph",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "1ca5692c-7375-4ed4-bf17-9456f3f03def",
+                "answers": [
+                  {
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
+                    "label": "Managed"
+                  },
+                  {
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
+                    "label": "Referred"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '228AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            },
+            {
+              "label": "PPH: managed or referred",
+              "type": "obs",
+              "required": false,
+              "id": "pph",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "0d2bd8e5-37bf-4889-945f-29df444c1904",
+                "answers": [
+                  {
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
+                    "label": "Managed"
+                  },
+                  {
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
+                    "label": "Referred"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '275bbf5f-a454-4298-b17e-1adc52b65980')"
+              }
+            },
+            {
+              "label": "Ruptured uterus: repaired, hysterectomy or referred",
+              "type": "obs",
+              "required": false,
+              "id": "rupturedUterus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "0b85ecdc-bb01-4620-8e38-2ec845269cdf",
+                "answers": [
+                  {
+                    "label": "Repaired",
+                    "concept": "8521a0ac-3d02-4b8b-9ad0-aec109ad1f19"
+                  },
+                  {
+                    "label": "Hysterectomy",
+                    "concept": "92fc81c7-a695-4007-9abc-d9c78263cf22"
+                  },
+                  {
+                    "label": "Referred",
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '6205d48e-5ed4-42c5-b8ff-8bace1d1e59f')"
+              }
+            },
+            {
+              "label": "PROM: managed or referred",
+              "type": "obs",
+              "id": "promOutcome",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "09b3a455-8cd4-5da9-8e9e-3853ca76ca56",
+                "answers": [
+                  {
+                    "label": "Managed",
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6"
+                  },
+                  {
+                    "label": "Referred",
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '9637081e-6071-8901-2345-678901abcd16')"
+              }
+            },
+            {
+              "label": "Sepsis: managed or referred",
+              "type": "obs",
+              "id": "sepsisOutcome",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "1ad77a93-6251-5921-a0b9-54fc678192f6",
+                "answers": [
+                  {
+                    "label": "Managed",
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6"
+                  },
+                  {
+                    "label": "Referred",
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '8fadb737-f979-53ab-9a16-66d3c4f297d8')"
+              }
+            },
+            {
+              "label": "Obstructed / prolonged labor: managed or referred",
+              "type": "obs",
+              "required": false,
+              "id": "obstructedLabor",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "09d32fa6-38d5-4897-8bcc-b774217d6922",
+                "answers": [
+                  {
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
+                    "label": "Managed"
+                  },
+                  {
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
+                    "label": "Referred"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '1843355c-2265-556d-878f-04746beeb977')"
+              }
+            },
+            {
+              "label": "Other obstetric complication: managed or referred",
+              "type": "obs",
+              "id": "otherComplicationOutcome",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "5917353c-9f7d-504e-8836-a49960f77f5c",
+                "answers": [
+                  {
+                    "label": "Managed",
+                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6"
+                  },
+                  {
+                    "label": "Referred",
+                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "anyObstetricComplication !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(obstetricComplications, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            },
+            {
+              "label": "",
+              "type": "markdown",
+              "id": "complicationsReportingNote",
+              "questionOptions": {
+                "rendering": "markdown"
+              },
+              "value": [
+                "Any referred complication is counted as referred. Ruptured uterus, PROM and sepsis are reported under other obstetric complications."
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Laceration Repair and Blood Loss",
+          "isExpanded": "true",
+          "questions": [
             {
               "label": "Laceration Repair",
               "type": "obs",
@@ -348,37 +710,37 @@
                 "concept": "6293a4b5-c7d8-41e9-05ab-def012345789",
                 "answers": [
                   {
-                    "concept": "73a4b5c6-d8e9-42fa-16bc-ef012345789a",
-                    "label": "1st Degree Laceration"
+                    "label": "1st degree laceration",
+                    "concept": "73a4b5c6-d8e9-42fa-16bc-ef012345789a"
                   },
                   {
-                    "concept": "84b5c6d7-e9f0-430b-27cd-f0123456789b",
-                    "label": "2nd Degree Laceration"
+                    "label": "2nd degree laceration",
+                    "concept": "84b5c6d7-e9f0-430b-27cd-f0123456789b"
                   },
                   {
-                    "concept": "95c6d7e8-f001-441c-38de-0123456789bc",
-                    "label": "3rd Degree Laceration"
+                    "label": "3rd degree laceration",
+                    "concept": "95c6d7e8-f001-441c-38de-0123456789bc"
+                  },
+                  {
+                    "label": "None",
+                    "concept": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "label": "Postpartum and Blood Loss Monitoring",
-          "isExpanded": "true",
-          "questions": [
+            },
             {
-              "label": "Estimated Blood Loss (EBL)",
+              "label": "Estimated blood loss (ml)",
               "type": "obs",
               "id": "estimatedBloodLossEbl",
               "questionOptions": {
                 "rendering": "number",
                 "concept": "161928AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "step": 0.01,
-                "min": "0"
+                "step": 1,
+                "min": "0",
+                "disallowDecimals": true
               },
-              "readonly": false
+              "readonly": false,
+              "hideSteppers": true
             },
             {
               "label": "Postpartum Hemorrhage (PPH) Protocol Initiated?",
@@ -406,7 +768,7 @@
           ]
         },
         {
-          "label": "Newborn Information",
+          "label": "Newborn Details",
           "isExpanded": "true",
           "questions": [
             {
@@ -415,668 +777,1997 @@
               "required": false,
               "id": "typeOfBirth",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "7a1b2c3d-4e5f-6789-0123-456789abcd01",
                 "answers": [
                   {
-                    "concept": "159913AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Singleton"
+                    "label": "Singleton",
+                    "concept": "159913AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Twin"
+                    "label": "Twin",
+                    "concept": "159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "8b2c3d4e-5f60-7890-1234-567890abcd02",
-                    "label": "Higher Order Multiple Birth"
+                    "label": "Higher order multiple birth",
+                    "concept": "8b2c3d4e-5f60-7890-1234-567890abcd02"
                   }
                 ]
               }
             },
             {
-              "label": "Outcome",
-              "type": "obs",
-              "required": false,
-              "id": "qualitativeBirthOutcome",
+              "label": "Baby A",
+              "type": "obsGroup",
+              "id": "babyA",
               "questionOptions": {
-                "concept": "8e50019b-d524-4de5-bfb4-a5e5d77dd87c",
-                "rendering": "select",
-                "answers": [
-                  {
-                    "concept": "e8b2caff-1807-443b-99bd-8915b6cb6c53",
-                    "label": "Alive Birth"
-                  },
-                  {
-                    "concept": "69397700-ca8a-4549-8d10-7a63a4db8eac",
-                    "label": "Fresh Still Birth"
-                  },
-                  {
-                    "concept": "b58ec93b-99db-44bd-b5d8-8652b39bb20e",
-                    "label": "Macerated Still Birth"
-                  },
-                  {
-                    "concept": "0f844c38-b1e3-4af5-9c44-b7bd1b036b0a",
-                    "label": "Miscarriage"
-                  },
-                  {
-                    "concept": "8053d67f-308f-4a37-87fe-593d773f2f3f",
-                    "label": "Preterm"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Delivery Date",
-              "type": "obs",
-              "id": "deliveryDate",
-              "questionOptions": {
-                "rendering": "date",
-                "concept": "ee91c1ee-ef51-4f01-962b-ecee32966c8d"
+                "rendering": "group",
+                "concept": "1585AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               },
-              "readonly": false,
-              "validators": [
+              "questions": [
                 {
-                  "type": "date",
-                  "allowFutureDates": "false"
+                  "label": "Date and time of birth",
+                  "type": "obs",
+                  "id": "dateTimeBirthA",
+                  "questionOptions": {
+                    "rendering": "datetime",
+                    "concept": "7a1b2c3d-4e5f-6789-0123-456789abcde0"
+                  },
+                  "validators": [
+                    {
+                      "type": "date",
+                      "allowFutureDates": "false"
+                    }
+                  ]
+                },
+                {
+                  "label": "Birth outcome",
+                  "type": "obs",
+                  "id": "birthOutcomeA",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "8e50019b-d524-4de5-bfb4-a5e5d77dd87c",
+                    "answers": [
+                      {
+                        "label": "Alive",
+                        "concept": "e8b2caff-1807-443b-99bd-8915b6cb6c53"
+                      },
+                      {
+                        "label": "Still birth, fresh",
+                        "concept": "69397700-ca8a-4549-8d10-7a63a4db8eac"
+                      },
+                      {
+                        "label": "Still birth, macerated",
+                        "concept": "b58ec93b-99db-44bd-b5d8-8652b39bb20e"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "APGAR score at 1 minute",
+                  "type": "obs",
+                  "id": "apgar1minA",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159603AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "APGAR score at 5 minutes",
+                  "type": "obs",
+                  "id": "apgar5minA",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159604AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "APGAR score at 10 minutes",
+                  "type": "obs",
+                  "id": "apgar10minA",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159605AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Sex",
+                  "type": "obs",
+                  "id": "sexA",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "3071a2b3-0415-2345-6789-012345abcd07",
+                    "answers": [
+                      {
+                        "label": "Male",
+                        "concept": "1534AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Female",
+                        "concept": "1535AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "Birth weight (g)",
+                  "type": "obs",
+                  "id": "birthWeightA",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "30415263-4758-6789-0123-456789345678",
+                    "min": "100",
+                    "max": "9999",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "questionInfo": "Three or four digits, whole grams.",
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Length (cm)",
+                  "type": "obs",
+                  "id": "lengthA",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "10",
+                    "max": "70",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    }
+                  ],
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Gestational age",
+                  "type": "obs",
+                  "id": "gestationalAgeA",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a6d7e8f9-1023-452d-49ef-1234567890cd",
+                    "answers": [
+                      {
+                        "label": "Extremely preterm (less than 28 weeks)",
+                        "concept": "8536475f-6970-8901-5678-234567890123"
+                      },
+                      {
+                        "label": "Very preterm (less than 32 weeks)",
+                        "concept": "9647586a-7081-9012-6789-345678901234"
+                      },
+                      {
+                        "label": "Early preterm (32 to 34 weeks)",
+                        "concept": "0758697b-8192-0123-7890-456789012345"
+                      },
+                      {
+                        "label": "Late preterm (34 to 36 weeks)",
+                        "concept": "1869708c-9203-1234-8901-567890123456"
+                      },
+                      {
+                        "label": "Term (37 to 40 weeks)",
+                        "concept": "2970819d-0314-2345-9012-678901234567"
+                      },
+                      {
+                        "label": "Post-term (41+7 weeks or more)",
+                        "concept": "3081920e-1425-3456-0123-789012345678"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "Newborn's MRN (health ID)",
+                  "type": "obs",
+                  "id": "newbornMrnA",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "164803AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53'"
+                  }
+                },
+                {
+                  "label": "Newborn preventive services given",
+                  "type": "obs",
+                  "id": "newbornPreventiveServicesA",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "4182b3c4-1526-3456-7890-123456abcd08",
+                    "answers": [
+                      {
+                        "label": "Vitamin K",
+                        "concept": "4293c4d5-2637-4567-8901-234567abcd08"
+                      },
+                      {
+                        "label": "TTC eye ointment",
+                        "concept": "6ee2ebb0-d5c2-4ed5-84fd-99fafcebf20d"
+                      },
+                      {
+                        "label": "Chlorhexidine",
+                        "concept": "f4d78c1f-89a0-48f2-9866-a902821087b4"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53'"
+                  }
+                },
+                {
+                  "label": "Vaccinated at birth",
+                  "type": "obs",
+                  "id": "bcgGivenA",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "cabe288f-5728-4d99-bdd5-55e4a89e52ce",
+                    "answers": [
+                      {
+                        "label": "BCG",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53'"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "opv0GivenA",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "7e613438-bcac-4804-bd7a-951ca21d1696",
+                    "answers": [
+                      {
+                        "label": "OPV 0",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53'"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "hbvGivenA",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "455754ea-697c-45a1-9ab6-b444e0db607e",
+                    "answers": [
+                      {
+                        "label": "HBV",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53'"
+                  }
+                },
+                {
+                  "label": "Any newborn problem identified?",
+                  "type": "obs",
+                  "id": "newbornProblemPresentA",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a428bcd4-4123-58b1-87a0-cc67ada46127",
+                    "answers": [
+                      {
+                        "label": "Yes",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53'"
+                  }
+                },
+                {
+                  "label": "Problem identified",
+                  "type": "obs",
+                  "id": "newbornProblemsA",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "368f03d3-816a-5f57-af4d-dcb24f6b84db",
+                    "answers": [
+                      {
+                        "label": "Prematurity",
+                        "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Sepsis / very severe disease (VSD)",
+                        "concept": "a80f1f49-9249-5086-ac42-432866f24636"
+                      },
+                      {
+                        "label": "Respiratory distress",
+                        "concept": "88def9bc-6eba-433d-ae62-4cf563c00e9c"
+                      },
+                      {
+                        "label": "Perinatal asphyxia",
+                        "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                      },
+                      {
+                        "label": "Low birth weight (LBW)",
+                        "concept": "1797c883-f0b4-4712-a9ab-29385baf4bea"
+                      },
+                      {
+                        "label": "Congenital malformation",
+                        "concept": "1aa6372e-916c-57a0-b020-a788ca119dc1"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
+                },
+                {
+                  "label": "Other newborn problem, specify",
+                  "type": "obs",
+                  "id": "newbornProblemOtherA",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(newbornProblemsA, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Newborn resuscitated (oxygen or bag and mask)",
+                  "type": "obs",
+                  "id": "newbornResuscitatedA",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "3ad9ba43-0576-4c95-86f4-94c94168ac18",
+                    "answers": [
+                      {
+                        "label": "Yes",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
+                },
+                {
+                  "label": "Treatment outcome",
+                  "type": "obs",
+                  "id": "newbornOutcomeA",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a0a91aed-b559-57eb-a501-af8c39f949e8",
+                    "answers": [
+                      {
+                        "label": "Resuscitated and survived",
+                        "concept": "160429AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Died",
+                        "concept": "160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "birthNotificationGivenA",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "300fa7d4-c9cc-57e5-9a9b-8ad94fec91e8",
+                    "answers": [
+                      {
+                        "label": "Birth notification given to the mother",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornOutcomeA === '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
+                },
+                {
+                  "label": "Age at death: days",
+                  "type": "obs",
+                  "id": "ageAtDeathDaysA",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "11a96f59-885d-5d73-8ff7-73dbc77cff2e",
+                    "min": "0",
+                    "max": "28",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeA !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Age at death: hours",
+                  "type": "obs",
+                  "id": "ageAtDeathHoursA",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "1f13c8ef-b14f-5f03-89f9-7a6eefcca1a0",
+                    "min": "0",
+                    "max": "23",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeA !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Cause of death",
+                  "type": "obs",
+                  "id": "causeOfNewbornDeathA",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "9e20fe94-a265-58b2-acc8-decf31bb8ff8",
+                    "answers": [
+                      {
+                        "label": "Prematurity and associated complications",
+                        "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Infection (sepsis)",
+                        "concept": "c3dd2799-d7c2-41c5-a291-fc81f0c6ed47"
+                      },
+                      {
+                        "label": "Asphyxia",
+                        "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeA !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
+                },
+                {
+                  "label": "Other cause of death, specify",
+                  "type": "obs",
+                  "id": "causeOfNewbornDeathOtherA",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "birthOutcomeA !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentA !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeA !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || causeOfNewbornDeathA !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
                 }
               ]
             },
             {
-              "label": "Delivery Time",
-              "type": "obs",
-              "id": "deliveryTime",
+              "label": "Baby B",
+              "type": "obsGroup",
+              "id": "babyB",
               "questionOptions": {
-                "rendering": "datetime",
-                "concept": "52e16ee4-d0ae-46ab-b958-5cc746b58844"
+                "rendering": "group",
+                "concept": "1585AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               },
-              "readonly": false,
-              "validators": [
+              "questions": [
                 {
-                  "type": "date",
-                  "allowFutureDates": "false"
+                  "label": "Date and time of birth",
+                  "type": "obs",
+                  "id": "dateTimeBirthB",
+                  "questionOptions": {
+                    "rendering": "datetime",
+                    "concept": "7a1b2c3d-4e5f-6789-0123-456789abcde0"
+                  },
+                  "validators": [
+                    {
+                      "type": "date",
+                      "allowFutureDates": "false"
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Birth outcome",
+                  "type": "obs",
+                  "id": "birthOutcomeB",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "8e50019b-d524-4de5-bfb4-a5e5d77dd87c",
+                    "answers": [
+                      {
+                        "label": "Alive",
+                        "concept": "e8b2caff-1807-443b-99bd-8915b6cb6c53"
+                      },
+                      {
+                        "label": "Still birth, fresh",
+                        "concept": "69397700-ca8a-4549-8d10-7a63a4db8eac"
+                      },
+                      {
+                        "label": "Still birth, macerated",
+                        "concept": "b58ec93b-99db-44bd-b5d8-8652b39bb20e"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "APGAR score at 1 minute",
+                  "type": "obs",
+                  "id": "apgar1minB",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159603AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "APGAR score at 5 minutes",
+                  "type": "obs",
+                  "id": "apgar5minB",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159604AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "APGAR score at 10 minutes",
+                  "type": "obs",
+                  "id": "apgar10minB",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159605AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Sex",
+                  "type": "obs",
+                  "id": "sexB",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "3071a2b3-0415-2345-6789-012345abcd07",
+                    "answers": [
+                      {
+                        "label": "Male",
+                        "concept": "1534AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Female",
+                        "concept": "1535AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Birth weight (g)",
+                  "type": "obs",
+                  "id": "birthWeightB",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "30415263-4758-6789-0123-456789345678",
+                    "min": "100",
+                    "max": "9999",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "questionInfo": "Three or four digits, whole grams.",
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Length (cm)",
+                  "type": "obs",
+                  "id": "lengthB",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "10",
+                    "max": "70",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    }
+                  ],
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Gestational age",
+                  "type": "obs",
+                  "id": "gestationalAgeB",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a6d7e8f9-1023-452d-49ef-1234567890cd",
+                    "answers": [
+                      {
+                        "label": "Extremely preterm (less than 28 weeks)",
+                        "concept": "8536475f-6970-8901-5678-234567890123"
+                      },
+                      {
+                        "label": "Very preterm (less than 32 weeks)",
+                        "concept": "9647586a-7081-9012-6789-345678901234"
+                      },
+                      {
+                        "label": "Early preterm (32 to 34 weeks)",
+                        "concept": "0758697b-8192-0123-7890-456789012345"
+                      },
+                      {
+                        "label": "Late preterm (34 to 36 weeks)",
+                        "concept": "1869708c-9203-1234-8901-567890123456"
+                      },
+                      {
+                        "label": "Term (37 to 40 weeks)",
+                        "concept": "2970819d-0314-2345-9012-678901234567"
+                      },
+                      {
+                        "label": "Post-term (41+7 weeks or more)",
+                        "concept": "3081920e-1425-3456-0123-789012345678"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Newborn's MRN (health ID)",
+                  "type": "obs",
+                  "id": "newbornMrnB",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "164803AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Newborn preventive services given",
+                  "type": "obs",
+                  "id": "newbornPreventiveServicesB",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "4182b3c4-1526-3456-7890-123456abcd08",
+                    "answers": [
+                      {
+                        "label": "Vitamin K",
+                        "concept": "4293c4d5-2637-4567-8901-234567abcd08"
+                      },
+                      {
+                        "label": "TTC eye ointment",
+                        "concept": "6ee2ebb0-d5c2-4ed5-84fd-99fafcebf20d"
+                      },
+                      {
+                        "label": "Chlorhexidine",
+                        "concept": "f4d78c1f-89a0-48f2-9866-a902821087b4"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Vaccinated at birth",
+                  "type": "obs",
+                  "id": "bcgGivenB",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "cabe288f-5728-4d99-bdd5-55e4a89e52ce",
+                    "answers": [
+                      {
+                        "label": "BCG",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "opv0GivenB",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "7e613438-bcac-4804-bd7a-951ca21d1696",
+                    "answers": [
+                      {
+                        "label": "OPV 0",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "hbvGivenB",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "455754ea-697c-45a1-9ab6-b444e0db607e",
+                    "answers": [
+                      {
+                        "label": "HBV",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Any newborn problem identified?",
+                  "type": "obs",
+                  "id": "newbornProblemPresentB",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a428bcd4-4123-58b1-87a0-cc67ada46127",
+                    "answers": [
+                      {
+                        "label": "Yes",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Problem identified",
+                  "type": "obs",
+                  "id": "newbornProblemsB",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "368f03d3-816a-5f57-af4d-dcb24f6b84db",
+                    "answers": [
+                      {
+                        "label": "Prematurity",
+                        "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Sepsis / very severe disease (VSD)",
+                        "concept": "a80f1f49-9249-5086-ac42-432866f24636"
+                      },
+                      {
+                        "label": "Respiratory distress",
+                        "concept": "88def9bc-6eba-433d-ae62-4cf563c00e9c"
+                      },
+                      {
+                        "label": "Perinatal asphyxia",
+                        "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                      },
+                      {
+                        "label": "Low birth weight (LBW)",
+                        "concept": "1797c883-f0b4-4712-a9ab-29385baf4bea"
+                      },
+                      {
+                        "label": "Congenital malformation",
+                        "concept": "1aa6372e-916c-57a0-b020-a788ca119dc1"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Other newborn problem, specify",
+                  "type": "obs",
+                  "id": "newbornProblemOtherB",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(newbornProblemsB, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+                  }
+                },
+                {
+                  "label": "Newborn resuscitated (oxygen or bag and mask)",
+                  "type": "obs",
+                  "id": "newbornResuscitatedB",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "3ad9ba43-0576-4c95-86f4-94c94168ac18",
+                    "answers": [
+                      {
+                        "label": "Yes",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Treatment outcome",
+                  "type": "obs",
+                  "id": "newbornOutcomeB",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a0a91aed-b559-57eb-a501-af8c39f949e8",
+                    "answers": [
+                      {
+                        "label": "Resuscitated and survived",
+                        "concept": "160429AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Died",
+                        "concept": "160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "birthNotificationGivenB",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "300fa7d4-c9cc-57e5-9a9b-8ad94fec91e8",
+                    "answers": [
+                      {
+                        "label": "Birth notification given to the mother",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornOutcomeB === '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Age at death: days",
+                  "type": "obs",
+                  "id": "ageAtDeathDaysB",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "11a96f59-885d-5d73-8ff7-73dbc77cff2e",
+                    "min": "0",
+                    "max": "28",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeB !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Age at death: hours",
+                  "type": "obs",
+                  "id": "ageAtDeathHoursB",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "1f13c8ef-b14f-5f03-89f9-7a6eefcca1a0",
+                    "min": "0",
+                    "max": "23",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeB !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Cause of death",
+                  "type": "obs",
+                  "id": "causeOfNewbornDeathB",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "9e20fe94-a265-58b2-acc8-decf31bb8ff8",
+                    "answers": [
+                      {
+                        "label": "Prematurity and associated complications",
+                        "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Infection (sepsis)",
+                        "concept": "c3dd2799-d7c2-41c5-a291-fc81f0c6ed47"
+                      },
+                      {
+                        "label": "Asphyxia",
+                        "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeB !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Other cause of death, specify",
+                  "type": "obs",
+                  "id": "causeOfNewbornDeathOtherB",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '159914AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeB !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentB !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeB !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || causeOfNewbornDeathB !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
                 }
               ]
             },
             {
-              "label": "Infant Sex",
-              "type": "obs",
-              "id": "infantSex",
+              "label": "Baby C",
+              "type": "obsGroup",
+              "id": "babyC",
               "questionOptions": {
-                "rendering": "radio",
-                "concept": "0da193c1-6822-41b6-812a-d50bc0537730",
-                "answers": [
-                  {
-                    "concept": "1241a7b5-0187-43ef-8a52-b52ee91f7c1f",
-                    "label": "Male"
-                  },
-                  {
-                    "concept": "8524bad5-7021-4a20-b55c-82b7d3985779",
-                    "label": "Female"
-                  },
-                  {
-                    "concept": "ce7b850b-ab76-4d44-9893-9ea8fa897c7c",
-                    "label": "Undetermined"
-                  }
-                ]
+                "rendering": "group",
+                "concept": "1585AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               },
-              "readonly": false
-            },
-            {
-              "label": "Apgar Score - 1 Minute",
-              "type": "obs",
-              "id": "apgarScore1Minute",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "26bf76c8-34eb-4c4d-b824-aa51eb5696e2",
-                "answers": [
-                  {
-                    "concept": "b312c6aa-d000-4adf-92c7-c04a5aacc9ef",
-                    "label": "0"
-                  },
-                  {
-                    "concept": "2192bceb-2c89-45a7-88d4-e379e9014acd",
-                    "label": "1"
-                  },
-                  {
-                    "concept": "2f3f0dbe-6266-4162-b319-13a70851b52e",
-                    "label": "2"
-                  },
-                  {
-                    "concept": "112cb702-94e3-48f8-bea7-bb69728fa339",
-                    "label": "3"
-                  },
-                  {
-                    "concept": "b55c244e-84e0-40d4-af61-f882213ac321",
-                    "label": "4"
-                  },
-                  {
-                    "concept": "7f8c744d-0c49-4ba7-9077-b2d14a53e743",
-                    "label": "5"
-                  },
-                  {
-                    "concept": "580bb81f-e14e-4821-844d-976a01e4c501",
-                    "label": "6"
-                  },
-                  {
-                    "concept": "f252aef4-00b3-48a7-919a-95a7e9775e77",
-                    "label": "7"
-                  },
-                  {
-                    "concept": "df46852b-73d0-4575-85cd-a5f3f44ff225",
-                    "label": "8"
-                  },
-                  {
-                    "concept": "27bb96ef-4f0e-4351-b96c-85dae1270bb9",
-                    "label": "9"
-                  },
-                  {
-                    "concept": "a1abf370-cf96-452d-b2bb-3a59ea864c55",
-                    "label": "10"
-                  }
-                ]
-              },
-              "readonly": false
-            },
-            {
-              "label": "Apgar Score - 5 Minutes",
-              "type": "obs",
-              "id": "apgarScore5Minutes",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "2e557697-b848-4e90-bbb2-fbc8af6a2aff",
-                "answers": [
-                  {
-                    "concept": "b312c6aa-d000-4adf-92c7-c04a5aacc9ef",
-                    "label": "0"
-                  },
-                  {
-                    "concept": "2192bceb-2c89-45a7-88d4-e379e9014acd",
-                    "label": "1"
-                  },
-                  {
-                    "concept": "2f3f0dbe-6266-4162-b319-13a70851b52e",
-                    "label": "2"
-                  },
-                  {
-                    "concept": "112cb702-94e3-48f8-bea7-bb69728fa339",
-                    "label": "3"
-                  },
-                  {
-                    "concept": "b55c244e-84e0-40d4-af61-f882213ac321",
-                    "label": "4"
-                  },
-                  {
-                    "concept": "7f8c744d-0c49-4ba7-9077-b2d14a53e743",
-                    "label": "5"
-                  },
-                  {
-                    "concept": "580bb81f-e14e-4821-844d-976a01e4c501",
-                    "label": "6"
-                  },
-                  {
-                    "concept": "f252aef4-00b3-48a7-919a-95a7e9775e77",
-                    "label": "7"
-                  },
-                  {
-                    "concept": "df46852b-73d0-4575-85cd-a5f3f44ff225",
-                    "label": "8"
-                  },
-                  {
-                    "concept": "27bb96ef-4f0e-4351-b96c-85dae1270bb9",
-                    "label": "9"
-                  },
-                  {
-                    "concept": "a1abf370-cf96-452d-b2bb-3a59ea864c55",
-                    "label": "10"
-                  }
-                ]
-              },
-              "readonly": false
-            },
-            {
-              "label": "Neonatal Resuscitation Required?",
-              "type": "obs",
-              "id": "neonatalResuscitationRequired",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "0346fd09-8d0e-4ba8-9104-506fa4a2c598",
-                "answers": [
-                  {
-                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "No"
-                  }
-                ]
-              },
-              "readonly": false
-            }
-          ]
-        },
-        {
-          "label": "APGAR Score",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "APGAR Score at 1 minute",
-              "type": "obs",
-              "required": false,
-              "id": "apgar1min",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "159603AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "max": "10",
-                "min": "0"
-              }
-            },
-            {
-              "label": "APGAR Score at 5 minutes",
-              "type": "obs",
-              "required": false,
-              "id": "apgar5min",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "159604AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "max": "10",
-                "min": "0"
-              }
-            },
-            {
-              "label": "APGAR Score at 10 minutes",
-              "type": "obs",
-              "required": false,
-              "id": "apgar10min",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "159605AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "max": "10",
-                "min": "0"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Newborn information",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Sex",
-              "type": "obs",
-              "required": false,
-              "id": "sex",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "3071a2b3-0415-2345-6789-012345abcd07",
-                "answers": [
-                  {
-                    "concept": "1534AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Male"
-                  },
-                  {
-                    "concept": "1535AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Female"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Birth Weight (g)",
-              "type": "obs",
-              "required": false,
-              "id": "birthWeight",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "30415263-4758-6789-0123-456789345678"
-              }
-            },
-            {
-              "label": "Length",
-              "type": "obs",
-              "required": false,
-              "id": "length",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "max": "272",
-                "min": "10"
-              }
-            },
-            {
-              "label": "Gestational Age",
-              "type": "obs",
-              "required": false,
-              "id": "gestationalAge",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "a6d7e8f9-1023-452d-49ef-1234567890cd",
-                "answers": [
-                  {
-                    "concept": "8536475f-6970-8901-5678-234567890123",
-                    "label": "Extremely Preterm GA < 28 wks"
-                  },
-                  {
-                    "concept": "9647586a-7081-9012-6789-345678901234",
-                    "label": "Very Preterm GA <32 weeks"
-                  },
-                  {
-                    "concept": "0758697b-8192-0123-7890-456789012345",
-                    "label": "Early Preterm GA 32 - 34 weeks"
-                  },
-                  {
-                    "concept": "1869708c-9203-1234-8901-567890123456",
-                    "label": "Late Preterm GA 34 -36 wk"
-                  },
-                  {
-                    "concept": "2970819d-0314-2345-9012-678901234567",
-                    "label": "Term GA = 37 weeks"
-                  },
-                  {
-                    "concept": "3081920e-1425-3456-0123-789012345678",
-                    "label": "Post Term GA >41+7 wk"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "BCG Date",
-              "type": "obs",
-              "required": false,
-              "id": "bcgDate",
-              "questionOptions": {
-                "rendering": "date",
-                "concept": "4182b3c4-1526-3456-7890-123456abcde7"
-              },
-              "validators": [
+              "questions": [
                 {
-                  "type": "date",
-                  "allowFutureDates": "false"
+                  "label": "Date and time of birth",
+                  "type": "obs",
+                  "id": "dateTimeBirthC",
+                  "questionOptions": {
+                    "rendering": "datetime",
+                    "concept": "7a1b2c3d-4e5f-6789-0123-456789abcde0"
+                  },
+                  "validators": [
+                    {
+                      "type": "date",
+                      "allowFutureDates": "false"
+                    }
+                  ],
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Birth outcome",
+                  "type": "obs",
+                  "id": "birthOutcomeC",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "8e50019b-d524-4de5-bfb4-a5e5d77dd87c",
+                    "answers": [
+                      {
+                        "label": "Alive",
+                        "concept": "e8b2caff-1807-443b-99bd-8915b6cb6c53"
+                      },
+                      {
+                        "label": "Still birth, fresh",
+                        "concept": "69397700-ca8a-4549-8d10-7a63a4db8eac"
+                      },
+                      {
+                        "label": "Still birth, macerated",
+                        "concept": "b58ec93b-99db-44bd-b5d8-8652b39bb20e"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "APGAR score at 1 minute",
+                  "type": "obs",
+                  "id": "apgar1minC",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159603AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "APGAR score at 5 minutes",
+                  "type": "obs",
+                  "id": "apgar5minC",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159604AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "APGAR score at 10 minutes",
+                  "type": "obs",
+                  "id": "apgar10minC",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "159605AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "10",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Sex",
+                  "type": "obs",
+                  "id": "sexC",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "3071a2b3-0415-2345-6789-012345abcd07",
+                    "answers": [
+                      {
+                        "label": "Male",
+                        "concept": "1534AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Female",
+                        "concept": "1535AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Birth weight (g)",
+                  "type": "obs",
+                  "id": "birthWeightC",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "30415263-4758-6789-0123-456789345678",
+                    "min": "100",
+                    "max": "9999",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "questionInfo": "Three or four digits, whole grams.",
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Length (cm)",
+                  "type": "obs",
+                  "id": "lengthC",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "10",
+                    "max": "70",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    }
+                  ],
+                  "hideSteppers": true,
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Gestational age",
+                  "type": "obs",
+                  "id": "gestationalAgeC",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a6d7e8f9-1023-452d-49ef-1234567890cd",
+                    "answers": [
+                      {
+                        "label": "Extremely preterm (less than 28 weeks)",
+                        "concept": "8536475f-6970-8901-5678-234567890123"
+                      },
+                      {
+                        "label": "Very preterm (less than 32 weeks)",
+                        "concept": "9647586a-7081-9012-6789-345678901234"
+                      },
+                      {
+                        "label": "Early preterm (32 to 34 weeks)",
+                        "concept": "0758697b-8192-0123-7890-456789012345"
+                      },
+                      {
+                        "label": "Late preterm (34 to 36 weeks)",
+                        "concept": "1869708c-9203-1234-8901-567890123456"
+                      },
+                      {
+                        "label": "Term (37 to 40 weeks)",
+                        "concept": "2970819d-0314-2345-9012-678901234567"
+                      },
+                      {
+                        "label": "Post-term (41+7 weeks or more)",
+                        "concept": "3081920e-1425-3456-0123-789012345678"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02'"
+                  }
+                },
+                {
+                  "label": "Newborn's MRN (health ID)",
+                  "type": "obs",
+                  "id": "newbornMrnC",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "164803AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Newborn preventive services given",
+                  "type": "obs",
+                  "id": "newbornPreventiveServicesC",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "4182b3c4-1526-3456-7890-123456abcd08",
+                    "answers": [
+                      {
+                        "label": "Vitamin K",
+                        "concept": "4293c4d5-2637-4567-8901-234567abcd08"
+                      },
+                      {
+                        "label": "TTC eye ointment",
+                        "concept": "6ee2ebb0-d5c2-4ed5-84fd-99fafcebf20d"
+                      },
+                      {
+                        "label": "Chlorhexidine",
+                        "concept": "f4d78c1f-89a0-48f2-9866-a902821087b4"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Vaccinated at birth",
+                  "type": "obs",
+                  "id": "bcgGivenC",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "cabe288f-5728-4d99-bdd5-55e4a89e52ce",
+                    "answers": [
+                      {
+                        "label": "BCG",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "opv0GivenC",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "7e613438-bcac-4804-bd7a-951ca21d1696",
+                    "answers": [
+                      {
+                        "label": "OPV 0",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "hbvGivenC",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "455754ea-697c-45a1-9ab6-b444e0db607e",
+                    "answers": [
+                      {
+                        "label": "HBV",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Any newborn problem identified?",
+                  "type": "obs",
+                  "id": "newbornProblemPresentC",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a428bcd4-4123-58b1-87a0-cc67ada46127",
+                    "answers": [
+                      {
+                        "label": "Yes",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53')"
+                  }
+                },
+                {
+                  "label": "Problem identified",
+                  "type": "obs",
+                  "id": "newbornProblemsC",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "368f03d3-816a-5f57-af4d-dcb24f6b84db",
+                    "answers": [
+                      {
+                        "label": "Prematurity",
+                        "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Sepsis / very severe disease (VSD)",
+                        "concept": "a80f1f49-9249-5086-ac42-432866f24636"
+                      },
+                      {
+                        "label": "Respiratory distress",
+                        "concept": "88def9bc-6eba-433d-ae62-4cf563c00e9c"
+                      },
+                      {
+                        "label": "Perinatal asphyxia",
+                        "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                      },
+                      {
+                        "label": "Low birth weight (LBW)",
+                        "concept": "1797c883-f0b4-4712-a9ab-29385baf4bea"
+                      },
+                      {
+                        "label": "Congenital malformation",
+                        "concept": "1aa6372e-916c-57a0-b020-a788ca119dc1"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Other newborn problem, specify",
+                  "type": "obs",
+                  "id": "newbornProblemOtherC",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || !includes(newbornProblemsC, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+                  }
+                },
+                {
+                  "label": "Newborn resuscitated (oxygen or bag and mask)",
+                  "type": "obs",
+                  "id": "newbornResuscitatedC",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "3ad9ba43-0576-4c95-86f4-94c94168ac18",
+                    "answers": [
+                      {
+                        "label": "Yes",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "No",
+                        "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Treatment outcome",
+                  "type": "obs",
+                  "id": "newbornOutcomeC",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "a0a91aed-b559-57eb-a501-af8c39f949e8",
+                    "answers": [
+                      {
+                        "label": "Resuscitated and survived",
+                        "concept": "160429AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Died",
+                        "concept": "160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "",
+                  "type": "obs",
+                  "id": "birthNotificationGivenC",
+                  "questionOptions": {
+                    "rendering": "checkbox",
+                    "concept": "300fa7d4-c9cc-57e5-9a9b-8ad94fec91e8",
+                    "answers": [
+                      {
+                        "label": "Birth notification given to the mother",
+                        "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornOutcomeC === '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Age at death: days",
+                  "type": "obs",
+                  "id": "ageAtDeathDaysC",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "11a96f59-885d-5d73-8ff7-73dbc77cff2e",
+                    "min": "0",
+                    "max": "28",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeC !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Age at death: hours",
+                  "type": "obs",
+                  "id": "ageAtDeathHoursC",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "1f13c8ef-b14f-5f03-89f9-7a6eefcca1a0",
+                    "min": "0",
+                    "max": "23",
+                    "disallowDecimals": true,
+                    "step": 1
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeC !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  },
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Cause of death",
+                  "type": "obs",
+                  "id": "causeOfNewbornDeathC",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "9e20fe94-a265-58b2-acc8-decf31bb8ff8",
+                    "answers": [
+                      {
+                        "label": "Prematurity and associated complications",
+                        "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Infection (sepsis)",
+                        "concept": "c3dd2799-d7c2-41c5-a291-fc81f0c6ed47"
+                      },
+                      {
+                        "label": "Asphyxia",
+                        "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                      },
+                      {
+                        "label": "Other",
+                        "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeC !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
+                },
+                {
+                  "label": "Other cause of death, specify",
+                  "type": "obs",
+                  "id": "causeOfNewbornDeathOtherC",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "(typeOfBirth !== '8b2c3d4e-5f60-7890-1234-567890abcd02') || (birthOutcomeC !== 'e8b2caff-1807-443b-99bd-8915b6cb6c53' || newbornProblemPresentC !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || newbornOutcomeC !== '160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || causeOfNewbornDeathC !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                  }
                 }
               ]
+            }
+          ]
+        },
+        {
+          "label": "Preventive Services: Maternal HIV Care and Follow-up",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Is the patient known HIV positive linked from ART?",
+              "type": "obs",
+              "id": "mKnownHivPositive",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "49e5c7c4-0d2a-5de0-b99d-d540c17eb823",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
             },
             {
-              "label": "Polio 0 Date",
+              "label": "HIV testing acceptance",
               "type": "obs",
-              "required": false,
-              "id": "polio0Date",
+              "id": "mHivTestAcceptance",
               "questionOptions": {
-                "rendering": "date",
-                "concept": "b7e8f901-2134-463e-5a0f-234567890cde"
+                "rendering": "radio",
+                "concept": "d9e0f1a2-b3c4-4d5e-af67-8b9c0d1e2f3a",
+                "answers": [
+                  {
+                    "label": "HIV test accepted",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "HIV retest accepted",
+                    "concept": "7164cbb2-bde4-54be-929f-18fed15d8e40"
+                  },
+                  {
+                    "label": "Not accepted",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
               },
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                }
-              ]
+              "hide": {
+                "hideWhenExpression": "mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
             },
             {
-              "label": "Essential Newborn Care",
+              "label": "HIV test result",
               "type": "obs",
-              "required": false,
-              "id": "essentialNewbornCare",
-              "questionOptions": {
-                "rendering": "checkbox",
-                "concept": "4182b3c4-1526-3456-7890-123456abcd08",
-                "answers": [
-                  {
-                    "concept": "4293c4d5-2637-4567-8901-234567abcd08",
-                    "label": "Vit K"
-                  },
-                  {
-                    "concept": "6ee2ebb0-d5c2-4ed5-84fd-99fafcebf20d",
-                    "label": "TTC"
-                  },
-                  {
-                    "concept": "6293c4d5-2637-4567-8901-234567abcd10",
-                    "label": "Skin to Skin Contact"
-                  },
-                  {
-                    "concept": "7393c4d5-2637-4567-8901-234567abcd11",
-                    "label": "HBV birth dose"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "Obstetric Complications",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Eclampsia",
-              "type": "obs",
-              "required": false,
-              "id": "eclampsia",
+              "id": "mHivTestResult",
               "questionOptions": {
                 "rendering": "radio",
-                "concept": "3f437d5c-897d-4d2d-a444-02fc4bf4f50b",
+                "concept": "e16fa844-c5bf-4a85-9e01-d9a2b1b7528d",
                 "answers": [
                   {
-                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
-                    "label": "Managed"
+                    "label": "Positive",
+                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
-                    "label": "Referred"
+                    "label": "Negative",
+                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || !(mHivTestAcceptance === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestAcceptance === '7164cbb2-bde4-54be-929f-18fed15d8e40')"
               }
             },
             {
-              "label": "APH (Antepartum Hemorrhage)",
+              "label": "HIV positive delivery linked to PMTCT",
               "type": "obs",
-              "required": false,
-              "id": "aph",
+              "id": "mPmtctLinkage",
               "questionOptions": {
                 "rendering": "radio",
-                "concept": "1ca5692c-7375-4ed4-bf17-9456f3f03def",
+                "concept": "56bb274d-8240-5336-ad95-9856a3e69661",
                 "answers": [
                   {
-                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
-                    "label": "Managed"
+                    "label": "Same facility",
+                    "concept": "163266AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
-                    "label": "Referred"
+                    "label": "Other facility",
+                    "concept": "2a935d2a-a61f-4dae-aec8-3b8b8a0d3da1"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "mHivTestResult !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
-              "label": "PPH (Postpartum Hemorrhage)",
+              "label": "Target population category",
               "type": "obs",
-              "required": false,
-              "id": "pph",
+              "id": "mTargetPopulation",
               "questionOptions": {
                 "rendering": "radio",
-                "concept": "0d2bd8e5-37bf-4889-945f-29df444c1904",
+                "concept": "b4222c91-c99a-420b-bfe6-b0719cd93c0a",
                 "answers": [
                   {
-                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
-                    "label": "Managed"
+                    "label": "Female commercial sex workers",
+                    "concept": "160579AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
-                    "label": "Referred"
+                    "label": "Long distance drivers",
+                    "concept": "162198AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Mobile workers / daily labourers",
+                    "concept": "9ace0312-2200-40c3-ac68-93f48c132988"
+                  },
+                  {
+                    "label": "Prisoners",
+                    "concept": "162277AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Orphans and vulnerable children (OVC)",
+                    "concept": "9647586e-1081-901m-6345-7ef89abcdef0"
+                  },
+                  {
+                    "label": "Children of people living with HIV",
+                    "concept": "0758697f-2192-012n-7456-8ef9abcdef01"
+                  },
+                  {
+                    "label": "Partners of people living with HIV",
+                    "concept": "a1c83cfe-bc4d-4b81-b7b1-a594d43aa4c1"
+                  },
+                  {
+                    "label": "Other most at-risk populations (MARPs)",
+                    "concept": "9a1b3c4d-6e8f-7890-1234-567890123f0a"
+                  },
+                  {
+                    "label": "General population",
+                    "concept": "166430AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
-              "label": "PROM/Sepsis",
+              "label": "Counselled on feeding options",
               "type": "obs",
-              "required": false,
-              "id": "promSepsis",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "6215b2ce-dbf4-4575-b450-17af0ce38df4",
-                "answers": [
-                  {
-                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
-                    "label": "Managed"
-                  },
-                  {
-                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
-                    "label": "Referred"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Obstructed/Prolonged Labor",
-              "type": "obs",
-              "required": false,
-              "id": "obstructedLabor",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "09d32fa6-38d5-4897-8bcc-b774217d6922",
-                "answers": [
-                  {
-                    "concept": "fdaad4b0-e099-46c2-94fa-882079fc24f6",
-                    "label": "Managed"
-                  },
-                  {
-                    "concept": "f672a8e7-9fe6-42ce-a779-63da9c57a858",
-                    "label": "Referred"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Ruptured Uterus",
-              "type": "obs",
-              "required": false,
-              "id": "rupturedUterus",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "0b85ecdc-bb01-4620-8e38-2ec845269cdf",
-                "answers": [
-                  {
-                    "concept": "8521a0ac-3d02-4b8b-9ad0-aec109ad1f19",
-                    "label": "Repaired"
-                  },
-                  {
-                    "concept": "92fc81c7-a695-4007-9abc-d9c78263cf22",
-                    "label": "Hysterectomy"
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "label": "HIV Testing and Treatment",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "HIV Counseling and Testing Offered",
-              "type": "obs",
-              "required": false,
-              "id": "hivCounselingOffered",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "164163AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "answers": [
-                  {
-                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "No"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "HIV Testing Accepted",
-              "type": "obs",
-              "required": false,
-              "id": "hivTestingAccepted",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "164401AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "answers": [
-                  {
-                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "No"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "HIV Test Result",
-              "type": "obs",
-              "required": false,
-              "id": "hivTestResult",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "1396AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "answers": [
-                  {
-                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Positive"
-                  },
-                  {
-                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Negative"
-                  },
-                  {
-                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Unknown"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "ARV Treatment for Mother (by type)",
-              "type": "obs",
-              "required": false,
-              "id": "arvTreatmentMother",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "8dc8b18b-d283-4821-a459-23f433a821d8"
-              }
-            },
-            {
-              "label": "ARV Treatment for Newborn (by type)",
-              "type": "obs",
-              "required": false,
-              "id": "arvTreatmentNewborn",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "576026de-c255-4932-ac4c-688e09301115"
-              }
-            },
-            {
-              "label": "Feeding Options",
-              "type": "obs",
-              "required": false,
               "id": "feedingOptions",
               "questionOptions": {
                 "rendering": "radio",
-                "concept": "1151AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "concept": "aee211d3-2d47-548d-8ad3-4cbdf75cbea8",
                 "answers": [
                   {
-                    "concept": "5526AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "EBF"
+                    "label": "Exclusive breastfeeding",
+                    "concept": "a550e6fa-1f72-5a40-b853-837425e4ad0d"
                   },
                   {
-                    "concept": "1595AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "ERF"
+                    "label": "Exclusive replacement feeding",
+                    "concept": "1595AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "6046AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Mixed BF"
+                    "label": "Mixed feeding",
+                    "concept": "6046AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Time of first feeding after birth",
+              "type": "obs",
+              "id": "feedingTiming",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "74fef7d6-04f8-5d8d-a767-b9fea55b9835",
+                "answers": [
+                  {
+                    "label": "Less than 1 hour",
+                    "concept": "529c1f19-3a9d-57db-ad1d-8187a8d17c31"
+                  },
+                  {
+                    "label": "1 to 2 hours",
+                    "concept": "87fe1392-ae8a-598b-9393-d8fb6b0f4e93"
+                  },
+                  {
+                    "label": "More than 2 hours",
+                    "concept": "bf2e336d-7225-5793-91f0-3c61ffa1745e"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(feedingOptions)"
+              }
+            },
+            {
+              "label": "Mother's ART regimen",
+              "type": "obs",
+              "id": "mArtRegimen",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "c5960718-9203-1234-5678-901234890123",
+                "answers": [
+                  {
+                    "label": "1c = AZT-3TC-NVP",
+                    "concept": "d6071829-0314-2345-6789-012345901234"
+                  },
+                  {
+                    "label": "1d = AZT-3TC-EFV",
+                    "concept": "09304152-3647-5678-9012-345678234567"
+                  },
+                  {
+                    "label": "1e = TDF-3TC-EFV",
+                    "concept": "43748596-7081-9012-3456-789012678901"
+                  },
+                  {
+                    "label": "1f = TDF-FTC-NVP",
+                    "concept": "164854AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "1j = TDF-3TC-DTG",
+                    "concept": "db8d644d-0fbf-5a14-90f7-f3ae78730726"
+                  },
+                  {
+                    "label": "1g = Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestResult === '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            },
+            {
+              "label": "Other ART regimen, specify",
+              "type": "obs",
+              "id": "mArtRegimenOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "!(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestResult === '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || mArtRegimen !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Did the newborn start ARV prophylaxis AZT + NVP (for 6 or 12 weeks)?",
+              "type": "obs",
+              "id": "mInfantArv",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "41526374-5869-7890-1234-567890456789",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestResult === '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Partner HIV Testing",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Partner HIV testing accepted",
+              "type": "obs",
+              "id": "mPartnerTestAccepted",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "92c498f6-db8c-59df-898a-b16453a06077",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestResult === '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            },
+            {
+              "label": "Partner HIV test result",
+              "type": "obs",
+              "id": "mPartnerTestResult",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "02b29c2c-3635-4e09-9a52-0a06efcc11da",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Indeterminate",
+                    "concept": "1138AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestResult === '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || mPartnerTestAccepted !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "HIV positive partner linked to ART",
+              "type": "obs",
+              "id": "mPartnerLinkedToArt",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "414e43fc-c49d-5837-bdb9-ba2521f3b825",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestResult === '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || mPartnerTestResult !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Partner target population category",
+              "type": "obs",
+              "id": "mPartnerTargetPopulation",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "98ca1406-6047-57b6-a156-8d9f1eaa1f0e",
+                "answers": [
+                  {
+                    "label": "Long distance drivers",
+                    "concept": "162198AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Mobile workers / daily labourers",
+                    "concept": "9ace0312-2200-40c3-ac68-93f48c132988"
+                  },
+                  {
+                    "label": "Prisoners",
+                    "concept": "162277AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Orphans and vulnerable children (OVC)",
+                    "concept": "9647586e-1081-901m-6345-7ef89abcdef0"
+                  },
+                  {
+                    "label": "Children of people living with HIV",
+                    "concept": "0758697f-2192-012n-7456-8ef9abcdef01"
+                  },
+                  {
+                    "label": "Partners of people living with HIV",
+                    "concept": "a1c83cfe-bc4d-4b81-b7b1-a594d43aa4c1"
+                  },
+                  {
+                    "label": "Other most at-risk populations (MARPs)",
+                    "concept": "9a1b3c4d-6e8f-7890-1234-567890123f0a"
+                  },
+                  {
+                    "label": "General population",
+                    "concept": "166430AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(mKnownHivPositive === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || mHivTestResult === '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Family Planning",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Immediate postpartum family planning (IPPFP)",
+              "type": "obs",
+              "id": "ippfpAcceptance",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "1e6f7081-9203-1234-ef01-56789012345a",
+                "answers": [
+                  {
+                    "label": "New acceptor",
+                    "concept": "763a1d59-f3b5-492a-ba63-f0a1562ce441"
+                  },
+                  {
+                    "label": "Repeat acceptor",
+                    "concept": "6bee05c0-d9e0-4c5f-9a8a-3cbad70fdc9d"
+                  },
+                  {
+                    "label": "Non acceptor",
+                    "concept": "47a7b9e1-9917-470d-9647-f82a29860845"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Type of immediate PPFP method received (0 to 48 hours)",
+              "type": "obs",
+              "id": "ippfpMethod",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "f5d93f22-7547-4381-8e7a-c8790532cdc6",
+                "answers": [
+                  {
+                    "label": "Progestin only pill (POP)",
+                    "concept": "e7b2e98b-4022-42d2-a2c7-6aa79ff184e5"
+                  },
+                  {
+                    "label": "Implant",
+                    "concept": "9937be1d-a516-48a1-8e56-68abf0e7d754"
+                  },
+                  {
+                    "label": "Intrauterine contraceptive device (IUCD)",
+                    "concept": "c69ea33f-4cc3-42ea-909b-5d7403bb3c3c"
+                  },
+                  {
+                    "label": "Tubal ligation",
+                    "concept": "3d006620-e869-4605-a69b-05589959dbe0"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(ippfpAcceptance) || ippfpAcceptance === '47a7b9e1-9917-470d-9647-f82a29860845'"
+              }
+            },
+            {
+              "label": "Other method, specify",
+              "type": "obs",
+              "id": "ippfpMethodOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "3c91abac-2549-5842-be00-7b50ace2c51f"
+              },
+              "hide": {
+                "hideWhenExpression": "ippfpMethod !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             }
           ]

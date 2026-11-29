@@ -1,7 +1,7 @@
 {
   "name": "Safe Abortion",
   "description": "Records safe abortion and post-abortion care services, including gestational age, referral source, procedure performed, pain management, complications, outcome, medical abortion follow-up and family planning method accepted.",
-  "version": "2.0",
+  "version": "2.1",
   "published": true,
   "uuid": "1e55759a-04ca-4c6f-9d26-d7fbf1497e34",
   "retired": false,
@@ -68,17 +68,6 @@
           "label": "Patient Information",
           "isExpanded": "true",
           "questions": [
-            {
-              "label": "Number of living children",
-              "type": "obs",
-              "required": "false",
-              "id": "numberOfLivingChildren",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "1825AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-              },
-              "hideSteppers": true
-            },
             {
               "label": "Accepted Family Planning methods",
               "type": "obs",
@@ -298,62 +287,296 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Weeks of current gestation by LMP method",
+              "label": "LNMP date",
               "type": "obs",
-              "required": "false",
+              "id": "lnmp",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "af229755-0bee-4bb8-975a-7bacd689e388"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "(!isEmpty(lnmpNotKnown) && arrayContains(lnmpNotKnown, '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              }
+            },
+            {
+              "label": " ",
+              "type": "obs",
+              "id": "lnmpNotKnown",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "9f9c3a0c-0112-50ed-b6ac-0e2f99bde8b4",
+                "answers": [
+                  {
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "LNMP not known"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Ultrasound performed within 24 weeks of GA?",
+              "type": "obs",
+              "id": "usBefore24",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "daa2270a-2d64-5891-b1ba-bbbd5834218a",
+                "answers": [
+                  {
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "No"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(!isEmpty(lnmpNotKnown) && arrayContains(lnmpNotKnown, '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              }
+            },
+            {
+              "label": "Ultrasound date",
+              "type": "obs",
+              "id": "usDate",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "163165AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "isEmpty(usBefore24)"
+              }
+            },
+            {
+              "label": "Gestational age at the ultrasound (or estimated GA): weeks",
+              "type": "obs",
+              "id": "usGaWeeks",
+              "questionOptions": {
+                "concept": "163166AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "rendering": "number",
+                "disallowDecimals": true,
+                "step": 1,
+                "min": "0",
+                "max": "45"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(usBefore24)"
+              }
+            },
+            {
+              "label": "Gestational age at the ultrasound (or estimated GA): days",
+              "type": "obs",
+              "id": "usGaDays",
+              "questionOptions": {
+                "concept": "d0c75bf3-938a-513b-952e-d9ccf1abf237",
+                "rendering": "number",
+                "disallowDecimals": true,
+                "step": 1,
+                "min": "0",
+                "max": "6"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(usBefore24)"
+              }
+            },
+            {
+              "label": "Current GA: weeks",
+              "type": "obs",
               "id": "gestationByLMP",
               "questionOptions": {
-                "rendering": "number",
                 "concept": "1438AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "rendering": "number",
+                "disallowDecimals": true,
+                "step": 1,
                 "min": "0",
                 "max": "45",
-                "disallowDecimals": true,
-                "step": 1
+                "calculate": {
+                  "calculateExpression": "(((isEmpty(lnmpNotKnown) ? (isEmpty(lnmp) ? null : Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000)) : ((isEmpty(usDate) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(usDate).setHours(0,0,0,0)) / 86400000)))) === null || ((isEmpty(lnmpNotKnown) ? (isEmpty(lnmp) ? null : Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000)) : ((isEmpty(usDate) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(usDate).setHours(0,0,0,0)) / 86400000)))) < 0) ? null : Math.floor(((isEmpty(lnmpNotKnown) ? (isEmpty(lnmp) ? null : Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000)) : ((isEmpty(usDate) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(usDate).setHours(0,0,0,0)) / 86400000)))) / 7)"
+                }
               },
               "hideSteppers": true
             },
             {
-              "label": "Additional days of gestation by LMP (0-6)",
+              "label": "Current GA: days",
               "type": "obs",
               "id": "gestationDaysByLMP",
               "questionOptions": {
+                "concept": "f9a0b1c2-d3e4-4f5a-6b78-c9d0e1f2a3b4",
                 "rendering": "number",
-                "concept": "69af8936-2bfc-5116-9fe1-4a8d5c520c32",
+                "disallowDecimals": true,
+                "step": 1,
                 "min": "0",
                 "max": "6",
-                "step": 1,
-                "disallowDecimals": true
+                "calculate": {
+                  "calculateExpression": "(((isEmpty(lnmpNotKnown) ? (isEmpty(lnmp) ? null : Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000)) : ((isEmpty(usDate) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(usDate).setHours(0,0,0,0)) / 86400000)))) === null || ((isEmpty(lnmpNotKnown) ? (isEmpty(lnmp) ? null : Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000)) : ((isEmpty(usDate) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(usDate).setHours(0,0,0,0)) / 86400000)))) < 0) ? null : ((isEmpty(lnmpNotKnown) ? (isEmpty(lnmp) ? null : Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000)) : ((isEmpty(usDate) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(usDate).setHours(0,0,0,0)) / 86400000)))) % 7"
+                }
               },
               "hideSteppers": true
             },
             {
-              "label": "Weeks of current gestation by examination",
+              "label": "Gravida",
               "type": "obs",
-              "required": "false",
-              "id": "gestationByExamination",
+              "id": "gravida",
               "questionOptions": {
                 "rendering": "number",
-                "concept": "7ea41be1-d153-4182-ac7b-34a32dfce529",
-                "min": "0",
-                "max": "45",
+                "concept": "5624AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "1",
+                "max": "30",
                 "disallowDecimals": true,
                 "step": 1
               },
               "hideSteppers": true
             },
             {
-              "label": "Additional days of gestation by examination (0-6)",
+              "label": "Para",
               "type": "obs",
-              "id": "gestationDaysByExamination",
+              "id": "para",
               "questionOptions": {
                 "rendering": "number",
-                "concept": "84f49308-0af5-5ecb-b3d8-f744def1eace",
+                "concept": "ce38ecf3-10ca-4227-bb48-5db53e9588cd",
                 "min": "0",
-                "max": "6",
-                "step": 1,
-                "disallowDecimals": true
+                "max": "30",
+                "disallowDecimals": true,
+                "step": 1
               },
               "hideSteppers": true
+            },
+            {
+              "label": "Abortion",
+              "type": "obs",
+              "id": "abortions",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1823AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "max": "30",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Number of living children",
+              "type": "obs",
+              "required": "false",
+              "id": "numberOfLivingChildren",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "164894AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hideSteppers": true
+            }
+          ]
+        },
+        {
+          "label": "Service Given",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Service given",
+              "type": "obs",
+              "id": "serviceGiven",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "05092384-4e6f-5598-aa79-6192be5de1af",
+                "answers": [
+                  {
+                    "label": "Safe abortion",
+                    "concept": "55146024-766d-42dd-bcc6-985a50faedd0"
+                  },
+                  {
+                    "label": "Post abortion care",
+                    "concept": "40c38364-d773-524a-aa95-dcd0fe39025b"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Reason for safe abortion",
+              "type": "obs",
+              "id": "reasonForSafeAbortion",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "4e701071-7970-41e8-a9bb-9e977d6e4753",
+                "answers": [
+                  {
+                    "label": "Rape",
+                    "concept": "e4a7e9bc-af73-5573-8b75-79e74cd6d9c4"
+                  },
+                  {
+                    "label": "Incest",
+                    "concept": "164821AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Maternal condition",
+                    "concept": "1600AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Fetal deformity",
+                    "concept": "3df2d31e-95fd-4f58-893b-45f817b91d6c"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!includes(serviceGiven, '55146024-766d-42dd-bcc6-985a50faedd0')"
+              }
+            },
+            {
+              "label": "Diagnosis for post abortion care",
+              "type": "obs",
+              "id": "postAbortionDiagnosis",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "7573565b-d0a4-4c55-aacc-45b4e28c7e72",
+                "answers": [
+                  {
+                    "label": "Incomplete abortion",
+                    "concept": "26cff2c7-ab74-46fd-8555-e01455e7d871"
+                  },
+                  {
+                    "label": "Inevitable abortion",
+                    "concept": "164823AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Missed abortion",
+                    "concept": "134100AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!includes(serviceGiven, '40c38364-d773-524a-aa95-dcd0fe39025b')"
+              }
+            },
+            {
+              "label": "Other diagnosis, specify",
+              "type": "obs",
+              "id": "postAbortionDiagnosisOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "!includes(serviceGiven, '40c38364-d773-524a-aa95-dcd0fe39025b') || postAbortionDiagnosis !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
             }
           ]
         },
@@ -398,6 +621,18 @@
               }
             },
             {
+              "label": "Other abortion procedure, specify",
+              "type": "obs",
+              "id": "abortionProcedureOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "abortionProcedure !== 'fdf9bde9-3564-4a5b-99e8-495e36839229'"
+              }
+            },
+            {
               "label": "Pain management given",
               "type": "obs",
               "required": "false",
@@ -416,11 +651,103 @@
                   }
                 ]
               }
+            },
+            {
+              "label": "Drug provided (analgesic, anaesthesia, sedation) and dose",
+              "type": "obsGroup",
+              "id": "painMedication",
+              "questionOptions": {
+                "rendering": "repeating",
+                "concept": "ab141375-0146-56ba-92cb-235db973a9c9",
+                "repeatOptions": {
+                  "addText": "Add medication given"
+                }
+              },
+              "questions": [
+                {
+                  "label": "Medication given",
+                  "type": "obs",
+                  "id": "medicationGiven",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "6c122334-4556-2348-6782-0b12345678ab"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "painManagement !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
+                },
+                {
+                  "label": "Dose",
+                  "type": "obs",
+                  "id": "medicationDose",
+                  "questionOptions": {
+                    "rendering": "text",
+                    "concept": "dfe0c863-4c11-4a34-87da-cb3dc3481ab8"
+                  },
+                  "hide": {
+                    "hideWhenExpression": "painManagement !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                  }
+                }
+              ]
+            },
+            {
+              "label": "Managed as",
+              "type": "obs",
+              "id": "managedAs",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "3f4ac2b6-9cda-4032-8ce4-fa732166b1aa",
+                "answers": [
+                  {
+                    "label": "Outpatient",
+                    "concept": "160542AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Inpatient",
+                    "concept": "160536AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Referred",
+                    "concept": "c4bcc00d-14b3-56c3-b572-3f2f631216a7"
+                  },
+                  {
+                    "label": "Counselled",
+                    "concept": "7a8169e4-9060-4a1d-aa33-116629ddd4c8"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Other treatment provided",
+              "type": "obs",
+              "id": "otherTreatment",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "006e477d-ac4e-40ab-9160-e48cc93d703c",
+                "answers": [
+                  {
+                    "label": "Counselling",
+                    "concept": "1ae5c8bf-9d3f-4469-8dcb-674e5eb413d9"
+                  },
+                  {
+                    "label": "Screening",
+                    "concept": "a7d389ee-f867-4227-9b6d-5067246bea4c"
+                  },
+                  {
+                    "label": "Diagnosis and/or treatment for other SRH needs",
+                    "concept": "a617255e-b461-4b21-8a09-bbb58c4914b8"
+                  },
+                  {
+                    "label": "None",
+                    "concept": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
             }
           ]
         },
         {
-          "label": "Outcome and Follow-up",
+          "label": "Outcome",
           "isExpanded": "true",
           "questions": [
             {
@@ -452,13 +779,281 @@
               }
             },
             {
+              "label": "Complications",
+              "type": "obs",
+              "id": "abortionComplications",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "a5e4c8d9-7034-4926-86a6-f3f06bc07f96",
+                "answers": [
+                  {
+                    "label": "None",
+                    "concept": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Death",
+                    "concept": "160432AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
               "label": "Remarks",
               "type": "obs",
-              "required": "false",
               "id": "remarks",
               "questionOptions": {
                 "rendering": "textarea",
                 "concept": "6f789012-3456-7890-6f78-901234567890"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Family Planning",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Is there expressed desire for family planning?",
+              "type": "obs",
+              "id": "fpDesire",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "f25650b1-f289-408c-b6aa-c114e554c291",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Family planning acceptance",
+              "type": "obs",
+              "id": "fpAcceptance",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "1e6f7081-9203-1234-ef01-56789012345a",
+                "answers": [
+                  {
+                    "label": "New acceptor",
+                    "concept": "763a1d59-f3b5-492a-ba63-f0a1562ce441"
+                  },
+                  {
+                    "label": "Repeat acceptor",
+                    "concept": "6bee05c0-d9e0-4c5f-9a8a-3cbad70fdc9d"
+                  },
+                  {
+                    "label": "Non acceptor",
+                    "concept": "47a7b9e1-9917-470d-9647-f82a29860845"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "fpDesire !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Post abortion contraceptive method provided",
+              "type": "obs",
+              "id": "postAbortionContraceptive",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "d104e207-545e-4895-8130-f00d361fb3e8",
+                "answers": [
+                  {
+                    "label": "Male condom",
+                    "concept": "164813AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Female condom",
+                    "concept": "164814AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Oral contraceptive",
+                    "concept": "159783AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Emergency contraceptive",
+                    "concept": "160570AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Injectable",
+                    "concept": "5279AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Depo-Provera",
+                    "concept": "301b1b09-d886-4857-a695-a1ae0b811188"
+                  },
+                  {
+                    "label": "Female sterilization",
+                    "concept": "1472AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Male sterilization",
+                    "concept": "1489AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "IUCD",
+                    "concept": "5275AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Implant",
+                    "concept": "159589AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "fpDesire !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || isEmpty(fpAcceptance) || fpAcceptance === '47a7b9e1-9917-470d-9647-f82a29860845'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "HIV Assessment",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "HIV test acceptance",
+              "type": "obs",
+              "id": "aHivTestAcceptance",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "d9e0f1a2-b3c4-4d5e-af67-8b9c0d1e2f3a",
+                "answers": [
+                  {
+                    "label": "HIV test accepted",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "HIV retest accepted",
+                    "concept": "7164cbb2-bde4-54be-929f-18fed15d8e40"
+                  },
+                  {
+                    "label": "Not accepted",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "false"
+              }
+            },
+            {
+              "label": "HIV test result",
+              "type": "obs",
+              "id": "aHivTestResult",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "e16fa844-c5bf-4a85-9e01-d9a2b1b7528d",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "(false) || !(aHivTestAcceptance === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || aHivTestAcceptance === '7164cbb2-bde4-54be-929f-18fed15d8e40')"
+              }
+            },
+            {
+              "label": "HIV test result received with post-test counselling",
+              "type": "obs",
+              "id": "aPostTestCounselling",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "159382AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!(aHivTestAcceptance === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || aHivTestAcceptance === '7164cbb2-bde4-54be-929f-18fed15d8e40')"
+              }
+            },
+            {
+              "label": "Is the HIV positive client linked to ART?",
+              "type": "obs",
+              "id": "aHivLinkedToArt",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "cb5b81ab-bf37-4e9f-9945-7ca5664edb6c",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "aHivTestResult !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Target population category",
+              "type": "obs",
+              "id": "aTargetPopulation",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "b4222c91-c99a-420b-bfe6-b0719cd93c0a",
+                "answers": [
+                  {
+                    "label": "Female commercial sex workers",
+                    "concept": "160579AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Long distance drivers",
+                    "concept": "162198AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Mobile workers / daily labourers",
+                    "concept": "9ace0312-2200-40c3-ac68-93f48c132988"
+                  },
+                  {
+                    "label": "Prisoners",
+                    "concept": "162277AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Orphans and vulnerable children (OVC)",
+                    "concept": "9647586e-1081-901m-6345-7ef89abcdef0"
+                  },
+                  {
+                    "label": "Children of people living with HIV",
+                    "concept": "0758697f-2192-012n-7456-8ef9abcdef01"
+                  },
+                  {
+                    "label": "Partners of people living with HIV",
+                    "concept": "a1c83cfe-bc4d-4b81-b7b1-a594d43aa4c1"
+                  },
+                  {
+                    "label": "Other most at-risk populations (MARPs)",
+                    "concept": "9a1b3c4d-6e8f-7890-1234-567890123f0a"
+                  },
+                  {
+                    "label": "General population",
+                    "concept": "166430AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
               }
             }
           ]
@@ -562,7 +1157,7 @@
               "id": "diagnosis",
               "questionOptions": {
                 "rendering": "textarea",
-                "concept": "161602AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                "concept": "5809a2b3-3ca3-b23e-8567-9ef012345678"
               }
             }
           ]

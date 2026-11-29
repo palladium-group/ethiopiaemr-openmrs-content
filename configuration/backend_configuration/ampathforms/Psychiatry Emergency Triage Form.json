@@ -1,7 +1,7 @@
 {
   "name": "Psychiatry Emergency Triage Form",
   "description": "Used at psychiatric emergency triage to record vital signs and body measurements and to determine severity of illness, based on danger to self, danger to others or grave disability due to a mental disorder.",
-  "version": "1.2",
+  "version": "1.3",
   "published": true,
   "uuid": "fe0f8f4c-98ae-46a6-a882-66e61ef4b500",
   "retired": false,
@@ -192,6 +192,88 @@
                   "message": "SpO2 below 94%."
                 }
               ]
+            },
+            {
+              "label": "Oxygen administration status",
+              "type": "obs",
+              "id": "pOxygenStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "2c9764d5-f646-4c1b-898e-b6f426c028b9",
+                "answers": [
+                  {
+                    "label": "Room air",
+                    "concept": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Oxygen supplementation",
+                    "concept": "cf833575-ef91-5999-a3b6-0991705fb259"
+                  },
+                  {
+                    "label": "Unable to obtain",
+                    "concept": "f0292d6d-3082-426a-b53d-b4a8c35f21ee"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Oxygen delivery / respiratory support type",
+              "type": "obs",
+              "id": "pOxygenMethod",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "39ba7fca-8b2c-5d4c-a703-04b10205e943",
+                "answers": [
+                  {
+                    "label": "Nasal cannula",
+                    "concept": "7944948c-0a13-474c-a5c6-8b302a90f686"
+                  },
+                  {
+                    "label": "Simple face mask",
+                    "concept": "ddb91cbd-fd9b-41db-bff2-258479172013"
+                  },
+                  {
+                    "label": "Non-rebreather mask",
+                    "concept": "ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "(pOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259')"
+              }
+            },
+            {
+              "label": "Oxygen flow rate (L/min)",
+              "type": "obs",
+              "id": "pOxygenFlowRate",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a84241e7-a750-4821-8838-5f4d7ea18576",
+                "min": "0",
+                "max": "60",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(pOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((pOxygenMethod) === '7944948c-0a13-474c-a5c6-8b302a90f686' || (pOxygenMethod) === 'ddb91cbd-fd9b-41db-bff2-258479172013' || (pOxygenMethod) === 'ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Other support type and settings, specify",
+              "type": "obs",
+              "id": "pOxygenOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "(pOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((pOxygenMethod) === '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              }
             }
           ]
         },
@@ -206,8 +288,9 @@
               "questionOptions": {
                 "rendering": "number",
                 "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01
+                "min": "10",
+                "step": 0.01,
+                "max": "272"
               },
               "questionInfo": "Normal range: 30–300 cm"
             },

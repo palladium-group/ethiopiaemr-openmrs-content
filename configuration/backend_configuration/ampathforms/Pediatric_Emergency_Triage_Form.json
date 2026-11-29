@@ -1,7 +1,7 @@
 {
   "name": "Pediatrics Emergency Triage Form",
   "description": "Used to triage sick newborns and children at the pediatric emergency department or outpatient clinic. It opens with the triage type (neonate, pediatric emergency or pediatric OPD) and records vital signs, anthropometry, the emergency and priority signs for that type, the assigned triage level, immediate actions for newborns, and basic and referral information.",
-  "version": "1.4",
+  "version": "1.5",
   "published": true,
   "uuid": "070e7d10-c6b8-4540-9718-5908738039c3",
   "retired": false,
@@ -366,96 +366,358 @@
               }
             },
             {
-              "label": "Oxygen delivery",
+              "label": "Oxygen administration status",
               "type": "obs",
-              "id": "oxygenDelivery",
+              "id": "kOxygenStatus",
               "questionOptions": {
                 "rendering": "radio",
                 "concept": "2c9764d5-f646-4c1b-898e-b6f426c028b9",
                 "answers": [
                   {
-                    "concept": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Room air"
+                    "label": "Room air",
+                    "concept": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "4fa4c5fa-bfcf-42ca-b608-316eb7a988c6",
-                    "label": "Nasal oxygen"
+                    "label": "Oxygen supplementation",
+                    "concept": "cf833575-ef91-5999-a3b6-0991705fb259"
                   },
                   {
-                    "concept": "e9172fb7-3860-49de-ac30-678caf11f785",
-                    "label": "Face mask"
-                  },
-                  {
-                    "concept": "91e99b02-2be8-446f-9af2-ac07d77c9c0c",
-                    "label": "CPAP"
-                  },
-                  {
-                    "concept": "165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Mechanical ventilation"
+                    "label": "Unable to obtain",
+                    "concept": "f0292d6d-3082-426a-b53d-b4a8c35f21ee"
                   }
                 ]
               },
-              "required": "true",
-              "readonly": false,
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "(isEmpty(pediatricTriageType))"
+              },
+              "required": "true"
+            },
+            {
+              "label": "Oxygen delivery / respiratory support type",
+              "type": "obs",
+              "id": "kOxygenMethod1",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "39ba7fca-8b2c-5d4c-a703-04b10205e943",
+                "answers": [
+                  {
+                    "label": "Nasal prongs",
+                    "concept": "7944948c-0a13-474c-a5c6-8b302a90f686"
+                  },
+                  {
+                    "label": "Oxygen hood / head box",
+                    "concept": "964ba44d-1c4a-46f1-b4e8-5cefc17b688b"
+                  },
+                  {
+                    "label": "High-flow nasal cannula (HFNC)",
+                    "concept": "8782c6b6-938b-4470-8e12-6450598c726c"
+                  },
+                  {
+                    "label": "CPAP",
+                    "concept": "91e99b02-2be8-446f-9af2-ac07d77c9c0c"
+                  },
+                  {
+                    "label": "Bag-valve-mask (BVM)",
+                    "concept": "089773bf-4080-4ecf-ae02-ce11dfa444cc"
+                  },
+                  {
+                    "label": "Mechanical ventilation",
+                    "concept": "165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (pediatricTriageType !== 'a28928a7-af76-5dd4-acee-7ff619b513df') || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259')"
               }
             },
             {
-              "label": "Oxygen Liter (L)",
+              "label": "Oxygen delivery / respiratory support type",
               "type": "obs",
-              "id": "oxygenLiter",
+              "id": "kOxygenMethod2",
               "questionOptions": {
-                "rendering": "number",
-                "concept": "97f70c8d-95e9-42da-87d5-8a2a6ccd9c20",
-                "step": 0.5,
-                "min": "0"
+                "rendering": "radio",
+                "concept": "39ba7fca-8b2c-5d4c-a703-04b10205e943",
+                "answers": [
+                  {
+                    "label": "Nasal cannula",
+                    "concept": "7944948c-0a13-474c-a5c6-8b302a90f686"
+                  },
+                  {
+                    "label": "Simple face mask",
+                    "concept": "ddb91cbd-fd9b-41db-bff2-258479172013"
+                  },
+                  {
+                    "label": "Non-rebreather mask",
+                    "concept": "ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e"
+                  },
+                  {
+                    "label": "High-flow nasal cannula (HFNC)",
+                    "concept": "8782c6b6-938b-4470-8e12-6450598c726c"
+                  },
+                  {
+                    "label": "CPAP",
+                    "concept": "91e99b02-2be8-446f-9af2-ac07d77c9c0c"
+                  },
+                  {
+                    "label": "BiPAP",
+                    "concept": "47be70c2-2498-4ba9-9da2-53261e63796d"
+                  },
+                  {
+                    "label": "Bag-valve-mask (BVM)",
+                    "concept": "089773bf-4080-4ecf-ae02-ce11dfa444cc"
+                  },
+                  {
+                    "label": "Mechanical ventilation",
+                    "concept": "165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
               },
-              "readonly": false,
               "hide": {
-                "hideWhenExpression": "(!oxygenDelivery || oxygenDelivery === '162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || (isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
-              },
-              "hideSteppers": true
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (pediatricTriageType !== '160473AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259')"
+              }
             },
             {
-              "label": "Fraction of Inspired Oxygen (FiO2) (%)",
+              "label": "Oxygen delivery / respiratory support type",
               "type": "obs",
-              "id": "fio2",
+              "id": "kOxygenMethod3",
               "questionOptions": {
-                "rendering": "number",
-                "concept": "f759d9d0-d25e-4aa0-8fd8-d7160f7b3859",
-                "step": 1,
-                "min": "0",
-                "max": "100"
+                "rendering": "radio",
+                "concept": "39ba7fca-8b2c-5d4c-a703-04b10205e943",
+                "answers": [
+                  {
+                    "label": "Nasal cannula",
+                    "concept": "7944948c-0a13-474c-a5c6-8b302a90f686"
+                  },
+                  {
+                    "label": "Simple face mask",
+                    "concept": "ddb91cbd-fd9b-41db-bff2-258479172013"
+                  },
+                  {
+                    "label": "Non-rebreather mask",
+                    "concept": "ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
               },
-              "readonly": false,
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+$/.test(''+myValue)",
-                  "message": "Whole numbers only (no decimals)."
-                }
-              ],
               "hide": {
-                "hideWhenExpression": "(oxygenDelivery !== '91e99b02-2be8-446f-9af2-ac07d77c9c0c' && oxygenDelivery !== '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || (isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
-              },
-              "hideSteppers": true
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (pediatricTriageType !== '160542AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259')"
+              }
             },
             {
-              "label": "Oxygen Flow Rate (L/min)",
+              "label": "Oxygen flow rate (L/min)",
               "type": "obs",
-              "id": "oxygenFlow",
+              "id": "kOxygenFlowRate",
               "questionOptions": {
                 "rendering": "number",
                 "concept": "a84241e7-a750-4821-8838-5f4d7ea18576",
-                "step": 0.5,
-                "min": "0"
+                "min": "0",
+                "max": "60",
+                "disallowDecimals": true,
+                "step": 1
               },
-              "readonly": false,
               "hide": {
-                "hideWhenExpression": "(oxygenDelivery !== '91e99b02-2be8-446f-9af2-ac07d77c9c0c' && oxygenDelivery !== '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || (isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '089773bf-4080-4ecf-ae02-ce11dfa444cc' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '7944948c-0a13-474c-a5c6-8b302a90f686' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '8782c6b6-938b-4470-8e12-6450598c726c' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === 'ddb91cbd-fd9b-41db-bff2-258479172013' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === 'ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e'))"
               },
               "hideSteppers": true
+            },
+            {
+              "label": "FiO2 (%)",
+              "type": "obs",
+              "id": "kFio2",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f759d9d0-d25e-4aa0-8fd8-d7160f7b3859",
+                "min": "21",
+                "max": "100",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '47be70c2-2498-4ba9-9da2-53261e63796d' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '8782c6b6-938b-4470-8e12-6450598c726c' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '91e99b02-2be8-446f-9af2-ac07d77c9c0c' || (kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '964ba44d-1c4a-46f1-b4e8-5cefc17b688b'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "CPAP pressure (cm H2O, depth of water)",
+              "type": "obs",
+              "id": "kCpapPressure",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "19a86e31-08d9-48bf-843a-4f76bf25a147",
+                "min": "0",
+                "max": "20",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '91e99b02-2be8-446f-9af2-ac07d77c9c0c'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "IPAP (cm H2O)",
+              "type": "obs",
+              "id": "kIpap",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "b148c2ba-7209-56ef-988e-ff1b421605b6",
+                "min": "0",
+                "max": "40",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '47be70c2-2498-4ba9-9da2-53261e63796d'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "EPAP (cm H2O)",
+              "type": "obs",
+              "id": "kEpap",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a7826284-6499-5131-b658-27023b4fc6b9",
+                "min": "0",
+                "max": "30",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '47be70c2-2498-4ba9-9da2-53261e63796d'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Tidal volume (mL)",
+              "type": "obs",
+              "id": "kTidalVolume",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5bcf0841-80da-576d-b1be-f76bff1fe99c",
+                "min": "0",
+                "max": "2000",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Ventilator set respiratory rate (breaths/min)",
+              "type": "obs",
+              "id": "kVentilatorRate",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f25d4833-0a84-5f0b-9c88-c0b1672d410a",
+                "min": "0",
+                "max": "80",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "PEEP (cm H2O)",
+              "type": "obs",
+              "id": "kPeep",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "0f1451d5-c089-5fe1-b5b3-95ec1fb2249c",
+                "min": "0",
+                "max": "30",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Peak inspiratory pressure, PIP (cm H2O)",
+              "type": "obs",
+              "id": "kPip",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "87aee544-341f-56fe-8ec4-e0ebd3be32a2",
+                "min": "0",
+                "max": "60",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Pressure support (cm H2O)",
+              "type": "obs",
+              "id": "kPressureSupport",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "fb5d64b0-878d-456c-aed5-4e0da473fb03",
+                "min": "0",
+                "max": "40",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Inspiratory time (seconds)",
+              "type": "obs",
+              "id": "kInspiratoryTime",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "39f35f82-361b-5565-abc9-4f9319b598cd",
+                "min": "0",
+                "max": "5",
+                "step": 0.1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                }
+              ],
+              "hideSteppers": true
+            },
+            {
+              "label": "Other support type and settings, specify",
+              "type": "obs",
+              "id": "kOxygenOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(pediatricTriageType)) || (kOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((kOxygenMethod1 || kOxygenMethod2 || kOxygenMethod3) === '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              }
             },
             {
               "label": "Temperature (°C)",
@@ -635,11 +897,11 @@
               "questionInfo": "Use kilograms for age ≥ 30 days (2 decimals allowed).",
               "hideSteppers": true,
               "hide": {
-                "hideWhenExpression": "(!((pediatricTriageType === '160473AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || (isEmpty(pediatricTriageType) && !isEmpty(triageLevel))) || pediatricTriageType === '160542AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')) || (isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "isEmpty(pediatricTriageType) || pediatricTriageType === 'a28928a7-af76-5dd4-acee-7ff619b513df'"
               }
             },
             {
-              "label": "Weight (g) - infants under 30 days",
+              "label": "Current weight (g)",
               "type": "obs",
               "id": "weightG",
               "questionOptions": {
@@ -657,10 +919,10 @@
                   "message": "Whole numbers only (no decimals)."
                 }
               ],
-              "questionInfo": "Use grams for infants under 30 days (no decimals).",
+              "questionInfo": "Today's weight in grams, for dosing (neonates). Birth weight is recorded separately below.",
               "hideSteppers": true,
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "pediatricTriageType !== 'a28928a7-af76-5dd4-acee-7ff619b513df'"
               }
             },
             {
@@ -1050,7 +1312,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Gestational age at birth (weeks)",
+              "label": "Gestational age at birth: weeks",
               "type": "obs",
               "id": "gestationalAgeAtBirthWeeks",
               "questionOptions": {
@@ -1069,6 +1331,22 @@
                   "message": "Whole numbers only (no decimals)."
                 }
               ],
+              "hide": {
+                "hideWhenExpression": "!(pediatricTriageType === 'a28928a7-af76-5dd4-acee-7ff619b513df')"
+              }
+            },
+            {
+              "label": "Gestational age at birth: days",
+              "type": "obs",
+              "id": "gestationalAgeAtBirthDays",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "6d8c3c24-c445-572a-98bb-8cfeafe3a781",
+                "disallowDecimals": true,
+                "step": 1,
+                "min": "0",
+                "max": "6"
+              },
               "hide": {
                 "hideWhenExpression": "!(pediatricTriageType === 'a28928a7-af76-5dd4-acee-7ff619b513df')"
               }
@@ -1808,7 +2086,7 @@
               "type": "obs",
               "id": "red",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "checkbox",
                 "concept": "421bfd2e-9372-55d9-9054-59070241b4f1",
                 "answers": [
                   {
@@ -1862,7 +2140,7 @@
               "type": "obs",
               "id": "yellow",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "checkbox",
                 "concept": "7d69b9dd-43c2-5f87-9a81-241173db72cc",
                 "answers": [
                   {
@@ -1870,7 +2148,7 @@
                     "label": "Any swelling/mass of mouth, throat or neck"
                   },
                   {
-                    "concept": "122863AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "concept": "5209AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                     "label": "Wheezing"
                   },
                   {
@@ -1918,7 +2196,7 @@
                     "label": "Poisoning"
                   },
                   {
-                    "concept": "127639AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "concept": "88def9bc-6eba-433d-ae62-4cf563c00e9c",
                     "label": "Respiratory distress"
                   },
                   {
@@ -2041,7 +2319,7 @@
                   }
                 ],
                 "calculate": {
-                  "calculateExpression": "pediatricTriageType === 'a28928a7-af76-5dd4-acee-7ff619b513df' ? ((arrayContains(newbornTriageSigns, '148517AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '164439AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '7dcd7908-2118-43d3-b469-c90fb042836c') || arrayContains(newbornTriageSigns, '96a12f0c-ba52-455b-bbb4-db12f7e9ee5e') || arrayContains(newbornTriageSigns, '112989AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '206AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, 'b9190517-408c-4898-b4e9-035d742fe97d')) ? '25899001-1223-9015-3459-9456789abcde' : ((arrayContains(newbornTriageSigns, 'fe7d18e0-327b-45a9-915d-13c2f356f9ec') || arrayContains(newbornTriageSigns, '146e7829-3388-4308-99ef-6e08682a9611') || arrayContains(newbornTriageSigns, '116334AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, 'a80f1f49-9249-5086-ac42-432866f24636') || arrayContains(newbornTriageSigns, '159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '1797c883-f0b4-4712-a9ab-29385baf4bea') || arrayContains(newbornTriageSigns, '079737d0-daf0-46d5-89ea-8556a8deb4d5') || arrayContains(newbornTriageSigns, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')) || (!isEmpty(temperature) && (temperature < 36.5 || temperature > 37.5)) || (!isEmpty(pulseRate) && (pulseRate < 100 || pulseRate > 180)) || (!isEmpty(respiratoryRate) && (respiratoryRate < 30 || respiratoryRate > 60)) || (!isEmpty(spo2) && spo2 < 90) || (!isEmpty(rbsMgDl) && rbsMgDl < 45)) ? '60900112-2334-0126-4560-4f0123456789' : (!isEmpty(newbornTriageSigns) || !isEmpty(temperature) || !isEmpty(pulseRate) || !isEmpty(respiratoryRate)) ? '66566778-8990-6782-0126-a5678a012345' : '') : (pediatricTriageType === '160542AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' ? (!isEmpty(red) ? '25899001-1223-9015-3459-9456789abcde' : (!isEmpty(yellow) ? '60900112-2334-0126-4560-4f0123456789' : ((isEmpty(pulseRate) && isEmpty(respiratoryRate) && isEmpty(temperature)) ? '' : '66566778-8990-6782-0126-a5678a012345'))) : ((!isEmpty(airwayProblems) || !isEmpty(severeRespDistress) || !isEmpty(otherSigns) || !isEmpty(dehydrationSigns) || (coldHands === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && capRefill3 === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && weakFastPulse === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || avpu === '162644AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || avpu === 'b9190517-408c-4898-b4e9-035d742fe97d' || convulsionTriage === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') ? '25899001-1223-9015-3459-9456789abcde' : ((!isEmpty(signs3T) || !isEmpty(signs3P) || !isEmpty(signs3R) || !isEmpty(signsMOB)) ? '60900112-2334-0126-4560-4f0123456789' : (isEmpty(avpu) ? '' : '66566778-8990-6782-0126-a5678a012345'))))"
+                  "calculateExpression": "pediatricTriageType === 'a28928a7-af76-5dd4-acee-7ff619b513df' ? ((arrayContains(newbornTriageSigns, '148517AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '164439AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '7dcd7908-2118-43d3-b469-c90fb042836c') || arrayContains(newbornTriageSigns, '96a12f0c-ba52-455b-bbb4-db12f7e9ee5e') || arrayContains(newbornTriageSigns, '112989AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '206AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, 'b9190517-408c-4898-b4e9-035d742fe97d')) ? '25899001-1223-9015-3459-9456789abcde' : ((arrayContains(newbornTriageSigns, 'fe7d18e0-327b-45a9-915d-13c2f356f9ec') || arrayContains(newbornTriageSigns, '146e7829-3388-4308-99ef-6e08682a9611') || arrayContains(newbornTriageSigns, '116334AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, 'a80f1f49-9249-5086-ac42-432866f24636') || arrayContains(newbornTriageSigns, '159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || arrayContains(newbornTriageSigns, '1797c883-f0b4-4712-a9ab-29385baf4bea') || arrayContains(newbornTriageSigns, '079737d0-daf0-46d5-89ea-8556a8deb4d5') || arrayContains(newbornTriageSigns, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')) || (!isEmpty(temperature) && (temperature < 36.5 || temperature > 37.5)) || (!isEmpty(pulseRate) && (pulseRate < 100 || pulseRate > 180)) || (!isEmpty(respiratoryRate) && (respiratoryRate < 30 || respiratoryRate > 60)) || (!isEmpty(spo2) && spo2 < 90) || (!isEmpty(rbsMgDl) && rbsMgDl < 45)) ? '60900112-2334-0126-4560-4f0123456789' : (!isEmpty(newbornTriageSigns) || !isEmpty(temperature) || !isEmpty(pulseRate) || !isEmpty(respiratoryRate)) ? '66566778-8990-6782-0126-a5678a012345' : '') : (pediatricTriageType === '160542AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' ? ((!isEmpty(red) && red.length > (arrayContains(red, '1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') ? 1 : 0)) ? '25899001-1223-9015-3459-9456789abcde' : ((!isEmpty(yellow) && yellow.length > (arrayContains(yellow, '1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') ? 1 : 0)) ? '60900112-2334-0126-4560-4f0123456789' : ((isEmpty(pulseRate) && isEmpty(respiratoryRate) && isEmpty(temperature)) ? '' : '66566778-8990-6782-0126-a5678a012345'))) : ((!isEmpty(airwayProblems) || !isEmpty(severeRespDistress) || !isEmpty(otherSigns) || !isEmpty(dehydrationSigns) || (coldHands === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && capRefill3 === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && weakFastPulse === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || avpu === '162644AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || avpu === 'b9190517-408c-4898-b4e9-035d742fe97d' || convulsionTriage === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') ? '25899001-1223-9015-3459-9456789abcde' : ((!isEmpty(signs3T) || !isEmpty(signs3P) || !isEmpty(signs3R) || !isEmpty(signsMOB)) ? '60900112-2334-0126-4560-4f0123456789' : (isEmpty(avpu) ? '' : '66566778-8990-6782-0126-a5678a012345'))))"
                 }
               },
               "readonly": true,
@@ -2318,7 +2596,10 @@
               "id": "address",
               "questionOptions": {
                 "rendering": "text",
-                "concept": "d616d6d4-2548-4b68-99e7-f3c85fa96328"
+                "concept": "d616d6d4-2548-4b68-99e7-f3c85fa96328",
+                "calculate": {
+                  "calculateExpression": "(isEmpty(patient) || !patient.address || !patient.address.length) ? null : [patient.address[0].district, patient.address[0].state, (patient.address[0].extension && patient.address[0].extension[0] && patient.address[0].extension[0].extension && patient.address[0].extension[0].extension[0]) ? patient.address[0].extension[0].extension[0].valueString : null, (patient.address[0].extension && patient.address[0].extension[0] && patient.address[0].extension[0].extension && patient.address[0].extension[0].extension[1]) ? patient.address[0].extension[0].extension[1].valueString : null, (patient.address[0].extension && patient.address[0].extension[0] && patient.address[0].extension[0].extension && patient.address[0].extension[0].extension[2]) ? patient.address[0].extension[0].extension[2].valueString : null, patient.address[0].city, patient.address[0].line ? patient.address[0].line.join(', ') : null].filter(Boolean).join(', ')"
+                }
               },
               "readonly": true,
               "questionInfo": "Auto-populated from the patient's demographics.",
@@ -2606,16 +2887,16 @@
               "type": "obs",
               "id": "communication",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "24dad750-58a5-4736-9fad-2732a79dce49",
                 "answers": [
                   {
                     "concept": "adcbafa1-d682-4f11-a93a-9fd0916d3e65",
-                    "label": "With Communication"
+                    "label": "With communication"
                   },
                   {
                     "concept": "a847e05f-0326-4a46-a42c-2e5ed6725cb8",
-                    "label": "with Out Communication"
+                    "label": "Without communication"
                   }
                 ]
               },
@@ -2676,7 +2957,7 @@
                 ]
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "((isEmpty(pediatricTriageType) && isEmpty(triageLevel))) || (communication !== 'adcbafa1-d682-4f11-a93a-9fd0916d3e65')"
               }
             },
             {
@@ -2688,7 +2969,7 @@
                 "concept": "1473AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "((isEmpty(pediatricTriageType) && isEmpty(triageLevel))) || (communication !== 'adcbafa1-d682-4f11-a93a-9fd0916d3e65')"
               }
             },
             {
@@ -2700,7 +2981,7 @@
                 "concept": "8ffe4c88-0f5c-4810-a94f-fb9cc5b0bbb9"
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "((isEmpty(pediatricTriageType) && isEmpty(triageLevel))) || (communication !== 'adcbafa1-d682-4f11-a93a-9fd0916d3e65')"
               }
             },
             {
@@ -2830,7 +3111,7 @@
                 "concept": "543cb805-f873-4419-a432-ed37d0f79b2e"
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "((isEmpty(pediatricTriageType) && isEmpty(triageLevel))) || (communication !== 'adcbafa1-d682-4f11-a93a-9fd0916d3e65')"
               }
             },
             {
@@ -2842,7 +3123,7 @@
                 "concept": "083e33bc-4581-4c2c-b2c9-eb4ac84408d9"
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "((isEmpty(pediatricTriageType) && isEmpty(triageLevel))) || (communication !== 'adcbafa1-d682-4f11-a93a-9fd0916d3e65')"
               },
               "questionInfo": "Referral feedback: filled by the liaison officer or triage nurse at reception, the same day the patient arrives."
             },
@@ -2855,7 +3136,7 @@
                 "concept": "616e0654-95c5-4621-9e9b-b69b1e370cbc"
               },
               "hide": {
-                "hideWhenExpression": "(isEmpty(pediatricTriageType) && isEmpty(triageLevel))"
+                "hideWhenExpression": "((isEmpty(pediatricTriageType) && isEmpty(triageLevel))) || (communication !== 'adcbafa1-d682-4f11-a93a-9fd0916d3e65')"
               },
               "questionInfo": "Referral feedback: filled by the liaison officer or triage nurse at reception, the same day the patient arrives."
             },

@@ -1,7 +1,7 @@
 {
   "name": "Emergency Triage Form Combined (GYNI & Obstetrics)",
   "description": "Captures emergency triage for gynecology and obstetric patients, recording arrival and referral, chief complaint, gestation and membrane status, vaginal bleeding, cervical findings, blood pressure, medical history, abdominal examination, investigations and disposition plan.",
-  "version": "1.2",
+  "version": "1.3",
   "published": true,
   "uuid": "1df88856-d54e-43e9-8ed2-dafde77c6081",
   "retired": false,
@@ -89,19 +89,6 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Address",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "d616d6d4-2548-4b68-99e7-f3c85fa96328",
-                "rows": "3"
-              },
-              "id": "address",
-              "hide": {
-                "hideWhenExpression": "isEmpty(emergencyTriageCategory) || emergencyTriageCategory !== '33445548-3f35-4d32-b45a-432ebfe475c0'"
-              }
-            },
-            {
               "label": "Time of Arrival to ED",
               "type": "obs",
               "questionOptions": {
@@ -120,7 +107,7 @@
               }
             },
             {
-              "label": "Triage Time",
+              "label": "Triage date and time",
               "type": "obs",
               "questionOptions": {
                 "rendering": "datetime",
@@ -342,7 +329,7 @@
               }
             },
             {
-              "label": "Gestational age at the ultrasound (weeks)",
+              "label": "Gestational age at the ultrasound: weeks",
               "type": "obs",
               "id": "usGaWeeks",
               "questionOptions": {
@@ -359,7 +346,23 @@
               }
             },
             {
-              "label": "Current gestational age (weeks, calculated)",
+              "label": "Gestational age at the ultrasound: days",
+              "type": "obs",
+              "id": "usGaDays",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "d0c75bf3-938a-513b-952e-d9ccf1abf237",
+                "disallowDecimals": true,
+                "step": 1,
+                "min": "0",
+                "max": "6"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(emergencyTriageCategory)"
+              }
+            },
+            {
+              "label": "Current gestational age: weeks",
               "type": "obs",
               "questionOptions": {
                 "rendering": "number",
@@ -369,11 +372,30 @@
                 "min": "0",
                 "max": "45",
                 "calculate": {
-                  "calculateExpression": "((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000))) === null || (!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000))) < 0) ? null : Math.floor((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000))) / 7)"
+                  "calculateExpression": "(((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000)))) === null || ((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000)))) < 0) ? null : Math.floor(((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000)))) / 7)"
                 }
               },
               "id": "gestationalAge",
               "validators": [],
+              "hide": {
+                "hideWhenExpression": "isEmpty(emergencyTriageCategory)"
+              }
+            },
+            {
+              "label": "Current gestational age: days",
+              "type": "obs",
+              "id": "gestationalAgeDays",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f9a0b1c2-d3e4-4f5a-6b78-c9d0e1f2a3b4",
+                "disallowDecimals": true,
+                "step": 1,
+                "min": "0",
+                "max": "6",
+                "calculate": {
+                  "calculateExpression": "(((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000)))) === null || ((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000)))) < 0) ? null : (((!isEmpty(lnmp) ? Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(lnmp).setHours(0,0,0,0)) / 86400000) : ((isEmpty(ultrasound) || isEmpty(usGaWeeks)) ? null : (Number(usGaWeeks) * 7 + Number(usGaDays ? usGaDays : 0)) + Math.round((new Date((encDate ? encDate : new Date())).setHours(0,0,0,0) - new Date(ultrasound).setHours(0,0,0,0)) / 86400000)))) % 7)"
+                }
+              },
               "hide": {
                 "hideWhenExpression": "isEmpty(emergencyTriageCategory)"
               }
@@ -385,27 +407,47 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Gestation",
+              "label": "Gestation status",
               "type": "obs",
               "questionOptions": {
                 "rendering": "radio",
-                "concept": "9637081a-6071-8901-2345-678901abcd0c",
+                "concept": "7425364e-5869-7890-4567-123456789012",
                 "answers": [
                   {
-                    "concept": "0748192b-7182-9012-3456-789012abcd0d",
-                    "label": "Term"
+                    "label": "Extremely preterm (less than 28 weeks)",
+                    "concept": "8536475f-6970-8901-5678-234567890123"
                   },
                   {
-                    "concept": "1859203c-8293-0123-4567-890123abcd0e",
-                    "label": "Pre-term"
+                    "label": "Very preterm (28 to 31+6 weeks)",
+                    "concept": "9647586a-7081-9012-6789-345678901234"
                   },
                   {
-                    "concept": "2960314d-9304-1234-5678-901234abcd0f",
-                    "label": "Post-term"
+                    "label": "Moderate preterm (32 to 33+6 weeks)",
+                    "concept": "d1490b3e-9117-5513-bbf1-dd0ea15758ca"
                   },
                   {
-                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Other"
+                    "label": "Late preterm (34 to 36+6 weeks)",
+                    "concept": "1869708c-9203-1234-8901-567890123456"
+                  },
+                  {
+                    "label": "Early term (37 to 38+6 weeks)",
+                    "concept": "b2f2bb9a-f498-5c77-ba21-d8a7f635e710"
+                  },
+                  {
+                    "label": "Full term (39 to 40+6 weeks)",
+                    "concept": "845d4093-106a-50fc-b774-70c87298147b"
+                  },
+                  {
+                    "label": "Late term (41 to 41+6 weeks)",
+                    "concept": "12e57a7d-0e74-52d6-93a6-a47e0f9ec643"
+                  },
+                  {
+                    "label": "Post term (42 weeks or more)",
+                    "concept": "2960314d-9304-1234-5678-901234abcd0f"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
               },
@@ -470,7 +512,7 @@
               }
             },
             {
-              "label": "PV",
+              "label": "PV examination",
               "type": "obs",
               "questionOptions": {
                 "rendering": "textarea",
@@ -483,7 +525,7 @@
               }
             },
             {
-              "label": "Cervix",
+              "label": "Cervical examination",
               "type": "obs",
               "questionOptions": {
                 "rendering": "textarea",
@@ -587,7 +629,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Presentation",
+              "label": "Clinical presentation",
               "type": "obs",
               "questionOptions": {
                 "rendering": "textarea",
@@ -595,19 +637,6 @@
                 "rows": "3"
               },
               "id": "presentation",
-              "hide": {
-                "hideWhenExpression": "isEmpty(emergencyTriageCategory)"
-              }
-            },
-            {
-              "label": "FHB",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "3071425c-0415-2345-6789-012345abcd1a",
-                "rows": "3"
-              },
-              "id": "fhb",
               "hide": {
                 "hideWhenExpression": "isEmpty(emergencyTriageCategory)"
               }
@@ -803,6 +832,91 @@
               "hideSteppers": true,
               "hide": {
                 "hideWhenExpression": "isEmpty(emergencyTriageCategory)"
+              }
+            },
+            {
+              "label": "Oxygen administration status",
+              "type": "obs",
+              "id": "gOxygenStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "2c9764d5-f646-4c1b-898e-b6f426c028b9",
+                "answers": [
+                  {
+                    "label": "Room air",
+                    "concept": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Oxygen supplementation",
+                    "concept": "cf833575-ef91-5999-a3b6-0991705fb259"
+                  },
+                  {
+                    "label": "Unable to obtain",
+                    "concept": "f0292d6d-3082-426a-b53d-b4a8c35f21ee"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(emergencyTriageCategory))"
+              }
+            },
+            {
+              "label": "Oxygen delivery / respiratory support type",
+              "type": "obs",
+              "id": "gOxygenMethod",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "39ba7fca-8b2c-5d4c-a703-04b10205e943",
+                "answers": [
+                  {
+                    "label": "Nasal cannula",
+                    "concept": "7944948c-0a13-474c-a5c6-8b302a90f686"
+                  },
+                  {
+                    "label": "Simple face mask",
+                    "concept": "ddb91cbd-fd9b-41db-bff2-258479172013"
+                  },
+                  {
+                    "label": "Non-rebreather mask",
+                    "concept": "ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(emergencyTriageCategory)) || (gOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259')"
+              }
+            },
+            {
+              "label": "Oxygen flow rate (L/min)",
+              "type": "obs",
+              "id": "gOxygenFlowRate",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a84241e7-a750-4821-8838-5f4d7ea18576",
+                "min": "0",
+                "max": "60",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(emergencyTriageCategory)) || (gOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((gOxygenMethod) === '7944948c-0a13-474c-a5c6-8b302a90f686' || (gOxygenMethod) === 'ddb91cbd-fd9b-41db-bff2-258479172013' || (gOxygenMethod) === 'ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Other support type and settings, specify",
+              "type": "obs",
+              "id": "gOxygenOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "(isEmpty(emergencyTriageCategory)) || (gOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((gOxygenMethod) === '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
               }
             }
           ]
@@ -1051,31 +1165,51 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Plan",
+              "label": "Disposition plan",
               "type": "obs",
               "questionOptions": {
                 "rendering": "radio",
                 "concept": "5293647e-2637-4567-8901-234567abcd1c",
                 "answers": [
                   {
-                    "concept": "6304758f-3748-5678-9012-345678abcd1d",
-                    "label": "Admit to Lw"
+                    "label": "Admit to labour ward",
+                    "concept": "6304758f-3748-5678-9012-345678abcd1d"
                   },
                   {
-                    "concept": "7415869a-4859-6789-0123-456789abcd1e",
-                    "label": "Send to Gw"
+                    "label": "Send to gynecology ward",
+                    "concept": "7415869a-4859-6789-0123-456789abcd1e"
                   },
                   {
-                    "concept": "8526970b-5960-7890-1234-567890abcd1f",
-                    "label": "ANC Referral"
+                    "label": "Admit to antenatal ward",
+                    "concept": "74fa0fef-35ab-5e18-b485-c59ca28acf58"
                   },
                   {
-                    "concept": "9637081c-6071-8901-2345-678901abcd20",
-                    "label": "Home"
+                    "label": "Transfer to operating theatre",
+                    "concept": "e36e1bc5-ca51-5c32-8a58-0b4885399b7e"
                   },
                   {
-                    "concept": "0748192d-7182-9012-3456-789012abcd21",
-                    "label": "Reevaluate"
+                    "label": "ANC referral",
+                    "concept": "8526970b-5960-7890-1234-567890abcd1f"
+                  },
+                  {
+                    "label": "Refer to another facility",
+                    "concept": "bde1ee15-0ebb-484e-a465-2a4463f0d521"
+                  },
+                  {
+                    "label": "Discharge home",
+                    "concept": "9637081c-6071-8901-2345-678901abcd20"
+                  },
+                  {
+                    "label": "Observe and reassess",
+                    "concept": "0748192d-7182-9012-3456-789012abcd21"
+                  },
+                  {
+                    "label": "Left against medical advice",
+                    "concept": "1694AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Left without being seen",
+                    "concept": "e8f85f01-2227-54b3-a4e7-f48c8484f4ac"
                   }
                 ]
               },
@@ -1085,7 +1219,7 @@
               }
             },
             {
-              "label": "Reevaluate after (hours)",
+              "label": "Reassess after (hours)",
               "type": "obs",
               "questionOptions": {
                 "rendering": "number",
@@ -1095,7 +1229,7 @@
               },
               "id": "reevaluateHours",
               "hide": {
-                "hideWhenExpression": "isEmpty(emergencyTriageCategory)"
+                "hideWhenExpression": "isEmpty(emergencyTriageCategory) || plan !== '0748192d-7182-9012-3456-789012abcd21'"
               }
             }
           ]
@@ -1124,25 +1258,49 @@
               }
             },
             {
-              "label": "P/A Presenting Part",
+              "label": "Fetal presentation",
               "type": "obs",
               "required": "false",
               "id": "presentingPart",
               "questionOptions": {
                 "rendering": "radio",
-                "concept": "497e92fa-f5e8-51b6-883a-10b673ce1227",
+                "concept": "cccbd0cd-fa40-5fd2-a8e8-c627d3ded1a3",
                 "answers": [
                   {
-                    "concept": "160091AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Cephalic"
+                    "label": "Cephalic: vertex",
+                    "concept": "160091AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "0909b9fc-5107-42dc-b434-a29afeb43ca1",
-                    "label": "Breech"
+                    "label": "Cephalic: brow",
+                    "concept": "164149AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "9ca8b4a5-63c1-4710-abcf-68e962742293",
-                    "label": "Transverse"
+                    "label": "Cephalic: face",
+                    "concept": "164150AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Breech: frank",
+                    "concept": "5cc0bc97-5cfd-537a-96c5-7b02c8c7ffb1"
+                  },
+                  {
+                    "label": "Breech: complete",
+                    "concept": "c26e9761-df58-5197-a391-fc3017f84f68"
+                  },
+                  {
+                    "label": "Breech: incomplete",
+                    "concept": "1a34b83c-b8b8-5705-99b0-7cf3b729bcbe"
+                  },
+                  {
+                    "label": "Breech: footling",
+                    "concept": "68af813b-ba73-533b-8d3b-6d6a3fd1d04a"
+                  },
+                  {
+                    "label": "Shoulder",
+                    "concept": "7008d1b0-bbe7-526d-9b95-2fbb350b020e"
+                  },
+                  {
+                    "label": "Compound",
+                    "concept": "36acc736-9fce-5860-b121-77ebfa0b4c88"
                   },
                   {
                     "label": "Unable to assess",
@@ -1177,25 +1335,7 @@
               }
             },
             {
-              "label": "LMP",
-              "type": "obs",
-              "questionOptions": {
-                "rendering": "date",
-                "concept": "1427AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-              },
-              "id": "lmp",
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                }
-              ],
-              "hide": {
-                "hideWhenExpression": "isEmpty(emergencyTriageCategory) || emergencyTriageCategory !== '0ae36e05-0a16-4603-935b-5d9f538aaed5'"
-              }
-            },
-            {
-              "label": "Amount of Liquor",
+              "label": "Amount of liquor passed (if applicable)",
               "type": "obs",
               "questionOptions": {
                 "rendering": "textarea",
@@ -1204,7 +1344,7 @@
               },
               "id": "amount_of_liquor",
               "hide": {
-                "hideWhenExpression": "isEmpty(emergencyTriageCategory) || emergencyTriageCategory !== '0ae36e05-0a16-4603-935b-5d9f538aaed5'"
+                "hideWhenExpression": "isEmpty(emergencyTriageCategory) || emergencyTriageCategory !== '0ae36e05-0a16-4603-935b-5d9f538aaed5' || (membrane !== '9637081e-6071-8901-2345-678901abcd16' && membrane !== '0748192f-7182-9012-3456-789012abcd17')"
               }
             }
           ]

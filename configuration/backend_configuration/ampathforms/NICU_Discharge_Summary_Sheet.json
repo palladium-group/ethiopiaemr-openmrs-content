@@ -1,7 +1,7 @@
 {
   "name": "NICU Discharge Summary Sheet",
   "description": "Completed by the physician when a newborn is discharged from the neonatal intensive care unit (NICU), recording discharge vital signs and measurements, admission and discharge diagnoses, hospital course, condition at discharge and follow-up plan.",
-  "version": "1.0",
+  "version": "1.1",
   "published": true,
   "uuid": "5c26bf6d-50ba-504b-bd8a-3a46075f29c5",
   "retired": false,
@@ -74,7 +74,7 @@
               "id": "nameOfDischargedPhysician",
               "questionOptions": {
                 "rendering": "text",
-                "concept": "1473aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                "concept": "1473AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               }
             },
             {
@@ -184,16 +184,16 @@
                 "concept": "5242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "min": "0",
                 "step": 1,
-                "max": "99",
+                "max": "120",
                 "disallowDecimals": true
               },
-              "questionInfo": "Breaths per minute.",
+              "questionInfo": "Normal: 40 to 60 breaths/min.",
               "hideSteppers": true,
               "validators": [
                 {
                   "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 30 || myValue > 60)",
-                  "message": "Outside the neonatal range 30-60 breaths/min."
+                  "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 40 || myValue > 60)",
+                  "message": "Outside the normal range (40 to 60 breaths/min)."
                 }
               ]
             },
@@ -205,16 +205,21 @@
                 "rendering": "number",
                 "concept": "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "min": "25",
-                "step": 0.01,
+                "step": 0.1,
                 "max": "43"
               },
-              "questionInfo": "Degrees Celsius, one decimal place.",
+              "questionInfo": "Normal: 36.5 to 37.5 °C.",
               "hideSteppers": true,
               "validators": [
                 {
                   "type": "js_expression",
                   "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 36.5 || myValue > 37.5)",
-                  "message": "Outside the neonatal range 36.5-37.5 °C."
+                  "message": "Outside the normal range (36.5 to 37.5 °C)."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
                 }
               ]
             },
@@ -224,7 +229,7 @@
               "id": "pso2",
               "questionOptions": {
                 "rendering": "number",
-                "concept": "5092aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                "concept": "5092AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
                 "min": "0",
                 "step": 1,
                 "max": "100",
@@ -236,27 +241,6 @@
                   "type": "js_expression",
                   "warnsWhenExpression": "!isEmpty(myValue) && myValue < 90",
                   "message": "SpO2 below 90%."
-                }
-              ]
-            },
-            {
-              "label": "Weight (kg)",
-              "type": "obs",
-              "id": "wt",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01,
-                "max": "250"
-              },
-              "questionInfo": "Kilograms.",
-              "hideSteppers": true,
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && myValue > 10",
-                  "message": "Above 10 kg: check the weight was entered in kg, not grams."
                 }
               ]
             },
@@ -288,16 +272,16 @@
           ]
         },
         {
-          "label": "Visit",
+          "label": "Discharge or death",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Admission date",
+              "label": "Admission date and time",
               "type": "obs",
               "id": "admissionDate",
               "questionOptions": {
-                "rendering": "date",
-                "concept": "421719a0-eef5-4181-b55d-fff16d845314"
+                "rendering": "datetime",
+                "concept": "1640AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               },
               "validators": [
                 {
@@ -307,24 +291,39 @@
               ]
             },
             {
-              "label": "Discharge Date",
+              "label": "Did death occur?",
               "type": "obs",
-              "id": "dischargeDate",
+              "id": "deathOccurred",
               "questionOptions": {
-                "rendering": "datetime",
-                "concept": "1641AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-              },
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                },
-                {
-                  "type": "js_expression",
-                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(admissionDate) && new Date(myValue).setHours(0,0,0,0) < new Date(admissionDate).setHours(0,0,0,0)",
-                  "message": "Discharge date is before the admission date."
+                "rendering": "radio",
+                "concept": "c7bc2797-9642-5a95-b2ef-fda9e5850fff",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Length of stay (days)",
+              "type": "obs",
+              "id": "lengthOfStay",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "162196AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "disallowDecimals": true,
+                "step": 1,
+                "min": "0",
+                "calculate": {
+                  "calculateExpression": "isEmpty(admissionDate) ? null : (deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' ? (isEmpty(dateTimeOfDeath) ? null : Math.max(0, Math.floor((new Date(dateTimeOfDeath) - new Date(admissionDate)) / 86400000))) : (isEmpty(dischargeDate) ? null : Math.max(0, Math.floor((new Date(dischargeDate) - new Date(admissionDate)) / 86400000))))"
                 }
-              ]
+              },
+              "questionInfo": "Calculated from the admission date to the discharge date, or to the date of death."
             },
             {
               "label": "Discharge Diagnosis",
@@ -352,52 +351,293 @@
                 "rendering": "textarea",
                 "concept": "aeeeb4f6-f2ae-42ae-b96c-03831859a9e1"
               }
+            }
+          ]
+        },
+        {
+          "label": "Discharge Information",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Discharge date and time",
+              "type": "obs",
+              "id": "dischargeDate",
+              "questionOptions": {
+                "rendering": "datetime",
+                "concept": "1641AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !isEmpty(admissionDate) && new Date(myValue).setHours(0,0,0,0) < new Date(admissionDate).setHours(0,0,0,0)",
+                  "message": "Discharge date is before the admission date."
+                }
+              ],
+              "hide": {
+                "hideWhenExpression": "deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
             },
             {
-              "label": "Condition upon Discharge",
+              "label": "Weight at discharge (g)",
+              "type": "obs",
+              "id": "weightAtDischarge",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "fe8390e6-2457-4f97-976a-7ab48626b875",
+                "min": "300",
+                "max": "9999",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Discharge status",
               "type": "obs",
               "id": "conditionUponDischarge",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "5b3c70cf-d18a-4161-b581-efd064bd181d",
                 "answers": [
                   {
-                    "concept": "90457239-cbe0-4b20-9ab0-e262df08f06f",
-                    "label": "Recovered"
+                    "label": "Recovered",
+                    "concept": "90457239-cbe0-4b20-9ab0-e262df08f06f"
                   },
                   {
-                    "concept": "165b4679-5c0d-4edb-bb3d-e661d45122e4",
-                    "label": "Improved"
+                    "label": "Transferred",
+                    "concept": "159492AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "b9205beb-8012-4dd4-abe8-3581bed3f30f",
-                    "label": "Stable"
+                    "label": "Absconded",
+                    "concept": "160431AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "900eb0dd-63ad-55bb-93f2-ab5d036f883a",
-                    "label": "Improved but requires ongoing treatment"
+                    "label": "Left against medical advice",
+                    "concept": "1694AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "8bc2e752-a1a7-4426-929d-43f228c2f74d",
-                    "label": "Deteriorated"
-                  },
-                  {
-                    "concept": "8d956de6-e36f-468c-8485-50858340331c",
-                    "label": "Critical"
-                  },
-                  {
-                    "concept": "1694AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Discharged against medical advice (DAMA)"
-                  },
-                  {
-                    "concept": "159492AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Transferred to another facility"
-                  },
-                  {
-                    "concept": "160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Died"
+                    "label": "Referred",
+                    "concept": "164165AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              },
+              "questionInfo": "Absconded, left against medical advice and referred are reported under other."
+            },
+            {
+              "label": "Counselling on care for child (check all that apply)",
+              "type": "obs",
+              "id": "counselBreastfeeding",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "161651AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Counselled on breastfeeding / nutrition",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "",
+              "type": "obs",
+              "id": "counselNewbornCare",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "161070AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Counselled on newborn care",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "",
+              "type": "obs",
+              "id": "counselEcd",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "72212441-ebde-5ea1-a98f-024341e91244",
+                "answers": [
+                  {
+                    "label": "Counselled on early childhood development (ECD)",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Remark",
+              "type": "obs",
+              "id": "dischargeRemark",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d3b5c439-e7ac-4e20-9b7c-ab5057a309ef"
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred === '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "NICU Death Summary",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Date and time of death",
+              "type": "obs",
+              "id": "dateTimeOfDeath",
+              "questionOptions": {
+                "rendering": "datetime",
+                "concept": "293a415b-3647-5678-9012-345678abcd09"
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Weight at death (g)",
+              "type": "obs",
+              "id": "weightAtDeath",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "fe8390e6-2457-4f97-976a-7ab48626b875",
+                "min": "300",
+                "max": "9999",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Age at death: days",
+              "type": "obs",
+              "id": "ageAtDeathDays",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "11a96f59-885d-5d73-8ff7-73dbc77cff2e",
+                "min": "0",
+                "max": "365",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Age at death: hours",
+              "type": "obs",
+              "id": "ageAtDeathHours",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1f13c8ef-b14f-5f03-89f9-7a6eefcca1a0",
+                "min": "0",
+                "max": "23",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Cause of death",
+              "type": "obs",
+              "id": "causeOfDeath",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "9e20fe94-a265-58b2-acc8-decf31bb8ff8",
+                "answers": [
+                  {
+                    "label": "Prematurity and associated complications",
+                    "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Infection (sepsis)",
+                    "concept": "c3dd2799-d7c2-41c5-a291-fc81f0c6ed47"
+                  },
+                  {
+                    "label": "Asphyxia",
+                    "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                  },
+                  {
+                    "label": "Congenital malformation",
+                    "concept": "1aa6372e-916c-57a0-b020-a788ca119dc1"
+                  },
+                  {
+                    "label": "Hypothermia",
+                    "concept": "fe7d18e0-327b-45a9-915d-13c2f356f9ec"
+                  },
+                  {
+                    "label": "Neonatal jaundice",
+                    "concept": "88b836db-09a5-468b-9c82-0c057312284b"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Other cause of death, specify",
+              "type": "obs",
+              "id": "causeOfDeathOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || causeOfDeath !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Remark",
+              "type": "obs",
+              "id": "deathRemark",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d3b5c439-e7ac-4e20-9b7c-ab5057a309ef"
+              },
+              "hide": {
+                "hideWhenExpression": "deathOccurred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             }
           ]

@@ -1,10 +1,10 @@
 {
   "name": "TFPR Therapeutic Feeding Program Register",
   "description": "Register of children enrolled in the therapeutic feeding programme for severe acute malnutrition (SAM), recording admission type, caregiver, weight, height, MUAC and diagnosis on admission and discharge, length of stay, minimum weight and outcome.",
-  "version": "1.0",
+  "version": "1.1",
   "published": true,
   "uuid": "4e99bb31-1de3-534b-a401-d656637f1473",
-  "retired": true,
+  "retired": false,
   "encounter": "Consultation",
   "pages": [
     {
@@ -62,14 +62,23 @@
       ]
     },
     {
-      "label": "TFPR Therapeutic Feeding Program Register Assessment",
+      "label": "Therapeutic Feeding Program Register",
       "sections": [
         {
-          "label": "Assessment",
+          "label": "Admission",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "New Admission",
+              "label": "Unique SAM No.",
+              "type": "obs",
+              "id": "uniqueSamNo",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "d028f871-8415-4bf9-9f07-657c824be97f"
+              }
+            },
+            {
+              "label": "Is it a new admission?",
               "type": "obs",
               "id": "newAdmission",
               "questionOptions": {
@@ -88,111 +97,34 @@
               }
             },
             {
-              "label": "Transfer-in or re-admission",
+              "label": "If not a new admission",
               "type": "obs",
               "id": "transferInOrReAdmission",
               "questionOptions": {
-                "rendering": "text",
-                "concept": "d7506947-d434-463f-bef7-f7b52dfef6ce"
-              }
-            },
-            {
-              "label": "Length of stay (days)",
-              "type": "obs",
-              "id": "lengthOfStayDays",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "162196AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01
-              },
-              "hideSteppers": true
-            },
-            {
-              "label": "Outcome",
-              "type": "obs",
-              "id": "outcome",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "07de3907-ad71-46d9-a6e2-18d1682faca6",
+                "rendering": "radio",
+                "concept": "e3a4b5c6-d7e8-490a-ab12-c3d4e5f6b511",
                 "answers": [
                   {
-                    "concept": "90457239-cbe0-4b20-9ab0-e262df08f06f",
-                    "label": "Recovered"
+                    "label": "Transfer in",
+                    "concept": "f3a4b5c6-d7e8-490a-ab12-c3d4e5f6b513"
                   },
                   {
-                    "concept": "160034AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Died"
-                  },
-                  {
-                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Unknown"
-                  },
-                  {
-                    "concept": "160031AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Defaulted"
-                  },
-                  {
-                    "concept": "80cf60eb-1993-4e98-bad4-46a583a9b5ae",
-                    "label": "Non-respondent"
-                  },
-                  {
-                    "concept": "11e1fa87-1074-4eb3-b079-a4a7591411bf",
-                    "label": "Medical Transfer"
-                  },
-                  {
-                    "concept": "159492AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Transferred out"
+                    "label": "Re-admission",
+                    "concept": "f3a4b5c6-d7e8-490a-ab12-c3d4e5f6b512"
                   }
                 ]
+              },
+              "hide": {
+                "hideWhenExpression": "newAdmission !== '1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
-              "label": "Remark",
-              "type": "obs",
-              "id": "remark",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "d3b5c439-e7ac-4e20-9b7c-ab5057a309ef"
-              }
-            }
-          ]
-        },
-        {
-          "label": "TFPR Personal Identification",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Unique SAM No.",
-              "type": "obs",
-              "id": "uniqueSamNo",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "d028f871-8415-4bf9-9f07-657c824be97f"
-              }
-            },
-            {
-              "label": "Full Name of caregiver",
-              "type": "obs",
-              "id": "fullNameOfCaregiver",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "c528e403-cff9-405d-bb75-518c764314ef"
-              }
-            }
-          ]
-        },
-        {
-          "label": "TFPR Admission",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Date",
+              "label": "Admission date",
               "type": "obs",
               "id": "date",
               "questionOptions": {
                 "rendering": "date",
-                "concept": "4adc1ced-b345-4f5e-9863-a73602a16db6"
+                "concept": "421719a0-eef5-4181-b55d-fff16d845314"
               },
               "validators": [
                 {
@@ -202,62 +134,199 @@
               ]
             },
             {
-              "label": "Weight (kg)",
-              "type": "obs",
-              "id": "weight",
+              "label": "Admission measurements",
+              "type": "obsGroup",
+              "id": "admissionMeasurements",
               "questionOptions": {
-                "rendering": "number",
-                "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01,
-                "max": "250"
+                "rendering": "group",
+                "concept": "d980fa48-9bad-5205-b44b-da1966f34525"
               },
-              "questionInfo": "Kilograms.",
-              "hideSteppers": true
-            },
-            {
-              "label": "Height (cm)",
-              "type": "obs",
-              "id": "height",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "10",
-                "step": 0.01,
-                "max": "228"
-              },
-              "questionInfo": "Centimetres.",
-              "hideSteppers": true
-            },
-            {
-              "label": "MUAC (cm)",
-              "type": "obs",
-              "id": "muac",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
-                "min": "5",
-                "step": 0.1,
-                "max": "60"
-              },
-              "hideSteppers": true,
-              "questionInfo": "Centimetres. In children 6-59 months, MUAC below 11.5 cm indicates severe acute malnutrition.",
-              "validators": [
+              "questions": [
                 {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && ((age < 5 && myValue < 12.5) || (age >= 18 && myValue < 21))",
-                  "message": "MUAC below the cut-off (under 5 years: 12.5 cm; adults: 21 cm): screen for acute malnutrition."
+                  "label": "Admission weight (kg)",
+                  "type": "obs",
+                  "id": "weight",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "60",
+                    "step": 0.01
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d{1,2})?$/.test(''+myValue)",
+                      "message": "At most 2 decimal places allowed."
+                    }
+                  ],
+                  "hideSteppers": true
                 },
                 {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && ((age < 5 && myValue < 11.5) || (age >= 18 && myValue < 18.5))",
-                  "message": "MUAC in the severe acute malnutrition range (under 5 years: below 11.5 cm; adults: below 18.5 cm)."
+                  "label": "Admission height / length (cm)",
+                  "type": "obs",
+                  "id": "height",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "30",
+                    "max": "140",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    }
+                  ],
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Admission WFH/L",
+                  "type": "obs",
+                  "id": "wfhClass",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "e697bba3-6126-5ecb-86f5-e20371a328a9",
+                    "answers": [
+                      {
+                        "label": "Below -3: SAM",
+                        "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504"
+                      },
+                      {
+                        "label": "-3 to -2: MAM",
+                        "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503"
+                      },
+                      {
+                        "label": "-2 to +1: Normal",
+                        "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502"
+                      },
+                      {
+                        "label": "+1 to +2: Possible risk of overweight",
+                        "concept": "1f001a0f-34f6-56c0-a59a-93e2c2ac4a30"
+                      },
+                      {
+                        "label": "+2 to +3: Overweight",
+                        "concept": "9aec7758-ba88-56f6-a684-da54096447ef"
+                      },
+                      {
+                        "label": "Above +3: Obese",
+                        "concept": "0a4a608e-a1b9-595e-a817-08d73408590f"
+                      }
+                    ],
+                    "calculate": {
+                      "calculateExpression": "(isEmpty(height) || isEmpty(weight)) ? null : ((calcWeightForHeightZscore(Number(height),Number(weight))) == null || (calcWeightForHeightZscore(Number(height),Number(weight))) === '') ? null : ((calcWeightForHeightZscore(Number(height),Number(weight))) < -3 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504' : (calcWeightForHeightZscore(Number(height),Number(weight))) < -2 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503' : (calcWeightForHeightZscore(Number(height),Number(weight))) <= 1 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502' : (calcWeightForHeightZscore(Number(height),Number(weight))) <= 2 ? '1f001a0f-34f6-56c0-a59a-93e2c2ac4a30' : (calcWeightForHeightZscore(Number(height),Number(weight))) <= 3 ? '9aec7758-ba88-56f6-a684-da54096447ef' : '0a4a608e-a1b9-595e-a817-08d73408590f')"
+                    }
+                  }
+                },
+                {
+                  "label": "Oedema at admission",
+                  "type": "obs",
+                  "id": "oedema",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "1f7ee031-c173-42be-b048-ab27024c818a",
+                    "answers": [
+                      {
+                        "label": "Absent",
+                        "concept": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "+ Mild: both feet / ankles",
+                        "concept": "165598AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "++ Moderate: both feet plus legs, hands or lower arms",
+                        "concept": "165599AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "+++ Severe: generalized, including both feet, legs, arms and face",
+                        "concept": "165600AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "Admission MUAC (cm), left arm",
+                  "type": "obs",
+                  "id": "muac",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
+                    "min": "5",
+                    "max": "30",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    },
+                    {
+                      "type": "js_expression",
+                      "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 12.5)",
+                      "message": "MUAC below 12.5 cm: acute malnutrition (below 11.5 cm is SAM)."
+                    }
+                  ],
+                  "questionInfo": "Red below 11.5 cm (SAM), yellow 11.5 to 12.4 cm (MAM), green 12.5 cm or more (normal).",
+                  "hideSteppers": true
+                },
+                {
+                  "label": "MUAC colour",
+                  "type": "obs",
+                  "id": "muacColour",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "160908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "answers": [
+                      {
+                        "label": "Red: SAM (below 11.5 cm)",
+                        "concept": "127778AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Yellow: MAM (11.5 to 12.4 cm)",
+                        "concept": "160910AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Green: normal (12.5 cm or more)",
+                        "concept": "160909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ],
+                    "calculate": {
+                      "calculateExpression": "isEmpty(muac) ? null : (Number(muac) < 11.5 ? '127778AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : Number(muac) < 12.5 ? '160910AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : '160909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                    }
+                  }
                 }
               ]
             },
             {
-              "type": "obs",
               "label": "Diagnosis",
+              "type": "obs",
+              "id": "samType",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "cc550281-d668-5bb3-8300-f3275716b4a6",
+                "answers": [
+                  {
+                    "label": "MA: Marasmus",
+                    "concept": "b294b3c5-8744-5e26-b30a-cacd3919c0cb"
+                  },
+                  {
+                    "label": "KA: Kwashiorkor",
+                    "concept": "7ea5e794-440e-5e1c-aabf-43eb29f71d6f"
+                  },
+                  {
+                    "label": "BO: Both (marasmic kwashiorkor)",
+                    "concept": "d3bade27-2c35-5d85-9e17-3871a7a91682"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "obs",
+              "label": "Diagnosis (ICD-11 search, optional)",
               "id": "diagnosis",
               "questionOptions": {
                 "rendering": "problem",
@@ -276,16 +345,16 @@
           ]
         },
         {
-          "label": "TFPR Discharge",
+          "label": "Discharge",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Date",
+              "label": "Discharge date",
               "type": "obs",
               "id": "date2",
               "questionOptions": {
-                "rendering": "date",
-                "concept": "4adc1ced-b345-4f5e-9863-a73602a16db6"
+                "rendering": "datetime",
+                "concept": "1641AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               },
               "validators": [
                 {
@@ -295,56 +364,170 @@
               ]
             },
             {
-              "label": "Weight (kg)",
-              "type": "obs",
-              "id": "weight2",
+              "label": "Discharge measurements",
+              "type": "obsGroup",
+              "id": "dischargeMeasurements",
               "questionOptions": {
-                "rendering": "number",
-                "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01,
-                "max": "250"
+                "rendering": "group",
+                "concept": "14f85d99-e799-59b6-8cd1-7e21809cb634"
               },
-              "questionInfo": "Kilograms.",
-              "hideSteppers": true
-            },
-            {
-              "label": "Height (cm)",
-              "type": "obs",
-              "id": "height2",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "10",
-                "step": 0.01,
-                "max": "228"
-              },
-              "questionInfo": "Centimetres.",
-              "hideSteppers": true
-            },
-            {
-              "label": "MUAC (cm)",
-              "type": "obs",
-              "id": "muac2",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
-                "min": "5",
-                "step": 0.1,
-                "max": "60"
-              },
-              "hideSteppers": true,
-              "questionInfo": "Centimetres. In children 6-59 months, MUAC below 11.5 cm indicates severe acute malnutrition.",
-              "validators": [
+              "questions": [
                 {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && ((age < 5 && myValue < 12.5) || (age >= 18 && myValue < 21))",
-                  "message": "MUAC below the cut-off (under 5 years: 12.5 cm; adults: 21 cm): screen for acute malnutrition."
+                  "label": "Discharge weight (kg)",
+                  "type": "obs",
+                  "id": "weight2",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "0",
+                    "max": "60",
+                    "step": 0.01
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d{1,2})?$/.test(''+myValue)",
+                      "message": "At most 2 decimal places allowed."
+                    }
+                  ],
+                  "hideSteppers": true
                 },
                 {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && ((age < 5 && myValue < 11.5) || (age >= 18 && myValue < 18.5))",
-                  "message": "MUAC in the severe acute malnutrition range (under 5 years: below 11.5 cm; adults: below 18.5 cm)."
+                  "label": "Discharge height / length (cm)",
+                  "type": "obs",
+                  "id": "height2",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "min": "30",
+                    "max": "140",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    }
+                  ],
+                  "hideSteppers": true
+                },
+                {
+                  "label": "Discharge WFH/L",
+                  "type": "obs",
+                  "id": "wfhClass2",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "e697bba3-6126-5ecb-86f5-e20371a328a9",
+                    "answers": [
+                      {
+                        "label": "Below -3: SAM",
+                        "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504"
+                      },
+                      {
+                        "label": "-3 to -2: MAM",
+                        "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503"
+                      },
+                      {
+                        "label": "-2 to +1: Normal",
+                        "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502"
+                      },
+                      {
+                        "label": "+1 to +2: Possible risk of overweight",
+                        "concept": "1f001a0f-34f6-56c0-a59a-93e2c2ac4a30"
+                      },
+                      {
+                        "label": "+2 to +3: Overweight",
+                        "concept": "9aec7758-ba88-56f6-a684-da54096447ef"
+                      },
+                      {
+                        "label": "Above +3: Obese",
+                        "concept": "0a4a608e-a1b9-595e-a817-08d73408590f"
+                      }
+                    ],
+                    "calculate": {
+                      "calculateExpression": "(isEmpty(height2) || isEmpty(weight2)) ? null : ((calcWeightForHeightZscore(Number(height2),Number(weight2))) == null || (calcWeightForHeightZscore(Number(height2),Number(weight2))) === '') ? null : ((calcWeightForHeightZscore(Number(height2),Number(weight2))) < -3 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504' : (calcWeightForHeightZscore(Number(height2),Number(weight2))) < -2 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503' : (calcWeightForHeightZscore(Number(height2),Number(weight2))) <= 1 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502' : (calcWeightForHeightZscore(Number(height2),Number(weight2))) <= 2 ? '1f001a0f-34f6-56c0-a59a-93e2c2ac4a30' : (calcWeightForHeightZscore(Number(height2),Number(weight2))) <= 3 ? '9aec7758-ba88-56f6-a684-da54096447ef' : '0a4a608e-a1b9-595e-a817-08d73408590f')"
+                    }
+                  }
+                },
+                {
+                  "label": "Oedema at discharge",
+                  "type": "obs",
+                  "id": "oedema2",
+                  "questionOptions": {
+                    "rendering": "radio",
+                    "concept": "1f7ee031-c173-42be-b048-ab27024c818a",
+                    "answers": [
+                      {
+                        "label": "Absent",
+                        "concept": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "+ Mild: both feet / ankles",
+                        "concept": "165598AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "++ Moderate: both feet plus legs, hands or lower arms",
+                        "concept": "165599AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "+++ Severe: generalized, including both feet, legs, arms and face",
+                        "concept": "165600AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "label": "Discharge MUAC (cm), left arm",
+                  "type": "obs",
+                  "id": "muac2",
+                  "questionOptions": {
+                    "rendering": "number",
+                    "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
+                    "min": "5",
+                    "max": "30",
+                    "step": 0.1
+                  },
+                  "validators": [
+                    {
+                      "type": "js_expression",
+                      "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                      "message": "At most 1 decimal place allowed."
+                    },
+                    {
+                      "type": "js_expression",
+                      "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 12.5)",
+                      "message": "MUAC below 12.5 cm: acute malnutrition (below 11.5 cm is SAM)."
+                    }
+                  ],
+                  "questionInfo": "Red below 11.5 cm (SAM), yellow 11.5 to 12.4 cm (MAM), green 12.5 cm or more (normal).",
+                  "hideSteppers": true
+                },
+                {
+                  "label": "MUAC colour",
+                  "type": "obs",
+                  "id": "muacColour2",
+                  "questionOptions": {
+                    "rendering": "select",
+                    "concept": "160908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "answers": [
+                      {
+                        "label": "Red: SAM (below 11.5 cm)",
+                        "concept": "127778AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Yellow: MAM (11.5 to 12.4 cm)",
+                        "concept": "160910AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      },
+                      {
+                        "label": "Green: normal (12.5 cm or more)",
+                        "concept": "160909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                      }
+                    ],
+                    "calculate": {
+                      "calculateExpression": "isEmpty(muac2) ? null : (Number(muac2) < 11.5 ? '127778AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : Number(muac2) < 12.5 ? '160910AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : '160909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                    }
+                  }
                 }
               ]
             },
@@ -369,7 +552,7 @@
           ]
         },
         {
-          "label": "TFPR Minimum Weight for non oedematous children recovered",
+          "label": "Minimum weight and length of stay",
           "isExpanded": "true",
           "questions": [
             {
@@ -399,6 +582,77 @@
                   "allowFutureDates": "false"
                 }
               ]
+            },
+            {
+              "label": "Length of stay (days)",
+              "type": "obs",
+              "id": "lengthOfStayDays",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "b555446c-a721-56d7-a880-2396e347eb55",
+                "min": "0",
+                "step": 1,
+                "disallowDecimals": true,
+                "calculate": {
+                  "calculateExpression": "(isEmpty(date) || isEmpty(date2)) ? null : Math.max(0, Math.round((new Date(date2).setHours(0,0,0,0) - new Date(date).setHours(0,0,0,0)) / 86400000))"
+                }
+              },
+              "hideSteppers": true,
+              "questionInfo": "Days between admission and discharge (reported for cured children without oedema)."
+            }
+          ]
+        },
+        {
+          "label": "Outcome",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Treatment outcome",
+              "type": "obs",
+              "id": "outcome",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "e4a5b6c7-d8e9-4a0b-bc23-d4e5f6a7c521",
+                "answers": [
+                  {
+                    "label": "Recovered (cured)",
+                    "concept": "90457239-cbe0-4b20-9ab0-e262df08f06f"
+                  },
+                  {
+                    "label": "Died",
+                    "concept": "160432AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Defaulter",
+                    "concept": "164349AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Non-responder",
+                    "concept": "f4a5b6c7-d8e9-4a0b-bc23-d4e5f6a7c522"
+                  },
+                  {
+                    "label": "Medical transfer",
+                    "concept": "f4a5b6c7-d8e9-4a0b-bc23-d4e5f6a7c523"
+                  },
+                  {
+                    "label": "Transfer out",
+                    "concept": "159492AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Remark",
+              "type": "obs",
+              "id": "remark",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d3b5c439-e7ac-4e20-9b7c-ab5057a309ef"
+              }
             }
           ]
         }
