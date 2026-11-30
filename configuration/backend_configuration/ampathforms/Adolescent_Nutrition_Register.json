@@ -1,0 +1,286 @@
+{
+  "name": "Adolescent Nutrition Register",
+  "description": "Register of adolescents enrolled in nutrition services, recording deworming, monthly nutrition screening with BMI classification, and weekly iron and folic acid supplementation.",
+  "version": "1.0",
+  "published": true,
+  "uuid": "35db7df9-313f-5c78-bf77-5f46b888098a",
+  "retired": false,
+  "encounter": "Consultation",
+  "processor": "EncounterFormProcessor",
+  "referencedForms": [],
+  "pages": [
+    {
+      "label": "Visit Details",
+      "sections": [
+        {
+          "label": "Encounter Details",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit Date:",
+              "type": "encounterDatetime",
+              "required": "true",
+              "id": "encDate",
+              "readonly": false,
+              "questionOptions": {
+                "rendering": "date"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Provider:",
+              "type": "encounterProvider",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended",
+                "isSearchable": true
+              },
+              "id": "encProvider",
+              "readonly": false
+            },
+            {
+              "label": "Location:",
+              "type": "encounterLocation",
+              "required": "true",
+              "questionOptions": {
+                "rendering": "ui-select-extended",
+                "datasource": {
+                  "name": "location_datasource",
+                  "config": {
+                    "tag": "Login Location"
+                  }
+                }
+              },
+              "id": "encLocation",
+              "readonly": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Adolescent Nutrition Register",
+      "sections": [
+        {
+          "label": "Deworming",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Deworming dose 1 date",
+              "type": "obs",
+              "id": "dewormingDose1",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "0578129a-34bc-4de5-e067-89abcdef0123"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Deworming dose 2 date",
+              "type": "obs",
+              "id": "dewormingDose2",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "168923ab-45cd-4ef6-f178-9abcdef01234"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Nutrition screening (monthly)",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Weight (kg)",
+              "type": "obs",
+              "id": "weight",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "10",
+                "max": "200",
+                "step": 0.1
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                }
+              ],
+              "hideSteppers": true
+            },
+            {
+              "label": "Height (cm)",
+              "type": "obs",
+              "id": "height",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "80",
+                "max": "220",
+                "step": 0.1
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                }
+              ],
+              "hideSteppers": true
+            },
+            {
+              "label": "BMI (kg/m²)",
+              "type": "obs",
+              "id": "bmi",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1342AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "5",
+                "max": "80",
+                "step": 0.1,
+                "calculate": {
+                  "calculateExpression": "(isEmpty(height) || isEmpty(weight)) ? null : calcBMI(height,weight)"
+                }
+              },
+              "validators": [],
+              "hideSteppers": true
+            },
+            {
+              "label": "BMI classification",
+              "type": "obs",
+              "id": "bmiCategory",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "255b89fc-8a01-4dae-90b3-613d65bb76bb",
+                "answers": [
+                  {
+                    "label": "U: Underweight (below 18.5)",
+                    "concept": "f1ac86a2-5934-49c5-aecc-16426e6b1d59"
+                  },
+                  {
+                    "label": "N: Normal (18.5 to 24.9)",
+                    "concept": "ad106589-fb33-4ce5-9159-0cf793996bce"
+                  },
+                  {
+                    "label": "O: Overweight (25 to 29.9)",
+                    "concept": "590a7581-714a-4b47-a1c9-712501889e44"
+                  },
+                  {
+                    "label": "Ob: Obese (30 to 39.9)",
+                    "concept": "9f2f66bf-dc75-47ac-b201-c891a9d5bbd6"
+                  },
+                  {
+                    "label": "VOb: Very obese (40 or more)",
+                    "concept": "635fa8ae-6201-5f2d-bbb3-3aacd81e0e17"
+                  }
+                ],
+                "calculate": {
+                  "calculateExpression": "(isEmpty(height) || isEmpty(weight)) ? null : (calcBMI(height,weight) < 18.5 ? 'f1ac86a2-5934-49c5-aecc-16426e6b1d59' : calcBMI(height,weight) < 25 ? 'ad106589-fb33-4ce5-9159-0cf793996bce' : calcBMI(height,weight) < 30 ? '590a7581-714a-4b47-a1c9-712501889e44' : calcBMI(height,weight) < 40 ? '9f2f66bf-dc75-47ac-b201-c891a9d5bbd6' : '635fa8ae-6201-5f2d-bbb3-3aacd81e0e17')"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Weekly iron and folic acid (IFA)",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Week 1 date",
+              "type": "obs",
+              "id": "ifaWeek1",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "0af3f54e-ce6d-5b60-9df5-d6371abbb140"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Week 2 date",
+              "type": "obs",
+              "id": "ifaWeek2",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "f4760c1f-4db4-5a4a-923e-c516e4eb0322"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Week 3 date",
+              "type": "obs",
+              "id": "ifaWeek3",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "9c8a63d6-1e8d-5e8b-8c6d-7e38bbd602dc"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Week 4 date",
+              "type": "obs",
+              "id": "ifaWeek4",
+              "questionOptions": {
+                "rendering": "date",
+                "concept": "e3cfcebc-af48-5e95-a605-8be67fb47aef"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Remark",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Remark",
+              "type": "obs",
+              "id": "remark",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d3b5c439-e7ac-4e20-9b7c-ab5057a309ef"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

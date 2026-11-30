@@ -1,7 +1,7 @@
 {
   "name": "Pregnant and Lactating Women (PLW) Nutritional Assessment",
   "description": "Used by nutritionists to assess pregnant and lactating women, recording diet history, weight, height and mid-upper arm circumference (MUAC), malnutrition status, iron-folic acid intake, nutritional counseling, actions taken and follow-up.",
-  "version": "2.0",
+  "version": "2.1",
   "published": true,
   "uuid": "17370869-6294-4e4a-926f-a24beccb4829",
   "retired": false,
@@ -69,7 +69,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Status (p/l)",
+              "label": "Status",
               "type": "obs",
               "questionOptions": {
                 "rendering": "radio",
@@ -81,11 +81,45 @@
                   },
                   {
                     "concept": "e4c53d6f-7081-429a-cbde-f01234567803",
-                    "label": "Lactating"
+                    "label": "Lactating woman with a child under 6 months"
                   }
                 ]
               },
               "id": "statusPL"
+            },
+            {
+              "label": "Is she a Productive Safety Net Program (PSNP) beneficiary?",
+              "type": "obs",
+              "id": "psnpBeneficiary",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "81e88d0a-c79f-5b92-ab97-7dc709aca10c",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Visit number",
+              "type": "obs",
+              "id": "visitNumber",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "700f77d9-45d3-426b-868c-84ea071665a7",
+                "min": "1",
+                "max": "99",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "questionInfo": "1 for the first screening visit, 2 for the second, and so on.",
+              "hideSteppers": true
             },
             {
               "label": "Date of admission/Visit",
@@ -140,69 +174,69 @@
               "id": "ifaTaken90Days"
             },
             {
-              "label": "Nutritional Counseling (NC)",
+              "label": "Nutrition counselling",
               "type": "obs",
               "questionOptions": {
                 "rendering": "checkbox",
                 "concept": "b7f86092-0314-45cd-f012-234567890126",
                 "answers": [
                   {
-                    "concept": "c82794b6-4758-4901-3456-678901234560",
-                    "label": "For Lactating women eat two extra meals per day"
+                    "label": "Pregnant women: eat one extra meal every day",
+                    "concept": "d938a5c7-5869-4a12-4567-789012345671"
                   },
                   {
-                    "concept": "d938a5c7-5869-4a12-4567-789012345671",
-                    "label": "Pregnant women eat one extra meal per day"
+                    "label": "Lactating women: eat two extra meals every day",
+                    "concept": "c82794b6-4758-4901-3456-678901234560"
                   },
                   {
-                    "concept": "e049b6d8-697a-4b23-5678-890123456782",
-                    "label": "Eat variety and diverse food"
+                    "label": "Eat a variety of diversified foods",
+                    "concept": "e049b6d8-697a-4b23-5678-890123456782"
                   },
                   {
-                    "concept": "f15ac7e9-708b-4c34-6789-901234567893",
-                    "label": "Deworming at 2nd or third trimester"
+                    "label": "Deworming in the 2nd or 3rd trimester (pregnant women only)",
+                    "concept": "f15ac7e9-708b-4c34-6789-901234567893"
                   },
                   {
-                    "concept": "a26bd8fa-819c-4d45-7890-012345678904",
-                    "label": "IFA Every day Minimum at least 90 days"
+                    "label": "IFA every day for at least 90 days",
+                    "concept": "a26bd8fa-819c-4d45-7890-012345678904"
                   },
                   {
-                    "concept": "b37ce90b-920d-4e56-8901-123456789015",
-                    "label": "Sleep under Insecticide treated bed net"
+                    "label": "Sleep under an insecticide treated net",
+                    "concept": "b37ce90b-920d-4e56-8901-123456789015"
                   }
                 ]
               },
               "id": "nutritionalCounseling"
             },
             {
-              "label": "Nutritional Action",
+              "label": "Action",
               "type": "obs",
               "questionOptions": {
-                "rendering": "checkbox",
+                "rendering": "radio",
                 "concept": "c48df91c-a31e-4f67-9012-234567890126",
                 "answers": [
                   {
-                    "concept": "d59e0a2d-b42f-4089-0123-345678901237",
-                    "label": "Counseling provided"
+                    "label": "Counselling provided",
+                    "concept": "d59e0a2d-b42f-4089-0123-345678901237"
                   },
                   {
-                    "concept": "e60f1b3e-c530-419a-1234-456789012348",
-                    "label": "Referral to Targeted Supplementary Feeding Program (TSFP)"
+                    "label": "Referred to TSFP",
+                    "concept": "e60f1b3e-c530-419a-1234-456789012348"
                   },
                   {
-                    "concept": "f71f2c4e-d641-42aa-2345-567890123459",
-                    "label": "Referral to Productive Safety Net Program (PSNP)"
+                    "label": "Referred to PSNP",
+                    "concept": "f71f2c4e-d641-42aa-2345-567890123459"
                   },
                   {
-                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Other"
+                    "label": "Referred to other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
               },
               "id": "nutritionalAction"
             },
             {
-              "label": "if other specify",
+              "label": "Referred to other, specify",
               "type": "obs",
               "questionOptions": {
                 "rendering": "textarea",
@@ -210,7 +244,7 @@
               },
               "id": "ifOtherSpecify",
               "hide": {
-                "hideWhenExpression": "isEmpty(nutritionalAction) || !arrayContains(nutritionalAction, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                "hideWhenExpression": "nutritionalAction !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -235,11 +269,17 @@
               "questionOptions": {
                 "rendering": "number",
                 "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01,
-                "max": "250"
+                "min": "20",
+                "max": "200",
+                "step": 0.01
               },
-              "questionInfo": "Kilograms.",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d{1,2})?$/.test(''+myValue)",
+                  "message": "At most 2 decimal places allowed."
+                }
+              ],
               "hideSteppers": true
             },
             {
@@ -263,36 +303,45 @@
               "questionOptions": {
                 "rendering": "number",
                 "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
-                "min": "0",
-                "step": 0.01,
-                "max": "60"
+                "min": "10",
+                "max": "50",
+                "step": 0.1
               },
-              "hideSteppers": true,
               "validators": [
                 {
                   "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && myValue < 23",
-                  "message": "MUAC below 23 cm in a pregnant or lactating woman: screen for acute malnutrition."
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                },
+                {
+                  "type": "js_expression",
+                  "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 23)",
+                  "message": "MUAC below 23 cm: malnourished."
                 }
-              ]
+              ],
+              "questionInfo": "Malnourished below 23 cm.",
+              "hideSteppers": true
             },
             {
               "label": "Malnourished",
               "type": "obs",
               "id": "malnourished",
               "questionOptions": {
-                "rendering": "radio",
+                "rendering": "select",
                 "concept": "a8f97095-1324-45cd-ef12-345678901236",
                 "answers": [
                   {
-                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Yes"
+                    "label": "Yes (MUAC below 23 cm)",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "No"
+                    "label": "No (MUAC 23 cm or more)",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
-                ]
+                ],
+                "calculate": {
+                  "calculateExpression": "isEmpty(muac) ? null : (Number(muac) < 23 ? '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : '1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                }
               }
             }
           ]

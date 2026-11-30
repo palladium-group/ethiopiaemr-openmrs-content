@@ -1,7 +1,7 @@
 {
   "name": "Vital Signs (Adult & Pediatric)",
   "description": "Records vital signs for adults and children, including pulse, blood pressure, temperature, respiratory rate, oxygen saturation, weight, height, BMI and pain score, with head circumference, mid-upper arm circumference and growth z-scores for children.",
-  "version": "1.0",
+  "version": "1.1",
   "published": true,
   "uuid": "4d4f4e54-947b-5dcd-bad8-6c9f2e2ab969",
   "retired": false,
@@ -119,6 +119,15 @@
                 }
               ],
               "hideSteppers": true
+            },
+            {
+              "label": "Add note",
+              "type": "obs",
+              "id": "pulseRateNote",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "5538f0be-764f-566e-bb6a-daccc5aabd20"
+              }
             }
           ]
         },
@@ -331,6 +340,15 @@
               "hideSteppers": true
             },
             {
+              "label": "Add note",
+              "type": "obs",
+              "id": "respiratoryRateNote",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "3661284f-64d4-5d68-a03e-9c3e483544c4"
+              }
+            },
+            {
               "label": "SpO2 (%)",
               "type": "obs",
               "required": false,
@@ -383,6 +401,22 @@
               "questionInfo": "Adult height measurement in centimeters",
               "validators": [],
               "hideSteppers": true
+            },
+            {
+              "label": "BMI (kg/m²)",
+              "type": "obs",
+              "required": false,
+              "id": "pediBMI",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1342AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "calculate": {
+                  "calculateExpression": "(isEmpty(aDultVitalHeight) || isEmpty(aDultVitalWeight)) ? null : calcBMI(aDultVitalHeight,aDultVitalWeight)"
+                },
+                "step": 0.01
+              },
+              "questionInfo": "Body Mass Index. Auto-calculated from height and weight; not editable. Normal range varies by age and gender",
+              "hideSteppers": true
             }
           ]
         },
@@ -422,25 +456,6 @@
           "label": "Growth (Pediatric)",
           "isExpanded": "true",
           "questions": [
-            {
-              "label": "BMI (Kg/m2)",
-              "type": "obs",
-              "required": false,
-              "id": "pediBMI",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "1342AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "calculate": {
-                  "calculateExpression": "calcBMI(aDultVitalHeight,aDultVitalWeight)"
-                },
-                "step": 0.01
-              },
-              "questionInfo": "Body Mass Index. Auto-calculated from height and weight; not editable. Normal range varies by age and gender",
-              "hide": {
-                "hideWhenExpression": "isEmpty(age) || age >= 18"
-              },
-              "hideSteppers": true
-            },
             {
               "label": "Head Circumference (cm)",
               "type": "obs",

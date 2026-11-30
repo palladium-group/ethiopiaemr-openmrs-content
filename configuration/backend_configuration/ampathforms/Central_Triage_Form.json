@@ -1,7 +1,7 @@
 {
   "name": "Central Triage Form",
   "description": "Used at central triage to record vital signs, pain score, height, weight and BMI, the chief complaint and history, screening for TB, diabetes, HIV and cancer, pregnancy status and referral information.",
-  "version": "3.0",
+  "version": "3.1",
   "published": true,
   "uuid": "ff723d59-0650-4b84-858d-c1045b690683",
   "retired": false,
@@ -219,11 +219,11 @@
               "hideSteppers": true
             },
             {
-              "label": "Oxygen support",
+              "label": "Oxygen administration status",
               "type": "obs",
-              "id": "oxygenDeliveryMethod",
+              "id": "cOxygenStatus",
               "questionOptions": {
-                "rendering": "select",
+                "rendering": "radio",
                 "concept": "2c9764d5-f646-4c1b-898e-b6f426c028b9",
                 "answers": [
                   {
@@ -231,25 +231,73 @@
                     "concept": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "label": "Supplemental oxygen",
+                    "label": "Oxygen supplementation",
                     "concept": "cf833575-ef91-5999-a3b6-0991705fb259"
+                  },
+                  {
+                    "label": "Unable to obtain",
+                    "concept": "f0292d6d-3082-426a-b53d-b4a8c35f21ee"
                   }
                 ]
               }
             },
             {
+              "label": "Oxygen delivery / respiratory support type",
+              "type": "obs",
+              "id": "cOxygenMethod",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "39ba7fca-8b2c-5d4c-a703-04b10205e943",
+                "answers": [
+                  {
+                    "label": "Nasal cannula",
+                    "concept": "7944948c-0a13-474c-a5c6-8b302a90f686"
+                  },
+                  {
+                    "label": "Simple face mask",
+                    "concept": "ddb91cbd-fd9b-41db-bff2-258479172013"
+                  },
+                  {
+                    "label": "Non-rebreather mask",
+                    "concept": "ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "(cOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259')"
+              }
+            },
+            {
               "label": "Oxygen flow rate (L/min)",
               "type": "obs",
-              "id": "oxygenFlowRate",
+              "id": "cOxygenFlowRate",
               "questionOptions": {
                 "rendering": "number",
                 "concept": "a84241e7-a750-4821-8838-5f4d7ea18576",
                 "min": "0",
                 "max": "60",
-                "disallowDecimals": true
+                "disallowDecimals": true,
+                "step": 1
               },
               "hide": {
-                "hideWhenExpression": "oxygenDeliveryMethod !== 'cf833575-ef91-5999-a3b6-0991705fb259'"
+                "hideWhenExpression": "(cOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((cOxygenMethod) === '7944948c-0a13-474c-a5c6-8b302a90f686' || (cOxygenMethod) === 'ddb91cbd-fd9b-41db-bff2-258479172013' || (cOxygenMethod) === 'ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Other support type and settings, specify",
+              "type": "obs",
+              "id": "cOxygenOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "(cOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((cOxygenMethod) === '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
               }
             },
             {
@@ -829,24 +877,36 @@
                     "concept": "8536475f-6970-8901-5678-234567890123"
                   },
                   {
-                    "label": "Very preterm (28 to less than 32 weeks)",
-                    "concept": "bd150567-807b-5a12-a054-df46394e1d31"
+                    "label": "Very preterm (28 to 31+6 weeks)",
+                    "concept": "9647586a-7081-9012-6789-345678901234"
                   },
                   {
-                    "label": "Early preterm (32 to 34 weeks)",
-                    "concept": "0758697b-8192-0123-7890-456789012345"
+                    "label": "Moderate preterm (32 to 33+6 weeks)",
+                    "concept": "d1490b3e-9117-5513-bbf1-dd0ea15758ca"
                   },
                   {
-                    "label": "Late preterm (34 to less than 37 weeks)",
+                    "label": "Late preterm (34 to 36+6 weeks)",
                     "concept": "1869708c-9203-1234-8901-567890123456"
                   },
                   {
-                    "label": "Term (37 to 41 weeks + 6 days)",
-                    "concept": "48fe3fc7-fcd1-400f-93e0-a82926e8b52e"
+                    "label": "Early term (37 to 38+6 weeks)",
+                    "concept": "b2f2bb9a-f498-5c77-ba21-d8a7f635e710"
                   },
                   {
-                    "label": "Post-term (more than 41 weeks + 6 days)",
-                    "concept": "441b88ad-1d3b-4c63-b1ca-331eaa1a4146"
+                    "label": "Full term (39 to 40+6 weeks)",
+                    "concept": "845d4093-106a-50fc-b774-70c87298147b"
+                  },
+                  {
+                    "label": "Late term (41 to 41+6 weeks)",
+                    "concept": "12e57a7d-0e74-52d6-93a6-a47e0f9ec643"
+                  },
+                  {
+                    "label": "Post term (42 weeks or more)",
+                    "concept": "2960314d-9304-1234-5678-901234abcd0f"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
               },
@@ -1016,7 +1076,7 @@
               "id": "referralDiagnosis",
               "questionOptions": {
                 "rendering": "textarea",
-                "concept": "161602AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                "concept": "00a98c63-746a-4b4a-b8bd-72d5fdaf1dfa"
               },
               "hide": {
                 "hideWhenExpression": "wasReferred !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"

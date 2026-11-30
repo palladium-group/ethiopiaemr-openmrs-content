@@ -1,7 +1,7 @@
 {
   "name": "Neonatal Admission and PE",
   "description": "Used when admitting a newborn to the neonatal intensive care unit to record birth details, reason for admission, maternal history and test results for syphilis, HIV and hepatitis B, labor and delivery history, vital signs and examination.",
-  "version": "1.0",
+  "version": "1.1",
   "published": true,
   "uuid": "649111ba-cad2-5ef0-b560-0aad0581b915",
   "retired": false,
@@ -62,65 +62,132 @@
       ]
     },
     {
-      "label": "Neonatal Admission and PE Assessment",
+      "label": "NICU Admission",
       "sections": [
         {
-          "label": "Assessment",
+          "label": "Admission Information",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Birth weight (g)",
+              "label": "Admission date and time",
               "type": "obs",
-              "id": "birthWeightInGram",
+              "id": "admissionDate",
+              "questionOptions": {
+                "rendering": "datetime",
+                "concept": "1640AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              },
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
+            },
+            {
+              "label": "Admission weight (g)",
+              "type": "obs",
+              "id": "admissionWeight",
               "questionOptions": {
                 "rendering": "number",
-                "concept": "30415263-4758-6789-0123-456789345678",
-                "min": "0",
-                "step": 0.01
+                "concept": "fe8390e6-2457-4f97-976a-7ab48626b875",
+                "min": "300",
+                "max": "9999",
+                "disallowDecimals": true,
+                "step": 1
               },
+              "questionInfo": "Three or four digits, whole grams.",
               "hideSteppers": true
             },
             {
-              "label": "Weight for gestational age",
+              "label": "Temperature (°C)",
               "type": "obs",
-              "id": "weightForGestationalAge",
+              "id": "temperature",
               "questionOptions": {
-                "rendering": "select",
-                "concept": "7b3684df-25f1-5c8e-90c6-f295368975fc",
-                "answers": [
-                  {
-                    "concept": "89bad637-447c-4497-bc1e-e875b4d86a79",
-                    "label": "Small for gestational age (SGA)"
-                  },
-                  {
-                    "concept": "c4b96143-eff7-49ca-9de9-81fd8841efa3",
-                    "label": "Appropriate for gestational age (AGA)"
-                  },
-                  {
-                    "concept": "f9d5ce75-46c8-51d1-adaa-a88b10217576",
-                    "label": "Large for gestational age (LGA)"
-                  }
-                ]
-              }
+                "rendering": "number",
+                "concept": "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "25",
+                "step": 0.1,
+                "max": "43"
+              },
+              "questionInfo": "Normal: 36.5 to 37.5 °C.",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 36.5 || myValue > 37.5)",
+                  "message": "Outside the normal range (36.5 to 37.5 °C)."
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                }
+              ],
+              "hideSteppers": true
             },
             {
-              "label": "Sex of the infant",
+              "label": "Respiratory rate (breaths/min)",
               "type": "obs",
-              "id": "sexOfInfant",
+              "id": "respiratoryRate",
               "questionOptions": {
-                "rendering": "radio",
-                "concept": "d8c915e9-0cd2-451c-ace2-a2b6910f69d4",
-                "answers": [
-                  {
-                    "concept": "1241a7b5-0187-43ef-8a52-b52ee91f7c1f",
-                    "label": "Male"
-                  },
-                  {
-                    "concept": "8524bad5-7021-4a20-b55c-82b7d3985779",
-                    "label": "Female"
-                  }
-                ]
-              }
+                "rendering": "number",
+                "concept": "5242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "step": 1,
+                "max": "120",
+                "disallowDecimals": true
+              },
+              "questionInfo": "Normal: 40 to 60 breaths/min.",
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 40 || myValue > 60)",
+                  "message": "Outside the normal range (40 to 60 breaths/min)."
+                }
+              ],
+              "hideSteppers": true
+            },
+            {
+              "label": "Apical heart rate (beats/min)",
+              "type": "obs",
+              "id": "apicalHeartRate",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "02187b0e-a4e4-49aa-8043-fdca00c3bc65",
+                "min": "0",
+                "max": "250",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 120 || myValue > 160)",
+                  "message": "Outside the normal range (120 to 160 beats/min)."
+                }
+              ],
+              "questionInfo": "Normal: 120 to 160 beats/min.",
+              "hideSteppers": true
+            }
+          ]
+        },
+        {
+          "label": "Delivery Information",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Gestational age from Ballard score (weeks)",
+              "type": "obs",
+              "id": "gestationalAgeBallard",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1409AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "20",
+                "max": "45",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "questionInfo": "Estimate the newborn's gestational age in weeks with the New Ballard score (neuromuscular plus physical maturity).",
+              "hideSteppers": true
             },
             {
               "label": "Gestational age at time of birth",
@@ -170,7 +237,7 @@
               }
             },
             {
-              "label": "Date and time of birth",
+              "label": "Delivery date and time",
               "type": "obs",
               "id": "infantBornOn",
               "questionOptions": {
@@ -185,151 +252,365 @@
               ]
             },
             {
-              "label": "Place of Delivery",
+              "label": "Mode of delivery",
               "type": "obs",
-              "id": "placeOfDelivery",
+              "id": "modeOfDeliveryNicu",
               "questionOptions": {
-                "rendering": "select",
-                "concept": "95c1a421-bf82-5ecf-89cb-9b1bd9f46fa0",
+                "rendering": "radio",
+                "concept": "2392bb08-2801-4f3e-a59b-f9589d2e7422",
                 "answers": [
                   {
-                    "concept": "1589AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Hospital"
+                    "label": "Spontaneous vaginal delivery",
+                    "concept": "1170AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "ad455667-7889-5671-9015-012345678a01",
-                    "label": "Health Center"
+                    "label": "Assisted breech vaginal delivery",
+                    "concept": "1172AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "1588AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Health Post"
+                    "label": "Vacuum assisted delivery",
+                    "concept": "b7b07c42-7251-4dc3-b10b-82e9fb17e5bd"
                   },
                   {
-                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Other"
+                    "label": "Forceps assisted delivery",
+                    "concept": "dd55a56d-315f-47d4-aba4-e430533cccb8"
+                  },
+                  {
+                    "label": "Caesarean section, emergency",
+                    "concept": "159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Caesarean section, elective",
+                    "concept": "9940841c-3758-4679-9123-456890abcd39"
                   }
                 ]
               }
             },
             {
-              "label": "Hospital name",
+              "label": "If C/S indication",
+              "type": "obs",
+              "id": "ifCSIndication",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "60a0aa1a-b5df-4713-9d6a-8d001e493bea"
+              },
+              "hide": {
+                "hideWhenExpression": "modeOfDeliveryNicu !== '159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && modeOfDeliveryNicu !== '9940841c-3758-4679-9123-456890abcd39'"
+              }
+            },
+            {
+              "label": "Place of Delivery",
+              "type": "obs",
+              "id": "placeOfDelivery",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "95c1a421-bf82-5ecf-89cb-9b1bd9f46fa0",
+                "answers": [
+                  {
+                    "label": "Home delivery",
+                    "concept": "1536AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Same facility",
+                    "concept": "163266AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Referred from other facility",
+                    "concept": "5aef1257-1b25-5e63-b160-f06e0cb358c7"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Referring facility name",
               "type": "obs",
               "id": "hospitalName",
               "questionOptions": {
                 "rendering": "text",
                 "concept": "161550AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-              }
-            },
-            {
-              "label": "Health Center Name",
-              "type": "obs",
-              "id": "healthCenterName",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "161550AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-              }
-            },
-            {
-              "label": "Admission date",
-              "type": "obs",
-              "id": "admissionDate",
-              "questionOptions": {
-                "rendering": "date",
-                "concept": "421719a0-eef5-4181-b55d-fff16d845314"
               },
-              "validators": [
-                {
-                  "type": "date",
-                  "allowFutureDates": "false"
-                }
-              ]
+              "hide": {
+                "hideWhenExpression": "placeOfDelivery !== '5aef1257-1b25-5e63-b160-f06e0cb358c7'"
+              }
             },
             {
-              "label": "Reason for admission",
+              "label": "APGAR score at 1 minute",
               "type": "obs",
-              "id": "reasonForAdmission",
+              "id": "apgarScoreAt1Minute",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "159603AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "step": 1,
+                "max": "10"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "APGAR score at 5 minutes (APGAR at birth)",
+              "type": "obs",
+              "id": "apgarScoreAt5Minutes",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "159604AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "step": 1,
+                "max": "10"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "APGAR score at 10 minutes",
+              "type": "obs",
+              "id": "10Min",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "159605AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "step": 1,
+                "max": "10"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Birth weight (g)",
+              "type": "obs",
+              "id": "birthWeightInGram",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "30415263-4758-6789-0123-456789345678",
+                "min": "300",
+                "step": 1,
+                "max": "9999",
+                "disallowDecimals": true
+              },
+              "hideSteppers": true,
+              "validators": []
+            },
+            {
+              "label": "Sex of the infant",
+              "type": "obs",
+              "id": "sexOfInfant",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "d8c915e9-0cd2-451c-ace2-a2b6910f69d4",
+                "answers": [
+                  {
+                    "concept": "1241a7b5-0187-43ef-8a52-b52ee91f7c1f",
+                    "label": "Male"
+                  },
+                  {
+                    "concept": "8524bad5-7021-4a20-b55c-82b7d3985779",
+                    "label": "Female"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Weight for gestational age",
+              "type": "obs",
+              "id": "weightForGestationalAge",
               "questionOptions": {
                 "rendering": "select",
-                "concept": "1655AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "concept": "7b3684df-25f1-5c8e-90c6-f295368975fc",
                 "answers": [
                   {
-                    "label": "Admitted for procedure",
-                    "concept": "1654AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                    "concept": "89bad637-447c-4497-bc1e-e875b4d86a79",
+                    "label": "Small for gestational age (SGA)"
                   },
                   {
-                    "label": "OTHER NON-CODED",
-                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                    "concept": "c4b96143-eff7-49ca-9de9-81fd8841efa3",
+                    "label": "Appropriate for gestational age (AGA)"
                   },
                   {
-                    "label": "Admitted for delivery",
-                    "concept": "1653AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                    "concept": "f9d5ce75-46c8-51d1-adaa-a88b10217576",
+                    "label": "Large for gestational age (LGA)"
                   }
                 ]
               }
             },
             {
-              "label": "Feeding status",
+              "label": "Presentation",
               "type": "obs",
-              "id": "feedingStatus",
+              "id": "presentation",
               "questionOptions": {
-                "rendering": "radio",
-                "concept": "5fb2e238-5c23-4893-9273-f5baf038a01d",
-                "answers": [
-                  {
-                    "concept": "166909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Adequate"
-                  },
-                  {
-                    "concept": "163794AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Inadequate"
-                  }
-                ]
+                "rendering": "text",
+                "concept": "2960314b-9304-1234-5678-901234abcd19"
               }
             },
             {
-              "label": "Passed urine",
+              "label": "Resuscitation",
               "type": "obs",
-              "id": "passedUrine",
+              "id": "resuscitation",
               "questionOptions": {
-                "rendering": "radio",
-                "concept": "d8f0ab0a-741b-46a1-84c0-957ad6f53e1f",
-                "answers": [
-                  {
-                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "No"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Passed stool (meconium)",
-              "type": "obs",
-              "id": "passedStool",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "45d80eb1-a0ca-5399-b8e0-747bc7fed821",
-                "answers": [
-                  {
-                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Yes"
-                  },
-                  {
-                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "No"
-                  }
-                ]
+                "rendering": "text",
+                "concept": "d182c2f6-1526-3456-7890-123456abcd27"
               }
             }
           ]
         },
         {
-          "label": "Maternal History",
+          "label": "Maternal Condition",
           "isExpanded": "true",
           "questions": [
+            {
+              "label": "",
+              "type": "markdown",
+              "id": "maternalConditionNote",
+              "questionOptions": {
+                "rendering": "markdown"
+              },
+              "value": [
+                "Mother's positive or reactive results: record each test from the mother's card or referral note."
+              ]
+            },
+            {
+              "label": "PITC (HIV)",
+              "type": "obs",
+              "id": "hivTestResult",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "1396AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "If positive medication",
+              "type": "obs",
+              "id": "ifPositiveMedication2",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "2c3305c4-19ea-4c97-a0fc-47cb635dabe9"
+              },
+              "hide": {
+                "hideWhenExpression": "hivTestResult !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Hepatitis B",
+              "type": "obs",
+              "id": "hbsag",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "2273174b-6081-7902-2456-789123abcd32",
+                "answers": [
+                  {
+                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Unknown"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "If positive medication",
+              "type": "obs",
+              "id": "ifPositiveMedication3",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "2c3305c4-19ea-4c97-a0fc-47cb635dabe9"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(hbsag) || hbsag !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Hepatitis C",
+              "type": "obs",
+              "id": "hepatitisC",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "59e6600c-0ac9-5b58-87f9-9b6c078e6c9d",
+                "answers": [
+                  {
+                    "label": "Positive",
+                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Negative",
+                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Unknown",
+                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "VDRL",
+              "type": "obs",
+              "id": "rprVdrlResult",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "4c1c938f-c7f3-52e8-b5f6-b0b5e85b07d8",
+                "answers": [
+                  {
+                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Positive"
+                  },
+                  {
+                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Negative"
+                  },
+                  {
+                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Unknown"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "If positive medication",
+              "type": "obs",
+              "id": "ifPositiveMedication",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "2c3305c4-19ea-4c97-a0fc-47cb635dabe9"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(rprVdrlResult) || rprVdrlResult !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Is the mother alive?",
+              "type": "obs",
+              "id": "motherAlive",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "6d721a56-9e8a-5860-bde9-5b7496271bda",
+                "answers": [
+                  {
+                    "label": "Alive",
+                    "concept": "160429AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Died",
+                    "concept": "160432AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
             {
               "label": "Mother age",
               "type": "obs",
@@ -392,113 +673,6 @@
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "label": "NICU Admission Tests",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "RPR/VDRL result",
-              "type": "obs",
-              "id": "rprVdrlResult",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "4c1c938f-c7f3-52e8-b5f6-b0b5e85b07d8",
-                "answers": [
-                  {
-                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Positive"
-                  },
-                  {
-                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "2. Negative"
-                  },
-                  {
-                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Unknown"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "If positive medication",
-              "type": "obs",
-              "id": "ifPositiveMedication",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "2c3305c4-19ea-4c97-a0fc-47cb635dabe9"
-              },
-              "hide": {
-                "hideWhenExpression": "isEmpty(rprVdrlResult) || rprVdrlResult !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
-              }
-            },
-            {
-              "label": "HIV test Result",
-              "type": "obs",
-              "id": "hivTestResult",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "a90ebc9e-53b4-4a31-bf19-c5e474efe62d",
-                "answers": [
-                  {
-                    "concept": "1229AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Non-reactive"
-                  },
-                  {
-                    "concept": "1228AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Reactive"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "If positive medication",
-              "type": "obs",
-              "id": "ifPositiveMedication2",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "2c3305c4-19ea-4c97-a0fc-47cb635dabe9"
-              },
-              "hide": {
-                "hideWhenExpression": "isEmpty(rprVdrlResult) || rprVdrlResult !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
-              }
-            },
-            {
-              "label": "HBsAg",
-              "type": "obs",
-              "id": "hbsag",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "2273174b-6081-7902-2456-789123abcd32",
-                "answers": [
-                  {
-                    "concept": "703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Positive"
-                  },
-                  {
-                    "concept": "664AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Negative"
-                  },
-                  {
-                    "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Unknown"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "If positive medication",
-              "type": "obs",
-              "id": "ifPositiveMedication3",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "2c3305c4-19ea-4c97-a0fc-47cb635dabe9"
-              },
-              "hide": {
-                "hideWhenExpression": "isEmpty(hbsag) || hbsag !== '703AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
-              }
             },
             {
               "label": "Antenatal Care",
@@ -544,7 +718,229 @@
           ]
         },
         {
-          "label": "Neonatal admission, Labor History",
+          "label": "Admission Problem Identified and Managements",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Admission problem identified",
+              "type": "obs",
+              "id": "admissionProblems",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "368f03d3-816a-5f57-af4d-dcb24f6b84db",
+                "answers": [
+                  {
+                    "label": "Prematurity (scored by Ballard)",
+                    "concept": "159908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Low birth weight (LBW)",
+                    "concept": "1797c883-f0b4-4712-a9ab-29385baf4bea"
+                  },
+                  {
+                    "label": "Sepsis / very severe disease (VSD)",
+                    "concept": "a80f1f49-9249-5086-ac42-432866f24636"
+                  },
+                  {
+                    "label": "Respiratory distress syndrome",
+                    "concept": "88def9bc-6eba-433d-ae62-4cf563c00e9c"
+                  },
+                  {
+                    "label": "Perinatal asphyxia",
+                    "concept": "e2796365-01a1-4be4-ac4b-bd141d8ab38f"
+                  },
+                  {
+                    "label": "Congenital malformation",
+                    "concept": "1aa6372e-916c-57a0-b020-a788ca119dc1"
+                  },
+                  {
+                    "label": "Meconium aspiration syndrome",
+                    "concept": "8dbd6fba-5c11-42d0-b1aa-1144e7d49788"
+                  },
+                  {
+                    "label": "Hyperbilirubinemia",
+                    "concept": "88b836db-09a5-468b-9c82-0c057312284b"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Other admission problem, specify",
+              "type": "obs",
+              "id": "admissionProblemOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "!includes(admissionProblems, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            },
+            {
+              "label": "Reason for admission",
+              "type": "obs",
+              "id": "reasonForAdmission",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "1655AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Admitted for procedure",
+                    "concept": "1654AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "OTHER NON-CODED",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Admitted for delivery",
+                    "concept": "1653AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Managements",
+              "type": "obs",
+              "id": "managements",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "b850a3df-93ad-5e13-aa97-1f3272a5ba9a",
+                "answers": [
+                  {
+                    "label": "Continuous positive airway pressure (CPAP)",
+                    "concept": "165944AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Resuscitation (bag and mask)",
+                    "concept": "167383AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Kangaroo mother care (prolonged skin to skin)",
+                    "concept": "164173AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Antibiotics",
+                    "concept": "164174AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Anticonvulsants",
+                    "concept": "167427AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Phototherapy",
+                    "concept": "167422AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Glucose",
+                    "concept": "303ffbf1-993a-5093-992a-232c651b4796"
+                  },
+                  {
+                    "label": "Oxygen (nasal prong or face mask)",
+                    "concept": "9e52ee7a-4f0b-450f-9d8c-b37aa49c6b49"
+                  },
+                  {
+                    "label": "Blood transfusion",
+                    "concept": "1063AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Incubator thermal care",
+                    "concept": "196a012f-89b7-4b04-9951-30c57fd96455"
+                  },
+                  {
+                    "label": "Exchange transfusion",
+                    "concept": "167423AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Other management, specify",
+              "type": "obs",
+              "id": "managementOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "!includes(managements, '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Feeding and Elimination",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Feeding status",
+              "type": "obs",
+              "id": "feedingStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "5fb2e238-5c23-4893-9273-f5baf038a01d",
+                "answers": [
+                  {
+                    "concept": "166909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Adequate"
+                  },
+                  {
+                    "concept": "163794AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Inadequate"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Passed urine",
+              "type": "obs",
+              "id": "passedUrine",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "d8f0ab0a-741b-46a1-84c0-957ad6f53e1f",
+                "answers": [
+                  {
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "No"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Passed stool (meconium)",
+              "type": "obs",
+              "id": "passedStool",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "45d80eb1-a0ca-5399-b8e0-747bc7fed821",
+                "answers": [
+                  {
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Yes"
+                  },
+                  {
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "No"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Labor History",
           "isExpanded": "true",
           "questions": [
             {
@@ -636,116 +1032,6 @@
               }
             }
           ]
-        },
-        {
-          "label": "Delivery History",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Delivery Type",
-              "type": "obs",
-              "id": "deliveryType",
-              "questionOptions": {
-                "rendering": "select",
-                "concept": "b6071829-0314-2345-6789-012345901234",
-                "answers": [
-                  {
-                    "concept": "1170AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Spontaneous vaginal delivery (SVD)"
-                  },
-                  {
-                    "concept": "b7b07c42-7251-4dc3-b10b-82e9fb17e5bd",
-                    "label": "Vacuum assisted delivery"
-                  },
-                  {
-                    "concept": "dd55a56d-315f-47d4-aba4-e430533cccb8",
-                    "label": "Forceps assisted delivery"
-                  },
-                  {
-                    "concept": "1172AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Assisted breech vaginal delivery"
-                  },
-                  {
-                    "concept": "9940841c-3758-4679-9123-456890abcd39",
-                    "label": "Cesarean section - elective"
-                  },
-                  {
-                    "concept": "159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Cesarean section - emergency"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "If C/S indication",
-              "type": "obs",
-              "id": "ifCSIndication",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "60a0aa1a-b5df-4713-9d6a-8d001e493bea"
-              },
-              "hide": {
-                "hideWhenExpression": "isEmpty(deliveryType) || (deliveryType !== '9940841c-3758-4679-9123-456890abcd39' && deliveryType !== '159739AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
-              }
-            },
-            {
-              "label": "Presentation",
-              "type": "obs",
-              "id": "presentation",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "2960314b-9304-1234-5678-901234abcd19"
-              }
-            },
-            {
-              "label": "APGAR score at 1 minute",
-              "type": "obs",
-              "id": "apgarScoreAt1Minute",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "159603AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 1,
-                "max": "10"
-              },
-              "hideSteppers": true
-            },
-            {
-              "label": "APGAR score at 5 minutes",
-              "type": "obs",
-              "id": "apgarScoreAt5Minutes",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "159604AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 1,
-                "max": "10"
-              },
-              "hideSteppers": true
-            },
-            {
-              "label": "10 Min",
-              "type": "obs",
-              "id": "10Min",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "1504AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 1,
-                "max": "10"
-              },
-              "hideSteppers": true
-            },
-            {
-              "label": "Resuscitation",
-              "type": "obs",
-              "id": "resuscitation",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "d182c2f6-1526-3456-7890-123456abcd27"
-              }
-            }
-          ]
         }
       ]
     },
@@ -807,8 +1093,8 @@
               "type": "obs",
               "id": "respiratorySystemRs",
               "questionOptions": {
-                "rendering": "text",
-                "concept": "732be35c-8d82-4e8c-826b-f150729bb038"
+                "rendering": "textarea",
+                "concept": "a0b1c2d3-e4f5-4a6b-7c89-d0e1f2a3b4c5"
               }
             },
             {
@@ -834,18 +1120,8 @@
               "type": "obs",
               "id": "genitourinarySystemGus",
               "questionOptions": {
-                "rendering": "select",
-                "concept": "6f3542ac-9b52-43d9-9181-e44eb4d470fc",
-                "answers": [
-                  {
-                    "label": "Normal",
-                    "concept": "1115AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-                  },
-                  {
-                    "label": "Abnormal",
-                    "concept": "1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-                  }
-                ]
+                "rendering": "textarea",
+                "concept": "e2b668ac-7efb-4344-8ea8-b7cb70976652"
               }
             },
             {
@@ -853,18 +1129,8 @@
               "type": "obs",
               "id": "musculoskeletalSystemMss",
               "questionOptions": {
-                "rendering": "select",
-                "concept": "f6b6c6d1-3320-498c-818f-b4a8c7005f94",
-                "answers": [
-                  {
-                    "label": "Normal",
-                    "concept": "1115AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-                  },
-                  {
-                    "label": "Abnormal",
-                    "concept": "1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-                  }
-                ]
+                "rendering": "textarea",
+                "concept": "b07461a8-5b2f-4f1e-84a3-f94a0c5585a9"
               }
             },
             {
@@ -872,8 +1138,8 @@
               "type": "obs",
               "id": "integumentarySystemIs",
               "questionOptions": {
-                "rendering": "text",
-                "concept": "2f70147f-7961-4937-acab-204676444dff"
+                "rendering": "textarea",
+                "concept": "91656b31-9ff8-4a99-a37e-55841170bea9"
               }
             },
             {
@@ -891,28 +1157,6 @@
           "label": "Vital Sign for Neonates",
           "isExpanded": "true",
           "questions": [
-            {
-              "label": "Pulse rate (beats/min)",
-              "type": "obs",
-              "id": "pulseRate",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5087AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 1,
-                "max": "230",
-                "disallowDecimals": true
-              },
-              "questionInfo": "Beats per minute. Normal range 100-160 bpm.",
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "myValue && (myValue < 100 || myValue > 160)",
-                  "message": "Value is outside the normal range (100-160 bpm)."
-                }
-              ],
-              "hideSteppers": true
-            },
             {
               "label": "Systolic BP (mmHg)",
               "type": "obs",
@@ -958,49 +1202,6 @@
               "hideSteppers": true
             },
             {
-              "label": "Temperature (°C)",
-              "type": "obs",
-              "id": "temperature",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "25",
-                "step": 0.01,
-                "max": "43"
-              },
-              "questionInfo": "Degrees Celsius, one decimal place.",
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "myValue && (myValue < 35 || myValue > 37.5)",
-                  "message": "Value is outside the normal range (35-37.5 deg C)."
-                }
-              ],
-              "hideSteppers": true
-            },
-            {
-              "label": "Respiratory rate (breaths/min)",
-              "type": "obs",
-              "id": "respiratoryRate",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 1,
-                "max": "99",
-                "disallowDecimals": true
-              },
-              "questionInfo": "Breaths per minute. Normal range 30-60 breaths/min.",
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "myValue && (myValue < 30 || myValue > 60)",
-                  "message": "Value is outside the normal range (30-60 breaths/min)."
-                }
-              ],
-              "hideSteppers": true
-            },
-            {
               "label": "SpO2 (%)",
               "type": "obs",
               "id": "spo2",
@@ -1019,20 +1220,6 @@
                   "message": "SPO2 is below the normal range (>90%)."
                 }
               ],
-              "hideSteppers": true
-            },
-            {
-              "label": "Weight (kg)",
-              "type": "obs",
-              "id": "weight",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01,
-                "max": "250"
-              },
-              "questionInfo": "Kilograms.",
               "hideSteppers": true
             },
             {

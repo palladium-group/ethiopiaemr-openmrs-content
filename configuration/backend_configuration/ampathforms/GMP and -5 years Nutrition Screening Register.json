@@ -1,10 +1,10 @@
 {
   "name": "GMP and -5 years Nutrition Screening Register",
   "description": "Records growth monitoring and promotion (GMP) and nutrition screening for children under five, including growth classification, vitamin A supplementation, deworming, developmental milestones, anthropometry, signs of malnutrition, nutritional status and counseling given.",
-  "version": "2.0",
+  "version": "2.1",
   "published": true,
   "uuid": "c2d3e4f5-6071-489a-b123-c4d5e6f70812",
-  "retired": true,
+  "retired": false,
   "encounter": "Consultation",
   "pages": [
     {
@@ -62,54 +62,54 @@
       ]
     },
     {
-      "label": "Growth Monitoring and Promotion (GMP)",
+      "label": "GMP and Nutrition Screening",
       "sections": [
         {
-          "label": "Growth Classification",
+          "label": "Mother / caregiver",
           "isExpanded": "true",
           "questions": [
             {
-              "label": "weight for age, GMP",
+              "label": "Name of mother / caregiver",
               "type": "obs",
-              "id": "weightForAgeGmp",
+              "id": "caregiverName",
               "questionOptions": {
-                "rendering": "radio",
-                "concept": "af12bc34-de56-4789-8a01-23456789abcd",
-                "answers": [
-                  {
-                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502",
-                    "label": "Normal"
-                  },
-                  {
-                    "concept": "b023cd45-ef67-4890-9b12-3456789abcde",
-                    "label": "Moderate underweight"
-                  },
-                  {
-                    "concept": "c134de56-f078-49a1-ac23-456789abcdef",
-                    "label": "Severe underweight"
-                  }
-                ]
+                "rendering": "text",
+                "concept": "ccfb3c1e-170c-4b56-be52-3fa692601fa1"
               }
             },
             {
-              "label": "Height for age, GMP",
+              "label": "Health ID of mother / caregiver",
               "type": "obs",
-              "id": "heightForAgeGmp",
+              "id": "caregiverHealthId",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "160752AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              }
+            },
+            {
+              "label": "Phone number of mother / caregiver",
+              "type": "obs",
+              "id": "caregiverPhone",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "159635AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+              }
+            },
+            {
+              "label": "Is the child a Productive Safety Net Program (PSNP) beneficiary?",
+              "type": "obs",
+              "id": "psnpBeneficiary",
               "questionOptions": {
                 "rendering": "radio",
-                "concept": "d245ef67-0189-4ab2-bd34-56789abcdef0",
+                "concept": "81e88d0a-c79f-5b92-ab97-7dc709aca10c",
                 "answers": [
                   {
-                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502",
-                    "label": "Normal"
+                    "label": "Yes",
+                    "concept": "1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   },
                   {
-                    "concept": "164085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Moderate stunting"
-                  },
-                  {
-                    "concept": "164086AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Severe stunting"
+                    "label": "No",
+                    "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
               }
@@ -117,7 +117,401 @@
           ]
         },
         {
-          "label": "VAS",
+          "label": "Growth monitoring and promotion (GMP)",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Visit number",
+              "type": "obs",
+              "id": "visitNumber",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "700f77d9-45d3-426b-868c-84ea071665a7",
+                "min": "1",
+                "max": "99",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "questionInfo": "1 for the first GMP visit, 2 for the second, and so on.",
+              "hideSteppers": true
+            },
+            {
+              "label": "Weight (kg)",
+              "type": "obs",
+              "id": "screenWeight",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "max": "60",
+                "step": 0.01
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d{1,2})?$/.test(''+myValue)",
+                  "message": "At most 2 decimal places allowed."
+                }
+              ],
+              "hideSteppers": true
+            },
+            {
+              "label": "Height / length (cm)",
+              "type": "obs",
+              "id": "screenHeight",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "30",
+                "max": "140",
+                "step": 0.1
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                }
+              ],
+              "hideSteppers": true
+            },
+            {
+              "label": "Weight for age",
+              "type": "obs",
+              "id": "weightForAgeGmp",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "af12bc34-de56-4789-8a01-23456789abcd",
+                "answers": [
+                  {
+                    "label": "N: Normal weight",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502"
+                  },
+                  {
+                    "label": "MU: Moderate underweight",
+                    "concept": "b023cd45-ef67-4890-9b12-3456789abcde"
+                  },
+                  {
+                    "label": "SU: Severe underweight",
+                    "concept": "c134de56-f078-49a1-ac23-456789abcdef"
+                  }
+                ]
+              },
+              "questionInfo": "Read from the WHO weight-for-age chart (no automatic calculation exists for this one)."
+            },
+            {
+              "label": "Height / length for age",
+              "type": "obs",
+              "id": "heightForAgeGmp",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "d245ef67-0189-4ab2-bd34-56789abcdef0",
+                "answers": [
+                  {
+                    "label": "Below -3: Severely stunted",
+                    "concept": "164086AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "-3 to -2: Moderately stunted",
+                    "concept": "164085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "-2 to +3: Normal",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502"
+                  },
+                  {
+                    "label": "Above +3: Very tall",
+                    "concept": "89cf9655-ea03-57ea-8c46-e1f6f89d9d5c"
+                  }
+                ],
+                "calculate": {
+                  "calculateExpression": "isEmpty(screenHeight) ? null : ((calcHeightForAgeZscore(Number(screenHeight))) == null || (calcHeightForAgeZscore(Number(screenHeight))) === '') ? null : ((calcHeightForAgeZscore(Number(screenHeight))) < -3 ? '164086AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : (calcHeightForAgeZscore(Number(screenHeight))) < -2 ? '164085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : (calcHeightForAgeZscore(Number(screenHeight))) <= 3 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502' : '89cf9655-ea03-57ea-8c46-e1f6f89d9d5c')"
+                }
+              }
+            },
+            {
+              "label": "Weight for height / length (WFH/L)",
+              "type": "obs",
+              "id": "wfhClass",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "e697bba3-6126-5ecb-86f5-e20371a328a9",
+                "answers": [
+                  {
+                    "label": "Below -3: SAM",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504"
+                  },
+                  {
+                    "label": "-3 to -2: MAM",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503"
+                  },
+                  {
+                    "label": "-2 to +1: Normal",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502"
+                  },
+                  {
+                    "label": "+1 to +2: Possible risk of overweight",
+                    "concept": "1f001a0f-34f6-56c0-a59a-93e2c2ac4a30"
+                  },
+                  {
+                    "label": "+2 to +3: Overweight",
+                    "concept": "9aec7758-ba88-56f6-a684-da54096447ef"
+                  },
+                  {
+                    "label": "Above +3: Obese",
+                    "concept": "0a4a608e-a1b9-595e-a817-08d73408590f"
+                  }
+                ],
+                "calculate": {
+                  "calculateExpression": "(isEmpty(screenHeight) || isEmpty(screenWeight)) ? null : ((calcWeightForHeightZscore(Number(screenHeight),Number(screenWeight))) == null || (calcWeightForHeightZscore(Number(screenHeight),Number(screenWeight))) === '') ? null : ((calcWeightForHeightZscore(Number(screenHeight),Number(screenWeight))) < -3 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504' : (calcWeightForHeightZscore(Number(screenHeight),Number(screenWeight))) < -2 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503' : (calcWeightForHeightZscore(Number(screenHeight),Number(screenWeight))) <= 1 ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502' : (calcWeightForHeightZscore(Number(screenHeight),Number(screenWeight))) <= 2 ? '1f001a0f-34f6-56c0-a59a-93e2c2ac4a30' : (calcWeightForHeightZscore(Number(screenHeight),Number(screenWeight))) <= 3 ? '9aec7758-ba88-56f6-a684-da54096447ef' : '0a4a608e-a1b9-595e-a817-08d73408590f')"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "label": "Nutritional screening for under 5 years",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "MUAC (cm), left arm",
+              "type": "obs",
+              "id": "screenMuac",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
+                "min": "5",
+                "max": "30",
+                "step": 0.1
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                },
+                {
+                  "type": "js_expression",
+                  "warnsWhenExpression": "!isEmpty(myValue) && (myValue < 12.5)",
+                  "message": "MUAC below 12.5 cm: acute malnutrition (below 11.5 cm is SAM)."
+                }
+              ],
+              "questionInfo": "Red below 11.5 cm (SAM), yellow 11.5 to 12.4 cm (MAM), green 12.5 cm or more (normal).",
+              "hideSteppers": true
+            },
+            {
+              "label": "MUAC colour",
+              "type": "obs",
+              "id": "muacColour",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "160908AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "answers": [
+                  {
+                    "label": "Red: SAM (below 11.5 cm)",
+                    "concept": "127778AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Yellow: MAM (11.5 to 12.4 cm)",
+                    "concept": "160910AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Green: normal (12.5 cm or more)",
+                    "concept": "160909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ],
+                "calculate": {
+                  "calculateExpression": "isEmpty(screenMuac) ? null : (Number(screenMuac) < 11.5 ? '127778AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : Number(screenMuac) < 12.5 ? '160910AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' : '160909AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+                }
+              }
+            },
+            {
+              "label": "Bilateral pitting oedema",
+              "type": "obs",
+              "id": "oedemaGrade",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "1f7ee031-c173-42be-b048-ab27024c818a",
+                "answers": [
+                  {
+                    "label": "Absent",
+                    "concept": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "+ Mild: both feet / ankles",
+                    "concept": "165598AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "++ Moderate: both feet plus legs, hands or lower arms",
+                    "concept": "165599AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "+++ Severe: generalized, including both feet, legs, arms and face",
+                    "concept": "165600AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Screening classification",
+              "type": "obs",
+              "id": "screeningClassification",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "e1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f501",
+                "answers": [
+                  {
+                    "label": "Normal",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502"
+                  },
+                  {
+                    "label": "Moderate acute malnutrition (MAM)",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503"
+                  },
+                  {
+                    "label": "Severe acute malnutrition (SAM)",
+                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504"
+                  }
+                ],
+                "calculate": {
+                  "calculateExpression": "((!isEmpty(oedemaGrade) && oedemaGrade !== '1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA') || wfhClass === 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504' || (!isEmpty(screenMuac) && Number(screenMuac) < 11.5)) ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504' : (wfhClass === 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503' || (!isEmpty(screenMuac) && Number(screenMuac) < 12.5)) ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503' : ((!isEmpty(screenMuac) || !isEmpty(wfhClass)) ? 'f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502' : null)"
+                }
+              },
+              "questionInfo": "SAM: bilateral oedema, WFH/L below -3 or MUAC below 11.5 cm. MAM: MUAC 11.5 to 12.4 cm or WFH/L -3 to -2, no oedema."
+            },
+            {
+              "label": "Developmental milestone classification",
+              "type": "obs",
+              "id": "developmentMilestonesAssessmentRir",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "e6f7a8b9-c0d1-4c45-9f20-0123456789ab",
+                "answers": [
+                  {
+                    "concept": "f7a8b9c0-d1e2-4d56-8031-123456789abc",
+                    "label": "NDD: No developmental delay"
+                  },
+                  {
+                    "concept": "a8b9c0d1-e2f3-4e67-9142-23456789abcd",
+                    "label": "SDD: Suspected developmental delay"
+                  },
+                  {
+                    "concept": "b9c0d1e2-f3a4-4f78-a253-3456789abcde",
+                    "label": "CDD: Confirmed developmental delay"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "label": "Time and age appropriate counselling (TAAC)",
+          "isExpanded": "true",
+          "questions": [
+            {
+              "label": "Counselling provided (time and age appropriate)",
+              "type": "obs",
+              "id": "counsellingTopics",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "742d7ef2-f297-448c-b44d-04b004594bd9",
+                "answers": [
+                  {
+                    "label": "Breastfeeding counselling",
+                    "concept": "1a7ccb02-9d98-4085-b5b0-ed66454d26de"
+                  },
+                  {
+                    "label": "Counselling on initiation of complementary feeding",
+                    "concept": "e54422e7-2262-4b06-89e9-65706713cbec"
+                  },
+                  {
+                    "label": "Counselling on feeding of the sick child",
+                    "concept": "781d424c-8a17-5940-bbc5-33cbc055104e"
+                  },
+                  {
+                    "label": "Counselled on care for developmental milestones",
+                    "concept": "6d240228-a484-5736-bc5b-f1a58e3147c8"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Which complementary feeding counselling was given?",
+              "type": "obs",
+              "id": "complementaryFeedingTopics",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "1f74eaa7-ff17-5023-8e6c-517b7a1ae18e",
+                "answers": [
+                  {
+                    "label": "Dietary diversity",
+                    "concept": "e049b6d8-697a-4b23-5678-890123456782"
+                  },
+                  {
+                    "label": "Food frequency",
+                    "concept": "00a50740-ad84-5652-83f0-c0e40220cacd"
+                  },
+                  {
+                    "label": "Food consistency",
+                    "concept": "f9d33b77-2411-570d-bebc-f2ab8e9abb2d"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!includes(counsellingTopics, 'e54422e7-2262-4b06-89e9-65706713cbec')"
+              }
+            },
+            {
+              "label": "Action taken",
+              "type": "obs",
+              "id": "nutritionAction",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "9ec27631-5e9a-43ab-b7e5-f7f710214cba",
+                "answers": [
+                  {
+                    "label": "Referral",
+                    "concept": "bde1ee15-0ebb-484e-a465-2a4463f0d521"
+                  },
+                  {
+                    "label": "OTP",
+                    "concept": "f2a3b4c5-d6e7-48f9-9ab1-c2d3e4f5a508"
+                  },
+                  {
+                    "label": "SC",
+                    "concept": "f2a3b4c5-d6e7-48f9-9ab1-c2d3e4f5a507"
+                  },
+                  {
+                    "label": "TSFP",
+                    "concept": "e60f1b3e-c530-419a-1234-456789012348"
+                  },
+                  {
+                    "label": "PSNP",
+                    "concept": "f71f2c4e-d641-42aa-2345-567890123459"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Other action, specify",
+              "type": "obs",
+              "id": "nutritionActionOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "nutritionAction !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            }
+          ]
+        },
+        {
+          "label": "Vitamin A and deworming",
           "isExpanded": "true",
           "questions": [
             {
@@ -149,13 +543,7 @@
                   "allowFutureDates": "false"
                 }
               ]
-            }
-          ]
-        },
-        {
-          "label": "Deworming",
-          "isExpanded": "true",
-          "questions": [
+            },
             {
               "label": "Dose-1",
               "type": "obs",
@@ -189,140 +577,7 @@
           ]
         },
         {
-          "label": "Development Milestones Assessment",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Development millstones assessment rir",
-              "type": "obs",
-              "id": "developmentMilestonesAssessmentRir",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "e6f7a8b9-c0d1-4c45-9f20-0123456789ab",
-                "answers": [
-                  {
-                    "concept": "f7a8b9c0-d1e2-4d56-8031-123456789abc",
-                    "label": "No developmental delay, rir"
-                  },
-                  {
-                    "concept": "a8b9c0d1-e2f3-4e67-9142-23456789abcd",
-                    "label": "Suspected developmental delay,rir"
-                  },
-                  {
-                    "concept": "b9c0d1e2-f3a4-4f78-a253-3456789abcde",
-                    "label": "Developmental Delay,rir"
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "label": "Nutritional Screening for < 5 Years",
-      "sections": [
-        {
-          "label": "Anthropometric Measurements (Screening)",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Weight (kg)",
-              "type": "obs",
-              "id": "screenWeight",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "max": "250",
-                "step": 0.01
-              }
-            },
-            {
-              "label": "Height / Length (cm)",
-              "type": "obs",
-              "id": "screenHeight",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "30",
-                "max": "272",
-                "step": 0.1
-              }
-            },
-            {
-              "label": "MUAC (cm)",
-              "type": "obs",
-              "id": "screenMuac",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "aae2be11-0e07-497d-8e7c-a5b74fbd7cb0",
-                "min": "5",
-                "max": "60",
-                "step": 0.1
-              },
-              "questionInfo": "One decimal place, e.g. 11.5",
-              "validators": [
-                {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && ((age < 5 && myValue < 11.5) || (age >= 18 && myValue < 18.5))",
-                  "message": "MUAC in the severe acute malnutrition range (under 5 years: below 11.5 cm; adults: below 18.5 cm)."
-                },
-                {
-                  "type": "js_expression",
-                  "warnsWhenExpression": "!isEmpty(myValue) && ((age < 5 && myValue >= 11.5 && myValue < 12.5) || (age >= 18 && myValue >= 18.5 && myValue < 21))",
-                  "message": "MUAC in the moderate acute malnutrition range (under 5 years: 11.5 to 12.4 cm; adults: 18.5 to 20.9 cm)."
-                }
-              ]
-            },
-            {
-              "label": "Bilateral Pitting Edema",
-              "type": "obs",
-              "id": "oedemaGrade",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "1f7ee031-c173-42be-b048-ab27024c818a",
-                "answers": [
-                  {
-                    "concept": "1107AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Grade 0 (None)"
-                  },
-                  {
-                    "concept": "165598AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Grade + (Mild - both feet/ankles)"
-                  },
-                  {
-                    "concept": "165599AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Grade ++ (Moderate - feet, legs, hands, lower arms)"
-                  },
-                  {
-                    "concept": "165600AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Grade +++ (Severe - generalized/anasarca)"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "BMI (kg/m²)",
-              "type": "obs",
-              "id": "screenBmi",
-              "readonly": true,
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "1342AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "step": 0.01,
-                "calculate": {
-                  "calculateExpression": "(isEmpty(screenHeight) || isEmpty(screenWeight)) ? null : calcBMI(screenHeight,screenWeight)"
-                },
-                "max": "100",
-                "min": "0"
-              },
-              "questionInfo": "Calculated automatically from Height and Weight."
-            }
-          ]
-        },
-        {
-          "label": "Nutritional Status Classification",
+          "label": "Other nutritional signs and supplements",
           "isExpanded": "true",
           "questions": [
             {
@@ -344,29 +599,6 @@
                   {
                     "concept": "a7744852-4046-4e60-912c-e3534f937950",
                     "label": "Losing Weight / Growth Faltering"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Acute Malnutrition Classification",
-              "type": "obs",
-              "id": "screeningClassification",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "e1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f501",
-                "answers": [
-                  {
-                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f502",
-                    "label": "Normal (MUAC ≥ 12.5 cm)"
-                  },
-                  {
-                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f503",
-                    "label": "Moderate Acute Malnutrition (MAM) - MUAC 11.5 to <12.5 cm"
-                  },
-                  {
-                    "concept": "f1a2b3c4-d5e6-47f8-89a0-b1c2d3e4f504",
-                    "label": "Severe Acute Malnutrition (SAM) - MUAC <11.5 cm or any grade of oedema"
                   }
                 ]
               }
@@ -466,13 +698,7 @@
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "label": "Interventions & Counselling",
-          "isExpanded": "true",
-          "questions": [
+            },
             {
               "label": "Nutritional Supplements Administered",
               "type": "obs",
@@ -505,50 +731,21 @@
               }
             },
             {
-              "label": "Caregiver Counselling Topics Covered",
+              "label": "BMI (kg/m²)",
               "type": "obs",
-              "id": "counsellingTopics",
+              "id": "screenBmi",
+              "readonly": true,
               "questionOptions": {
-                "rendering": "checkbox",
-                "concept": "742d7ef2-f297-448c-b44d-04b004594bd9",
-                "answers": [
-                  {
-                    "concept": "64cb147d-08ab-4f30-8e19-e6170930f7c9",
-                    "label": "Exclusive Breastfeeding (infants under 6 months)"
-                  },
-                  {
-                    "concept": "e54422e7-2262-4b06-89e9-65706713cbec",
-                    "label": "Complementary Feeding practices (6 to 23 months)"
-                  },
-                  {
-                    "concept": "a35f4668-de9c-4b60-ace3-83eb75a26be3",
-                    "label": "Dietary Diversity & Hygiene"
-                  }
-                ]
-              }
-            },
-            {
-              "label": "Action Taken / Triage",
-              "type": "obs",
-              "id": "nutritionAction",
-              "questionOptions": {
-                "rendering": "radio",
-                "concept": "9ec27631-5e9a-43ab-b7e5-f7f710214cba",
-                "answers": [
-                  {
-                    "concept": "74609142-82d2-4fb2-994b-e0b8189387df",
-                    "label": "Routine Follow-up next month"
-                  },
-                  {
-                    "concept": "f2a3b4c5-d6e7-48f9-9ab1-c2d3e4f5a508",
-                    "label": "Admit to Outpatient Therapeutic Program"
-                  },
-                  {
-                    "concept": "f2a3b4c5-d6e7-48f9-9ab1-c2d3e4f5a507",
-                    "label": "Refer to Stabilization Center"
-                  }
-                ]
-              }
+                "rendering": "number",
+                "concept": "1342AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "step": 0.01,
+                "calculate": {
+                  "calculateExpression": "(isEmpty(screenHeight) || isEmpty(screenWeight)) ? null : calcBMI(screenHeight,screenWeight)"
+                },
+                "max": "100",
+                "min": "0"
+              },
+              "questionInfo": "Calculated automatically from Height and Weight."
             }
           ]
         }

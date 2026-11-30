@@ -1,7 +1,7 @@
 {
   "name": "Emergency Triage Form",
   "description": "Completed on arrival at the emergency department to record arrival time and condition, triage category, contact person, mode of arrival, address, referral source, complaints, vital signs and triage score, and initial interventions.",
-  "version": "1.4",
+  "version": "1.5",
   "published": true,
   "uuid": "4ff622f8-212e-4f0f-b6a6-1aa19d776ffb",
   "retired": false,
@@ -105,6 +105,11 @@
                 {
                   "type": "date",
                   "allowFutureDates": "false"
+                },
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && (new Date() - new Date(myValue)) > 3600000",
+                  "message": "The triage date and time cannot be in the past. Enter the current date and time."
                 }
               ]
             }
@@ -867,6 +872,288 @@
                   "message": "SPO2 is below the normal range (>90%). You can still save."
                 }
               ]
+            },
+            {
+              "label": "Oxygen administration status",
+              "type": "obs",
+              "id": "eOxygenStatus",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "2c9764d5-f646-4c1b-898e-b6f426c028b9",
+                "answers": [
+                  {
+                    "label": "Room air",
+                    "concept": "162735AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Oxygen supplementation",
+                    "concept": "cf833575-ef91-5999-a3b6-0991705fb259"
+                  },
+                  {
+                    "label": "Unable to obtain",
+                    "concept": "f0292d6d-3082-426a-b53d-b4a8c35f21ee"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Oxygen delivery / respiratory support type",
+              "type": "obs",
+              "id": "eOxygenMethod",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "39ba7fca-8b2c-5d4c-a703-04b10205e943",
+                "answers": [
+                  {
+                    "label": "Nasal cannula",
+                    "concept": "7944948c-0a13-474c-a5c6-8b302a90f686"
+                  },
+                  {
+                    "label": "Simple face mask",
+                    "concept": "ddb91cbd-fd9b-41db-bff2-258479172013"
+                  },
+                  {
+                    "label": "Venturi mask",
+                    "concept": "165947AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Non-rebreather mask",
+                    "concept": "ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e"
+                  },
+                  {
+                    "label": "High-flow nasal cannula (HFNC)",
+                    "concept": "8782c6b6-938b-4470-8e12-6450598c726c"
+                  },
+                  {
+                    "label": "CPAP",
+                    "concept": "91e99b02-2be8-446f-9af2-ac07d77c9c0c"
+                  },
+                  {
+                    "label": "BiPAP",
+                    "concept": "47be70c2-2498-4ba9-9da2-53261e63796d"
+                  },
+                  {
+                    "label": "Bag-valve-mask (BVM)",
+                    "concept": "089773bf-4080-4ecf-ae02-ce11dfa444cc"
+                  },
+                  {
+                    "label": "Mechanical ventilation",
+                    "concept": "165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259')"
+              }
+            },
+            {
+              "label": "Oxygen flow rate (L/min)",
+              "type": "obs",
+              "id": "eOxygenFlowRate",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a84241e7-a750-4821-8838-5f4d7ea18576",
+                "min": "0",
+                "max": "60",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '089773bf-4080-4ecf-ae02-ce11dfa444cc' || (eOxygenMethod) === '165947AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || (eOxygenMethod) === '7944948c-0a13-474c-a5c6-8b302a90f686' || (eOxygenMethod) === '8782c6b6-938b-4470-8e12-6450598c726c' || (eOxygenMethod) === 'ddb91cbd-fd9b-41db-bff2-258479172013' || (eOxygenMethod) === 'ee7c9974-cc05-5c40-a04d-ee1bd2b9b94e'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "FiO2 (%)",
+              "type": "obs",
+              "id": "eFio2",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f759d9d0-d25e-4aa0-8fd8-d7160f7b3859",
+                "min": "21",
+                "max": "100",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '165947AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || (eOxygenMethod) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' || (eOxygenMethod) === '47be70c2-2498-4ba9-9da2-53261e63796d' || (eOxygenMethod) === '8782c6b6-938b-4470-8e12-6450598c726c' || (eOxygenMethod) === '91e99b02-2be8-446f-9af2-ac07d77c9c0c'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "CPAP pressure (cm H2O, depth of water)",
+              "type": "obs",
+              "id": "eCpapPressure",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "19a86e31-08d9-48bf-843a-4f76bf25a147",
+                "min": "0",
+                "max": "20",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '91e99b02-2be8-446f-9af2-ac07d77c9c0c'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "IPAP (cm H2O)",
+              "type": "obs",
+              "id": "eIpap",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "b148c2ba-7209-56ef-988e-ff1b421605b6",
+                "min": "0",
+                "max": "40",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '47be70c2-2498-4ba9-9da2-53261e63796d'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "EPAP (cm H2O)",
+              "type": "obs",
+              "id": "eEpap",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "a7826284-6499-5131-b658-27023b4fc6b9",
+                "min": "0",
+                "max": "30",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '47be70c2-2498-4ba9-9da2-53261e63796d'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Tidal volume (mL)",
+              "type": "obs",
+              "id": "eTidalVolume",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "5bcf0841-80da-576d-b1be-f76bff1fe99c",
+                "min": "0",
+                "max": "2000",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Ventilator set respiratory rate (breaths/min)",
+              "type": "obs",
+              "id": "eVentilatorRate",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "f25d4833-0a84-5f0b-9c88-c0b1672d410a",
+                "min": "0",
+                "max": "80",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "PEEP (cm H2O)",
+              "type": "obs",
+              "id": "ePeep",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "0f1451d5-c089-5fe1-b5b3-95ec1fb2249c",
+                "min": "0",
+                "max": "30",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Peak inspiratory pressure, PIP (cm H2O)",
+              "type": "obs",
+              "id": "ePip",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "87aee544-341f-56fe-8ec4-e0ebd3be32a2",
+                "min": "0",
+                "max": "60",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Pressure support (cm H2O)",
+              "type": "obs",
+              "id": "ePressureSupport",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "fb5d64b0-878d-456c-aed5-4e0da473fb03",
+                "min": "0",
+                "max": "40",
+                "disallowDecimals": true,
+                "step": 1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "Inspiratory time (seconds)",
+              "type": "obs",
+              "id": "eInspiratoryTime",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "39f35f82-361b-5565-abc9-4f9319b598cd",
+                "min": "0",
+                "max": "5",
+                "step": 0.1
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '165998AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              },
+              "validators": [
+                {
+                  "type": "js_expression",
+                  "failsWhenExpression": "!isEmpty(myValue) && !/^-?\\d+(\\.\\d)?$/.test(''+myValue)",
+                  "message": "At most 1 decimal place allowed."
+                }
+              ],
+              "hideSteppers": true
+            },
+            {
+              "label": "Other support type and settings, specify",
+              "type": "obs",
+              "id": "eOxygenOther",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "37c943fb-c416-4916-a3b4-fb052d3fe32a"
+              },
+              "hide": {
+                "hideWhenExpression": "(eOxygenStatus !== 'cf833575-ef91-5999-a3b6-0991705fb259') || (!((eOxygenMethod) === '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'))"
+              }
             },
             {
               "label": "Heart rate (beats/min)",
