@@ -80,94 +80,34 @@
           ]
         },
         {
-          "label": "Contact - Patient",
           "isExpanded": "true",
+          "label": "Contact Details",
           "questions": [
             {
-              "label": "Phone number",
+              "label": "Patient phone number and address",
               "type": "obs",
-              "id": "phoneNumber",
+              "id": "patientContactDetails",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "883de4f0-7900-5ff5-8902-2f27adef83bf"
+              }
+            },
+            {
+              "label": "Contact person name",
+              "type": "obs",
+              "id": "contactPersonName",
               "questionOptions": {
                 "rendering": "text",
-                "concept": "160642AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-              }
-            },
-            {
-              "label": "Region",
-              "type": "obs",
-              "id": "addressRegion",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "36788990-0112-8904-2348-012345f01234"
-              }
-            },
-            {
-              "label": "Zone / Sub-city",
-              "type": "obs",
-              "id": "addressZoneSubCity",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "47899001-1223-9015-3459-12345f012345"
-              }
-            },
-            {
-              "label": "Woreda",
-              "type": "obs",
-              "id": "addressWoreda",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "25677889-9001-7893-1237-9012345f0123"
-              }
-            },
-            {
-              "label": "Kebele",
-              "type": "obs",
-              "id": "addressKebele",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "1e5f6071-8293-0123-4567-890123abcde4"
-              }
-            },
-            {
-              "label": "Got / House Number",
-              "type": "obs",
-              "id": "addressGotHouseNumber",
-              "questionOptions": {
-                "rendering": "textarea",
-                "concept": "2f607182-9304-1234-5678-901234abcde5"
-              }
-            }
-          ]
-        },
-        {
-          "label": "Contact - Company / Attendant",
-          "isExpanded": "true",
-          "questions": [
-            {
-              "label": "Name",
-              "type": "obs",
-              "id": "name",
-              "questionOptions": {
-                "rendering": "textarea",
                 "concept": "163258AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               }
             },
             {
-              "label": "Phone number",
+              "label": "Contact person phone number and address",
               "type": "obs",
-              "id": "phoneNumber2",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "160642AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-              }
-            },
-            {
-              "label": "Address (Region, Zone/Sub-city, Woreda, Kebele, Got/House Number)",
-              "type": "obs",
-              "id": "addressRegionZoneSubCityWoredaKebeleGotH",
+              "id": "contactPersonDetails",
               "questionOptions": {
                 "rendering": "textarea",
-                "concept": "162725AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                "concept": "cb07cc19-3ad1-5550-b8a8-f9ae3d9c2fcc"
               }
             }
           ]
@@ -243,6 +183,23 @@
               }
             },
             {
+              "label": "If known, years since DM diagnosis",
+              "type": "obs",
+              "id": "yearsSinceDmDiagnosis",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "fe2f4179-a88d-5157-90e7-5c398ef6ec85",
+                "min": "0",
+                "max": "100",
+                "step": 1,
+                "disallowDecimals": true
+              },
+              "questionInfo": "Enter 0 if diagnosed less than one year ago.",
+              "hide": {
+                "hideWhenExpression": "isEmpty(diabetesMellitusStatus) || diabetesMellitusStatus !== 'ec252bbc-54b3-4f5d-865e-5035504a3a16'"
+              }
+            },
+            {
               "label": "Hypertension Status",
               "type": "obs",
               "id": "hypertensionStatus",
@@ -259,6 +216,23 @@
                     "label": "Known"
                   }
                 ]
+              }
+            },
+            {
+              "label": "If known, years since HTN diagnosis",
+              "type": "obs",
+              "id": "yearsSinceHtnDiagnosis",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "056a6952-cefb-5d93-ba38-a8ff0b82eb36",
+                "min": "0",
+                "max": "100",
+                "step": 1,
+                "disallowDecimals": true
+              },
+              "questionInfo": "Enter 0 if diagnosed less than one year ago.",
+              "hide": {
+                "hideWhenExpression": "isEmpty(hypertensionStatus) || hypertensionStatus !== 'ec252bbc-54b3-4f5d-865e-5035504a3a16'"
               }
             }
           ]
@@ -711,6 +685,30 @@
               }
             },
             {
+              "label": "Previous DM treatment: drug, dose and duration",
+              "type": "obs",
+              "id": "diabetesMellitusTreatmentDoseDuration",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "68b3b4dc-8fc3-58ac-8aba-4909b24e5371"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(diabetesMellitus) || diabetesMellitus !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Previous DM treatment: remark",
+              "type": "obs",
+              "id": "diabetesMellitusTreatmentRemark",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "ed9bb2fc-f2f9-53cb-bf22-d36b1d76c9b2"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(diabetesMellitus) || diabetesMellitus !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
               "label": "Hypertension",
               "type": "obs",
               "id": "hypertension",
@@ -727,6 +725,30 @@
                     "concept": "1066AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Previous HTN treatment: drug, dose and duration",
+              "type": "obs",
+              "id": "hypertensionTreatmentDoseDuration",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "6f4528dc-8cd1-56e0-acd4-68cce1da6d69"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(hypertension) || hypertension !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Previous HTN treatment: remark",
+              "type": "obs",
+              "id": "hypertensionTreatmentRemark",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "c9aa14bc-e42c-555d-bf9f-8dc05290ae15"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(hypertension) || hypertension !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -749,7 +771,31 @@
               }
             },
             {
-              "label": "Complications / other diseases",
+              "label": "Previous dyslipidemia treatment: drug, dose and duration",
+              "type": "obs",
+              "id": "dyslipidemiaTreatmentDoseDuration",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "6ab095cc-3ffc-58bc-be41-ae8e624765bb"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(dyslipidemia) || dyslipidemia !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Previous dyslipidemia treatment: remark",
+              "type": "obs",
+              "id": "dyslipidemiaTreatmentRemark",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "25f100d3-fe92-5d02-b122-fe3deae4c33f"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(dyslipidemia) || dyslipidemia !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
+              "label": "Treatment of complications and other diseases",
               "type": "obs",
               "id": "complicationsOtherDiseases",
               "questionOptions": {
@@ -876,6 +922,18 @@
                     "concept": "1067AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Cause of death",
+              "type": "obs",
+              "id": "familyCauseOfDeath",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "56bce6b1-638e-5ad2-bdfc-828e9411f5df"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(death) || death !== '1065AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             }
           ]
@@ -1137,7 +1195,7 @@
               }
             },
             {
-              "label": "Unhealthy diet (fewer than 5 servings of fruit and vegetables a day)?",
+              "label": "Unhealthy diet (high salt, sugar or fat; low fruit and vegetables)?",
               "type": "obs",
               "id": "riskUnhealthyDiet",
               "questionOptions": {
@@ -1462,7 +1520,10 @@
                   "calculateExpression": "(isEmpty(heightCm) || isEmpty(weightKg)) ? '' : ((calcBMIForAgeZscore(Number(heightCm),Number(weightKg)) == null) ? '' : Number(calcBMIForAgeZscore(Number(heightCm),Number(weightKg))))"
                 }
               },
-              "hideSteppers": true
+              "hideSteppers": true,
+              "hide": {
+                "hideWhenExpression": "age >= 18"
+              }
             },
             {
               "label": "Waist circumference (cm)",
@@ -1511,6 +1572,18 @@
               "required": "true"
             },
             {
+              "label": "HEENT: describe the abnormal findings",
+              "type": "obs",
+              "id": "organHeentFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "70819203-b425-3456-0789-123456cdefab"
+              },
+              "hide": {
+                "hideWhenExpression": "organHeent !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
               "label": "Glands (Thyroid)",
               "type": "obs",
               "id": "organGlandsThyroid",
@@ -1529,6 +1602,18 @@
                 ]
               },
               "required": "true"
+            },
+            {
+              "label": "Glands (thyroid): describe the abnormal findings",
+              "type": "obs",
+              "id": "organGlandsThyroidFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "a6fdc936-9a16-4822-9681-e4bbdff69e3a"
+              },
+              "hide": {
+                "hideWhenExpression": "organGlandsThyroid !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
             },
             {
               "label": "Respiratory",
@@ -1551,6 +1636,18 @@
               "required": "true"
             },
             {
+              "label": "Respiratory: describe the abnormal findings",
+              "type": "obs",
+              "id": "organRespiratoryFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "92a3b425-d647-5678-2901-3456efabcdef"
+              },
+              "hide": {
+                "hideWhenExpression": "organRespiratory !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
               "label": "Cardiovascular: Heart",
               "type": "obs",
               "id": "organCvsHeart",
@@ -1571,6 +1668,18 @@
               "required": "true"
             },
             {
+              "label": "Heart: describe the abnormal findings",
+              "type": "obs",
+              "id": "organCvsHeartFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "98283469-823b-439a-b553-6451edcd6186"
+              },
+              "hide": {
+                "hideWhenExpression": "organCvsHeart !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
               "label": "Cardiovascular: Peripheral Arteries",
               "type": "obs",
               "id": "organCvsPeripheralArteries",
@@ -1587,6 +1696,18 @@
                     "label": "Abnormal"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Peripheral arteries: describe the abnormal findings",
+              "type": "obs",
+              "id": "organCvsPeripheralArteriesFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "41120958-8bec-46ee-9cc8-37ba3f9201dc"
+              },
+              "hide": {
+                "hideWhenExpression": "organCvsPeripheralArteries !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -1609,6 +1730,18 @@
               }
             },
             {
+              "label": "Abdomen and GUS: describe the abnormal findings",
+              "type": "obs",
+              "id": "organAbdomenGusFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "679a8714-4f5c-50d0-b74f-1bdfbedd9dab"
+              },
+              "hide": {
+                "hideWhenExpression": "organAbdomenGus !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
               "label": "Musculoskeletal: Foot Exam",
               "type": "obs",
               "id": "organMskFootExam",
@@ -1625,6 +1758,18 @@
                     "label": "Abnormal"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Foot exam: describe the abnormal findings",
+              "type": "obs",
+              "id": "organMskFootExamFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "a9470e07-8d17-5882-bde7-98c234a8d332"
+              },
+              "hide": {
+                "hideWhenExpression": "organMskFootExam !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -1647,6 +1792,18 @@
               }
             },
             {
+              "label": "Skin and injection site: describe the abnormal findings",
+              "type": "obs",
+              "id": "organIgsInjectionSiteFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "91656b31-9ff8-4a99-a37e-55841170bea9"
+              },
+              "hide": {
+                "hideWhenExpression": "organIgsInjectionSite !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
+            },
+            {
               "label": "Nervous System: Mental Status",
               "type": "obs",
               "id": "organNervousMentalStatus",
@@ -1663,6 +1820,18 @@
                     "label": "Abnormal"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Mental status: describe the abnormal findings",
+              "type": "obs",
+              "id": "organNervousMentalStatusFindings",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "b465c2b8-84c2-4fc7-a62f-f01cb9d53353"
+              },
+              "hide": {
+                "hideWhenExpression": "organNervousMentalStatus !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -1704,15 +1873,15 @@
               }
             },
             {
-              "label": "Describe the abnormal findings",
+              "label": "Motor and sensory: describe the abnormal findings",
               "type": "obs",
-              "id": "organAbnormalFindings",
+              "id": "organNervousMotorSensoryFindings",
               "questionOptions": {
                 "rendering": "textarea",
-                "concept": "9a0b1c2d-3e4f-5678-9012-345678901234"
+                "concept": "533b76d3-0e82-4f5f-a8f0-4e7b5704e3af"
               },
               "hide": {
-                "hideWhenExpression": "organHeent !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organGlandsThyroid !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organRespiratory !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organCvsHeart !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organCvsPeripheralArteries !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organAbdomenGus !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organMskFootExam !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organIgsInjectionSite !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organNervousMentalStatus !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organNervousMotorExam !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organNervousSensoryExam !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+                "hideWhenExpression": "organNervousMotorExam !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' && organNervousSensoryExam !== '1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             }
           ]
@@ -1991,6 +2160,62 @@
                     "label": "HTN"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Type of DM",
+              "type": "obs",
+              "id": "typeOfDm",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "aae47033-ccf2-4f77-990b-3a36a41e186f",
+                "answers": [
+                  {
+                    "label": "Type 1 DM",
+                    "concept": "a64e480c-6dfe-4156-b21d-869e24b6fda9"
+                  },
+                  {
+                    "label": "Type 2 DM",
+                    "concept": "07d39669-21d9-4576-b7cc-b874000623a7"
+                  },
+                  {
+                    "label": "Gestational DM",
+                    "concept": "640e3de9-f1c2-4555-9137-63ed880e76d9"
+                  },
+                  {
+                    "label": "Other specific types",
+                    "concept": "a97609b3-05f1-428c-901a-11a1c25992d2"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!arrayContains(finalDiagnosis, '119481AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
+              }
+            },
+            {
+              "label": "HTN grade",
+              "type": "obs",
+              "id": "htnGrade",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "3107d488-b179-4d6d-844a-1a52082ac64e",
+                "answers": [
+                  {
+                    "label": "Grade 1",
+                    "concept": "97108371-817e-407b-9b4e-c8d34fdeba84"
+                  },
+                  {
+                    "label": "Grade 2",
+                    "concept": "166988AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  },
+                  {
+                    "label": "Grade 3",
+                    "concept": "166989AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+                  }
+                ]
+              },
+              "hide": {
+                "hideWhenExpression": "!arrayContains(finalDiagnosis, '117399AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA')"
               }
             },
             {
