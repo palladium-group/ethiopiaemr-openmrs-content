@@ -124,14 +124,22 @@
                     "label": "Diabetic Foot Ulcer"
                   },
                   {
-                    "concept": "8bb20eb7-2938-52aa-b33c-7ae4035e05f3",
-                    "label": "DKA (Diabetic Ketoacidosis) Ketoacidosis)"
-                  },
-                  {
-                    "concept": "7e810365-fd87-455e-aa1d-98f1a4364656",
-                    "label": "HHS (Hyperosmolar Hyperglycemic State)"
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Other DM complication, specify",
+              "type": "obs",
+              "id": "otherDmComplication",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "6f0b1e95-925b-5752-a28d-b74fede7b651"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(dmComplications) || dmComplications !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -163,7 +171,7 @@
               }
             },
             {
-              "label": "Grade",
+              "label": "HTN grade",
               "type": "obs",
               "id": "grade",
               "questionOptions": {
@@ -172,15 +180,15 @@
                 "answers": [
                   {
                     "concept": "97108371-817e-407b-9b4e-c8d34fdeba84",
-                    "label": "Grade 1-1"
+                    "label": "Grade 1"
                   },
                   {
                     "concept": "166988AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Grade-2"
+                    "label": "Grade 2"
                   },
                   {
                     "concept": "166989AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "Grade-3"
+                    "label": "Grade 3"
                   }
                 ]
               }
@@ -214,6 +222,18 @@
                     "label": "Other"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Other HTN complication, specify",
+              "type": "obs",
+              "id": "otherHtnComplication",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "6d8ddb63-1e72-5891-bb8d-4d3053bac4f6"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(htnComplication) || htnComplication !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -306,6 +326,18 @@
                   }
                 ]
               }
+            },
+            {
+              "label": "Why is adherence poor?",
+              "type": "obs",
+              "id": "reasonForPoorAdherence",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "23dd7990-8f33-5d2d-bbcc-5e4261984eab"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(medicationAdherence) || medicationAdherence !== '159407AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+              }
             }
           ]
         },
@@ -349,8 +381,24 @@
                   {
                     "concept": "cf8f750f-9797-42d8-898c-ae2af22f8140",
                     "label": "Khat Chewing"
+                  },
+                  {
+                    "label": "Other",
+                    "concept": "5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
                   }
                 ]
+              }
+            },
+            {
+              "label": "Other risk factor, specify",
+              "type": "obs",
+              "id": "otherRecentRiskFactor",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "9863bc4b-eec4-5bfd-a890-4fc87ad29afe"
+              },
+              "hide": {
+                "hideWhenExpression": "isEmpty(recentRiskFactors) || recentRiskFactors !== '5622AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
               }
             },
             {
@@ -544,6 +592,58 @@
               "hideSteppers": true
             },
             {
+              "label": "BMI",
+              "type": "obs",
+              "id": "bmi",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "8dbc97c1-cc29-4823-b10e-58f03773588d",
+                "min": "0",
+                "step": 0.01,
+                "calculate": {
+                  "calculateExpression": "calcBMI(height,weight)"
+                }
+              },
+              "hideSteppers": true
+            },
+            {
+              "label": "BMI category",
+              "type": "obs",
+              "id": "bmiCategory",
+              "questionOptions": {
+                "rendering": "radio",
+                "concept": "255b89fc-8a01-4dae-90b3-613d65bb76bb",
+                "answers": [
+                  {
+                    "label": "Underweight",
+                    "concept": "f1ac86a2-5934-49c5-aecc-16426e6b1d59"
+                  },
+                  {
+                    "label": "Healthy Weight",
+                    "concept": "ad106589-fb33-4ce5-9159-0cf793996bce"
+                  },
+                  {
+                    "label": "Overweight",
+                    "concept": "590a7581-714a-4b47-a1c9-712501889e44"
+                  },
+                  {
+                    "label": "Obese",
+                    "concept": "9f2f66bf-dc75-47ac-b201-c891a9d5bbd6"
+                  },
+                  {
+                    "label": "Very obese",
+                    "concept": "635fa8ae-6201-5f2d-bbb3-3aacd81e0e17"
+                  }
+                ],
+                "calculate": {
+                  "calculateExpression": "(isEmpty(height) || isEmpty(weight) || Number(height) <= 0 || Number(weight) <= 0) ? null : (calcBMI(height,weight) < 18.5 ? 'f1ac86a2-5934-49c5-aecc-16426e6b1d59' : calcBMI(height,weight) < 25 ? 'ad106589-fb33-4ce5-9159-0cf793996bce' : calcBMI(height,weight) < 30 ? '590a7581-714a-4b47-a1c9-712501889e44' : calcBMI(height,weight) < 40 ? '9f2f66bf-dc75-47ac-b201-c891a9d5bbd6' : '635fa8ae-6201-5f2d-bbb3-3aacd81e0e17')"
+                }
+              },
+              "hide": {
+                "hideWhenExpression": "age < 18"
+              }
+            },
+            {
               "label": "BMI Z-Score",
               "type": "obs",
               "id": "bmiZScore",
@@ -554,7 +654,10 @@
                   "calculateExpression": "(isEmpty(height) || isEmpty(weight)) ? '' : ((calcBMIForAgeZscore(Number(height),Number(weight)) == null) ? '' : Number(calcBMIForAgeZscore(Number(height),Number(weight))))"
                 }
               },
-              "hideSteppers": true
+              "hideSteppers": true,
+              "hide": {
+                "hideWhenExpression": "age >= 18"
+              }
             },
             {
               "label": "Waist circumference(cm)",
@@ -571,8 +674,8 @@
           ]
         },
         {
-          "label": "Examination",
           "isExpanded": "true",
+          "label": "Physical Examination",
           "questions": [
             {
               "label": "Oral/Dental",
@@ -592,15 +695,9 @@
                   }
                 ]
               }
-            }
-          ]
-        },
-        {
-          "label": "Assessment",
-          "isExpanded": "true",
-          "questions": [
+            },
             {
-              "label": "Heart (If abnormal, specify findings)",
+              "label": "Cardiovascular: heart",
               "type": "obs",
               "id": "heartIfAbnormalSpecifyFindings",
               "questionOptions": {
@@ -619,7 +716,7 @@
               }
             },
             {
-              "label": "Peripheral Arteries",
+              "label": "Cardiovascular: peripheral arteries",
               "type": "obs",
               "id": "peripheralArteries",
               "questionOptions": {
@@ -638,7 +735,26 @@
               }
             },
             {
-              "label": "MSK-Foot Exam",
+              "label": "Skin / injection site",
+              "type": "obs",
+              "id": "skinInjectionSite",
+              "questionOptions": {
+                "rendering": "select",
+                "concept": "35926127-757e-4356-8bc3-d043b03fd470",
+                "answers": [
+                  {
+                    "concept": "1115AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Normal"
+                  },
+                  {
+                    "concept": "1116AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                    "label": "Abnormal"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "MSK: foot exam",
               "type": "obs",
               "id": "mskFootExam",
               "questionOptions": {
@@ -657,7 +773,7 @@
               }
             },
             {
-              "label": "Mental Status",
+              "label": "Neurologic: mental status",
               "type": "obs",
               "id": "mentalStatus",
               "questionOptions": {
@@ -676,7 +792,7 @@
               }
             },
             {
-              "label": "Motor Exam",
+              "label": "Neurologic: motor",
               "type": "obs",
               "id": "motorExam",
               "questionOptions": {
@@ -695,7 +811,7 @@
               }
             },
             {
-              "label": "Sensory Exam",
+              "label": "Neurologic: sensory",
               "type": "obs",
               "id": "sensoryExam",
               "questionOptions": {
@@ -712,7 +828,13 @@
                   }
                 ]
               }
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Laboratory Investigation: Blood sugar",
+          "questions": [
             {
               "label": "FBS(mg/dl)",
               "type": "obs",
@@ -745,20 +867,15 @@
                 "min": "0",
                 "step": 0.01
               }
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Laboratory Investigation: Urine analysis",
+          "questions": [
             {
-              "label": "Urine ketone",
-              "type": "obs",
-              "id": "urineKetone",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "d9e8f7a6-b5c4-4d3e-8f2a-1b2c3d4e5f6a",
-                "min": "0",
-                "step": 0.01
-              }
-            },
-            {
-              "label": "Albumin(Protein)",
+              "label": "Protein",
               "type": "obs",
               "id": "albuminProtein",
               "questionOptions": {
@@ -793,14 +910,31 @@
               }
             },
             {
-              "label": "Microscopic findings",
+              "label": "Ketone",
+              "type": "obs",
+              "id": "urineKetone",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "d9e8f7a6-b5c4-4d3e-8f2a-1b2c3d4e5f6a",
+                "min": "0",
+                "step": 0.01
+              }
+            },
+            {
+              "label": "Microscopy",
               "type": "obs",
               "id": "microscopicFindings",
               "questionOptions": {
                 "rendering": "text",
                 "concept": "3af83680-454a-42d3-b65d-abb0e54d08c6"
               }
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Laboratory Investigation: Renal function test",
+          "questions": [
             {
               "label": "24-hr Urine Protein(mg/day)",
               "type": "obs",
@@ -833,29 +967,13 @@
                 "min": "0",
                 "step": 0.01
               }
-            },
-            {
-              "label": "Na+",
-              "type": "obs",
-              "id": "na",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "1132AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01
-              }
-            },
-            {
-              "label": "K+",
-              "type": "obs",
-              "id": "k",
-              "questionOptions": {
-                "rendering": "number",
-                "concept": "1133AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                "min": "0",
-                "step": 0.01
-              }
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Laboratory Investigation: Lipid profile",
+          "questions": [
             {
               "label": "Total Cholesterol",
               "type": "obs",
@@ -888,7 +1006,41 @@
                 "min": "0",
                 "step": 0.01
               }
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Laboratory Investigation: Electrolytes",
+          "questions": [
+            {
+              "label": "Na+ (sodium)",
+              "type": "obs",
+              "id": "na",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1132AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "step": 0.01
+              }
             },
+            {
+              "label": "K+ (potassium)",
+              "type": "obs",
+              "id": "k",
+              "questionOptions": {
+                "rendering": "number",
+                "concept": "1133AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+                "min": "0",
+                "step": 0.01
+              }
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Imaging",
+          "questions": [
             {
               "label": "ECG",
               "type": "obs",
@@ -924,9 +1076,15 @@
                 "rendering": "text",
                 "concept": "613973f3-817e-4b51-b79d-b04430e51df1"
               }
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Assessment",
+          "questions": [
             {
-              "label": "Overall Assesment",
+              "label": "Overall assessment",
               "type": "obs",
               "id": "overallAssesment",
               "questionOptions": {
@@ -973,7 +1131,7 @@
               }
             },
             {
-              "label": "Comorbidity/Complication(s)",
+              "label": "Comorbidity control status",
               "type": "obs",
               "id": "comorbidityComplicationS",
               "questionOptions": {
@@ -994,9 +1152,69 @@
                   }
                 ]
               }
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Treatment",
+          "questions": [
+            {
+              "label": "Diabetic medication: oral hypoglycemic drugs",
+              "type": "obs",
+              "id": "oralHypoglycemicDrugs",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "acb90dc9-d92a-598b-bccd-fec18ecdf0fd"
+              }
             },
             {
-              "label": "Life style changes and Educations.",
+              "label": "Diabetic medication: insulin",
+              "type": "obs",
+              "id": "dmInsulin",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "e0f9a8b7-c6d5-4e4f-9a3b-2c3d4e5f6a7b"
+              }
+            },
+            {
+              "label": "Anti-hypertensive medication",
+              "type": "obs",
+              "id": "htnTreatment",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "f4fc774d-e590-58a0-8986-eae9df5b07ab"
+              }
+            },
+            {
+              "label": "Antiplatelet",
+              "type": "obs",
+              "id": "antiplatelet",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "766a1a11-f525-40ce-b3a3-118c6bf8fd14"
+              }
+            },
+            {
+              "label": "Dyslipidemia",
+              "type": "obs",
+              "id": "dyslipidemia",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "b1649461-92f8-45ad-983a-bd0b59a38ecd"
+              }
+            },
+            {
+              "label": "Other Medication",
+              "type": "obs",
+              "id": "otherMedication",
+              "questionOptions": {
+                "rendering": "text",
+                "concept": "5e8199de-8a91-4a27-8095-1cb13e40ec84"
+              }
+            },
+            {
+              "label": "Lifestyle changes and education",
               "type": "obs",
               "id": "lifeStyleChangesAndEducations",
               "questionOptions": {
@@ -1049,115 +1267,13 @@
                   }
                 ]
               }
-            },
-            {
-              "label": "Oral Hypoglycemic Drugs",
-              "type": "obs",
-              "id": "oralHypoglycemicDrugs",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "acb90dc9-d92a-598b-bccd-fec18ecdf0fd"
-              }
-            },
-            {
-              "label": "DM (Insulin)",
-              "type": "obs",
-              "id": "dmInsulin",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "e0f9a8b7-c6d5-4e4f-9a3b-2c3d4e5f6a7b"
-              }
-            },
-            {
-              "label": "HTN-Treatment.",
-              "type": "obs",
-              "id": "htnTreatment",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "f4fc774d-e590-58a0-8986-eae9df5b07ab"
-              }
-            },
-            {
-              "label": "Antiplatelet",
-              "type": "obs",
-              "id": "antiplatelet",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "766a1a11-f525-40ce-b3a3-118c6bf8fd14"
-              }
-            },
-            {
-              "label": "Dyslipidemia",
-              "type": "obs",
-              "id": "dyslipidemia",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "b1649461-92f8-45ad-983a-bd0b59a38ecd"
-              }
-            },
-            {
-              "label": "Other Medication",
-              "type": "obs",
-              "id": "otherMedication",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "5e8199de-8a91-4a27-8095-1cb13e40ec84"
-              }
-            },
-            {
-              "label": "Linked to",
-              "type": "obs",
-              "id": "linkedTo",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "02d7d13c-9962-4587-abe1-3b199b054f63"
-              }
-            },
-            {
-              "label": "Linkage note",
-              "type": "obs",
-              "id": "linkageNote",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "44feaa3c-aa89-575f-8bd5-fb5e16e318b8"
-              }
-            },
-            {
-              "label": "Consultation To",
-              "type": "obs",
-              "id": "consultationTo",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "d5c02d24-cb9f-5074-9c51-f5a370aa6870"
-              }
-            },
-            {
-              "label": "Consultation Note",
-              "type": "obs",
-              "id": "consultationNote",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "6384b35a-89cc-5fd2-9873-29ffcf1c55bd"
-              }
-            },
-            {
-              "label": "Referral To",
-              "type": "obs",
-              "id": "referralTo",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "8d0d0bff-3d1b-4450-b7df-a208fbe7b4a4"
-              }
-            },
-            {
-              "label": "Referral Reason?",
-              "type": "obs",
-              "id": "referralReason",
-              "questionOptions": {
-                "rendering": "text",
-                "concept": "961273d3-371f-45d2-addf-927b171d4035"
-              }
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Remark",
+          "questions": [
             {
               "label": "Remark",
               "type": "obs",

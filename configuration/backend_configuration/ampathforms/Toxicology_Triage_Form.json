@@ -69,7 +69,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "DATE OF EXPOSURE",
+              "label": "Date of exposure",
               "type": "obs",
               "id": "dateOfExposure",
               "questionOptions": {
@@ -88,26 +88,22 @@
               "type": "obs",
               "id": "timeOfArrival",
               "questionOptions": {
-                "rendering": "select",
-                "concept": "0d4e5f60-7182-9012-3456-789abcdef012",
-                "answers": [
-                  {
-                    "label": "Night",
-                    "concept": "161018AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
-                  },
-                  {
-                    "label": "Triage Day arrival",
-                    "concept": "1e5f6071-8293-0123-4567-89abcdef0123"
-                  },
-                  {
-                    "label": "Triage Night arrival",
-                    "concept": "2f6071a2-9304-1234-5678-9abcdef01234"
-                  }
-                ]
-              }
+                "rendering": "datetime",
+                "concept": "5ee5013c-d755-5832-ba0b-a709fd8d1b51",
+                "calculate": {
+                  "calculateExpression": "isEmpty(myValue) ? today() : myValue"
+                }
+              },
+              "datePickerFormat": "both",
+              "validators": [
+                {
+                  "type": "date",
+                  "allowFutureDates": "false"
+                }
+              ]
             },
             {
-              "label": "TIME ELAPSED SINCE EXPOSURE",
+              "label": "Time elapsed since exposure",
               "type": "obs",
               "id": "timeElapsedSinceExposure",
               "questionOptions": {
@@ -122,7 +118,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Communication With TOX. Center",
+              "label": "Communication with toxicology center",
               "type": "obs",
               "id": "communicationWithToxCenter",
               "questionOptions": {
@@ -164,7 +160,7 @@
               }
             },
             {
-              "label": "If YES from where",
+              "label": "If yes, from where",
               "type": "obs",
               "id": "ifYesFromWhere",
               "questionOptions": {
@@ -234,7 +230,8 @@
                     "label": "Other"
                   }
                 ]
-              }
+              },
+              "required": "true"
             }
           ]
         },
@@ -243,7 +240,7 @@
           "isExpanded": "true",
           "questions": [
             {
-              "label": "Chief Complaint",
+              "label": "Chief complaint",
               "type": "obs",
               "id": "chiefComplaint",
               "questionOptions": {
@@ -326,7 +323,7 @@
               }
             },
             {
-              "label": "Product (Name and actual use)",
+              "label": "Product (name and actual use)",
               "type": "obs",
               "id": "productNameAndActualUse",
               "questionOptions": {
@@ -564,7 +561,7 @@
               }
             },
             {
-              "label": "SCORE",
+              "label": "Modified TEWS score",
               "type": "obs",
               "id": "score",
               "questionOptions": {
@@ -597,7 +594,7 @@
                   },
                   {
                     "concept": "143050AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-                    "label": "cyanosis"
+                    "label": "Cyanosis"
                   },
                   {
                     "concept": "7dcd7908-2118-43d3-b469-c90fb042836c",
@@ -695,14 +692,20 @@
               }
             },
             {
-              "label": "other,",
+              "label": "Other",
               "type": "obs",
               "id": "other",
               "questionOptions": {
                 "rendering": "text",
                 "concept": "160632AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
               }
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Vital Signs",
+          "questions": [
             {
               "label": "Respiratory rate (breaths/min)",
               "type": "obs",
@@ -767,9 +770,15 @@
                   "message": "Outside the normal range (36.5-37.5 °C for infants, 35-37.5 °C otherwise)."
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Triage Decision",
+          "questions": [
             {
-              "label": "TRIAGE DECISION",
+              "label": "Triage decision",
               "type": "obs",
               "id": "triageDecision",
               "questionOptions": {
@@ -778,11 +787,41 @@
                 "answers": [
                   {
                     "concept": "90457239-cbe0-4b20-9ab0-e262df08f06f",
-                    "label": "YELLOW/GREEN  (RECOVERY)"
+                    "label": "Yellow/Green (recovery)"
                   },
                   {
                     "concept": "8c596071-8293-4c82-cd93-041526374859",
-                    "label": "BLUE (DIED)"
+                    "label": "Blue (died)"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Remarks",
+              "type": "obs",
+              "id": "triageRemarks",
+              "questionOptions": {
+                "rendering": "textarea",
+                "concept": "d3b5c439-e7ac-4e20-9b7c-ab5057a309ef"
+              }
+            }
+          ]
+        },
+        {
+          "isExpanded": "true",
+          "label": "Medico Legal Case",
+          "questions": [
+            {
+              "label": "Medico legal case visit",
+              "type": "obs",
+              "id": "medicoLegalCaseVisit",
+              "questionOptions": {
+                "rendering": "checkbox",
+                "concept": "d0b1c2d3-4e5f-6789-8abc-def012345681",
+                "answers": [
+                  {
+                    "label": "Yes",
+                    "concept": "d0b1c2d3-4e5f-6789-8abc-def012345683"
                   }
                 ]
               }
